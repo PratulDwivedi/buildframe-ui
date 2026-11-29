@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.22.0 (2026-11-29)
+
+Charts over time, shared.
+
+- **New `@buildframe/ui/charts` with `TrendChart`:** lines or stacked bars, one axis, up to five series, legend, hover figures and a table view. Needs `recharts` (an optional peer: only an app that imports this entry installs it).
+- **New tokens `--bf-series-1` to `--bf-series-5`** in light and dark, checked for colour blind separation. The older `--bf-chart-*` tokens are unchanged.
+- **`DataTable` takes `toolbar={false}`** for a short list that is only read.
+- Tests first.
+
 ## 0.21.0 (2026-11-29)
 
 Counting a product's own page views, shared instead of copied.

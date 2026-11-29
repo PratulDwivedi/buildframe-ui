@@ -104,6 +104,11 @@
   --bf-chart-3: #12b89a;
   --bf-chart-4: #6c63e8;
   --bf-chart-5: #168fe8;
+  --bf-series-1: #1554d1;
+  --bf-series-2: #12b89a;
+  --bf-series-3: #d97706;
+  --bf-series-4: #6c63e8;
+  --bf-series-5: #d6336c;
 
   /* Category colours: identity, not meaning (a person's avatar, a project's mark). A soft background and its text
      colour, six of them. No violet (the assistant's) and no brand blue. Pick one with categoryOf(), apply with
@@ -150,6 +155,11 @@
   --bf-neutral-ink: #9aa4b8;
   --bf-chart-1: #3b7bf0;
   --bf-chart-5: #6ea8ff;
+  --bf-series-1: #3b7bf0;
+  --bf-series-2: #12a58b;
+  --bf-series-3: #c2710c;
+  --bf-series-4: #8279f0;
+  --bf-series-5: #d6477a;
   --bf-cat-1-bg: #3d1a27;
   --bf-cat-1-ink: #f7a8c0;
   --bf-cat-2-bg: #3a2613;
@@ -195,6 +205,11 @@
     --bf-neutral-ink: #9aa4b8;
     --bf-chart-1: #3b7bf0;
     --bf-chart-5: #6ea8ff;
+    --bf-series-1: #3b7bf0;
+    --bf-series-2: #12a58b;
+    --bf-series-3: #c2710c;
+    --bf-series-4: #8279f0;
+    --bf-series-5: #d6477a;
     --bf-cat-1-bg: #3d1a27;
     --bf-cat-1-ink: #f7a8c0;
     --bf-cat-2-bg: #3a2613;

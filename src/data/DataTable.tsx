@@ -123,6 +123,8 @@ export type DataTableProps<T> = {
   paged?: boolean;
   /** false: add no Refresh button to the page header (the second table on a page, so there is only one). */
   refresh?: boolean;
+  /** false: no bar above the rows (search, filters, views, display), for a short list that is only read. */
+  toolbar?: boolean;
 };
 
 
@@ -165,6 +167,7 @@ export function DataTable<T>({
   maxHeight = "calc(100dvh - 15rem)",
   paged = true,
   refresh = true,
+  toolbar = true,
   pageSizes = PAGE_SIZES,
 }: DataTableProps<T>) {
   const sizeOptions: ComboOption[] = pageSizes.map((n) => ({ value: String(n), label: String(n) }));
@@ -322,6 +325,7 @@ export function DataTable<T>({
 
       <div className="overflow-hidden rounded-2xl border border-bf-line bg-bf-surface text-bf-copy">
         {/* ── toolbar ── */}
+        {toolbar && (
         <div className="space-y-2 border-b border-bf-line p-3">
           <div className="flex flex-wrap items-center gap-2">
             {searchPlaceholder !== null && (
@@ -441,6 +445,7 @@ export function DataTable<T>({
             {pending ? ", updating" : ""}
           </p>
         </div>
+        )}
 
         <div className={cn("transition-opacity", pending && "opacity-60")}>
           {/* ── desktop table ── */}
