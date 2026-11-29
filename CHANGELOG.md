@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.21.0 (2026-11-29)
+
+Counting a product's own page views, shared instead of copied.
+
+- **New `trafficContext` / `browserTrafficContext` and `postTraffic`** (`@buildframe/ui/core`): visitor and session ids without a cookie, referrer host, utm values; nothing is built for Do Not Track or Global Privacy Control.
+- **New `trafficFromRequest`** (`@buildframe/ui/server`): browser, system, device and place from the request, and a bot check. No IP address is read.
+- Tests first.
+
 ## 0.20.0 (2026-11-28)
 
 A customer's own domain is shown the same way wherever it is connected.

@@ -6,3 +6,4 @@ export { createGoogleSignIn, googleEnvFromProcess, googleRedirectUri, GoogleErro
 export { toCsvFile, toXlsxFile, fileResponse, type Cell, type ExportTies, type FileOptions } from "./export";
 export { createSignupRoutes, type SignupRoutesOptions } from "./signup-routes";
 export { sealRecovery, provesRecovery, RECOVERY_WINDOW_S, CLOCK_SKEW_S, type RecoveryClaims } from "./recovery";
+export { trafficFromRequest, type TrafficRequest } from "../traffic/request";
