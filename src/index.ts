@@ -17,6 +17,11 @@ export { Feed, type FeedItem } from "./feed/Feed";
 export { Combobox, type ComboOption, type ComboSize } from "./combobox/Combobox";
 export { MultiCombobox } from "./combobox/MultiCombobox";
 
+// Dates and times (never the native date inputs: they show the device's format, not the organisation's)
+export { DateField, TimeField, DateTimeField, type DateInputProps } from "./datetime/fields";
+export { DateFormatProvider, useDateSettings, type DateSettings } from "./datetime/context";
+export { parseDate, parseTime, formatDateText, formatTimeText, todayIn, type DateFormat, type TimeFormat } from "./datetime/parse";
+
 // Overlays
 export { SlideOver, SlideOverForm, type SlideOverWidth } from "./overlay/SlideOver";
 export { Popover, MenuItem, MenuLabel, MenuSeparator, menuItemClass } from "./overlay/Menu";
