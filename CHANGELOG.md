@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.0 (2026-11-30)
+
+- **New `makeDateFormatter`** (also in `@buildframe/ui/core`) and **`useDateFormat`:** `date`, `time` and `dateTime` in the organisation's formats and zone, for printed dates. A plain `yyyy-mm-dd` is never moved to another day.
+- **The date and time fields take `error`:** the form's own complaint, shown at once and blocking the form.
+- Tests first.
+
 ## 0.23.2 (2026-11-30)
 
 - **Fix:** on phones about 390 to 414px wide, tablets and some desktop columns, `DateTimeField` cut off AM or PM. The two boxes now sit side by side only where each shows its whole value, and stack otherwise.

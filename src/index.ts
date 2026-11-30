@@ -19,7 +19,8 @@ export { MultiCombobox } from "./combobox/MultiCombobox";
 
 // Dates and times (never the native date inputs: they show the device's format, not the organisation's)
 export { DateField, TimeField, DateTimeField, type DateInputProps } from "./datetime/fields";
-export { DateFormatProvider, useDateSettings, type DateSettings } from "./datetime/context";
+export { DateFormatProvider, useDateSettings, useDateFormat, type DateSettings } from "./datetime/context";
+export { makeDateFormatter, type DateFormatter, type DateFormatSettings, type DateInputValue } from "./datetime/format";
 export { parseDate, parseTime, formatDateText, formatTimeText, todayIn, type DateFormat, type TimeFormat } from "./datetime/parse";
 
 // Overlays

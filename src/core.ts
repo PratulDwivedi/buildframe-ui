@@ -12,3 +12,4 @@ export { initials, type AvatarUser } from "./people/initials";
 export { LINK_LIMITS, SOCIAL_NETWORKS, cleanFooter, cleanLinks, emptyFooter, footerErrors, hrefError, menuErrors, socialUrlError, type FooterGroup, type FooterValue, type NavLink, type SocialLink, type SocialNetwork } from "./site/links";
 export { trafficContext, browserTrafficContext, postTraffic, type TrafficEnv, type TrafficContext, type TrafficKeys } from "./traffic/client";
 export { parseDate, parseTime, formatDateText, formatTimeText, todayIn, type DateFormat, type TimeFormat } from "./datetime/parse";
+export { makeDateFormatter, type DateFormatter, type DateFormatSettings, type DateInputValue } from "./datetime/format";

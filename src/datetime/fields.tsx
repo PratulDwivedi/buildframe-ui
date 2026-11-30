@@ -28,6 +28,8 @@ export interface DateInputProps {
   /** Names the picker and, on DateTimeField, the time box ("Pickup time"). */
   label?: string;
   "aria-label"?: string;
+  /** The form's own complaint about this value ("cannot end before it starts"). Shown at once, and blocks the form. */
+  error?: string | null;
   /** Extra classes for the text boxes. */
   className?: string;
 }
@@ -105,7 +107,11 @@ function Fields({ kinds, ...p }: DateInputProps & { kinds: Kind[] }) {
     if (high && v > high) return `Pick a ${k} ${when[1]} ${write(k, high)}`;
     return "";
   });
-  const shown = problems.findIndex((m, i) => m && left[i]);
+  // The form's complaint goes on the first box, and only once the boxes themselves have nothing to say.
+  const outside = p.error && !problems.some(Boolean) ? p.error : "";
+  if (outside) problems[0] = outside;
+  const visible = problems.map((m, i) => !!m && (left[i] || m === outside));
+  const shown = visible.indexOf(true);
 
   function done(i: number, picked?: string) {
     const next = [...texts];
@@ -150,7 +156,7 @@ function Fields({ kinds, ...p }: DateInputProps & { kinds: Kind[] }) {
               disabled={p.disabled}
               readOnly={p.readOnly}
               problem={problems[i]}
-              invalid={!!problems[i] && left[i]}
+              invalid={visible[i]}
               describedBy={shown >= 0 ? errorId : undefined}
               className={p.className}
               onType={(text) => {

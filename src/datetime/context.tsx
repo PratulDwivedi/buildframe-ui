@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { makeDateFormatter } from "./format";
 
 export interface DateSettings {
   /** The organisation's formats (tenants.date_format and time_format). */
@@ -19,3 +20,9 @@ export function DateFormatProvider({ children, dateFormat, timeFormat, timeZone 
 }
 
 export const useDateSettings = () => React.useContext(Context);
+
+/** `const f = useDateFormat(); f.date(iso)`: printed dates in the same formats the fields use. */
+export function useDateFormat() {
+  const { dateFormat, timeFormat, timeZone } = useDateSettings();
+  return React.useMemo(() => makeDateFormatter({ dateFormat, timeFormat, timeZone }), [dateFormat, timeFormat, timeZone]);
+}
