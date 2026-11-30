@@ -83,8 +83,9 @@ export function Calendar({
     setCursor(next);
   }
 
-  const step = "grid size-9 shrink-0 place-items-center rounded-lg text-bf-muted hover:bg-bf-surface-alt hover:text-bf-ink";
-  const foot = "rounded-lg px-3 py-2 text-sm font-semibold text-bf-brand-strong hover:bg-bf-surface-alt";
+  // 44px targets in the phone sheet.
+  const step = cn("grid shrink-0 place-items-center rounded-lg text-bf-muted hover:bg-bf-surface-alt hover:text-bf-ink", large ? "size-11" : "size-9");
+  const foot = cn("rounded-lg px-3 py-2 text-sm font-semibold text-bf-brand-strong hover:bg-bf-surface-alt", large && "min-h-11 px-4");
 
   return (
     <div>
@@ -97,6 +98,7 @@ export function Calendar({
             aria-label="Month"
             required
             size="sm"
+            className={large ? "h-11" : undefined}
             value={String(month)}
             // Short names fit the 300px panel; the full name still finds them.
             options={MONTH_NAMES.map((name, i) => ({ value: String(i + 1), label: name.slice(0, 3), search: name }))}
@@ -108,6 +110,7 @@ export function Calendar({
             aria-label="Year"
             required
             size="sm"
+            className={large ? "h-11" : undefined}
             value={String(year)}
             options={years.map((y) => ({ value: y, label: y }))}
             onChange={(y) => setCursor(addMonths(cursor, (Number(y) - year) * 12))}

@@ -123,7 +123,13 @@ function Fields({ kinds, ...p }: DateInputProps & { kinds: Kind[] }) {
   return (
     <div ref={root} className="min-w-0">
       {p.name && <input type="hidden" name={p.name} value={whole} disabled={p.disabled} />}
-      <div className={cn(both && "grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-2")}>
+      {/* Side by side only where each box shows its whole value: the time box needs 160px with a mouse, and 172px with
+          a finger (wider buttons, 16px text). Narrower than that, the time goes under the date. */}
+      <div
+        className={cn(
+          both && "grid gap-2 grid-cols-[repeat(auto-fit,minmax(min(10.5rem,100%),1fr))] pointer-coarse:grid-cols-[repeat(auto-fit,minmax(min(11.5rem,100%),1fr))]",
+        )}
+      >
         {kinds.map((kind, i) => {
           const time = both && kind === "time";
           const name = p.label ?? p["aria-label"];

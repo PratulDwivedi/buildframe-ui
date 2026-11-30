@@ -208,6 +208,10 @@ describe("DateField", () => {
     render(<DateField aria-label="Paid on" today={today} />);
     await userEvent.click(screen.getByRole("button", { name: "Open calendar" }));
     expect(screen.getByRole("dialog")).toHaveAttribute("data-sheet", "true");
+    // 44px targets (h-11, size-11) on everything in the header and foot.
+    for (const name of ["Previous month", "Next month", "Close"]) expect(screen.getByRole("button", { name })).toHaveClass("size-11");
+    for (const name of ["Today", "Clear"]) expect(screen.getByRole("button", { name })).toHaveClass("min-h-11");
+    for (const name of ["Month", "Year"]) expect(screen.getByRole("combobox", { name })).toHaveClass("h-11");
     await userEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     window.matchMedia = was;

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.2 (2026-11-30)
+
+- **Fix:** on phones about 390 to 414px wide, tablets and some desktop columns, `DateTimeField` cut off AM or PM. The two boxes now sit side by side only where each shows its whole value, and stack otherwise.
+- **Fix:** in the phone sheet, previous and next month, the month and year boxes, Today and Clear are 44px targets.
+- Measured in headless Chrome, touch and mouse, 320 to 1920px.
+
 ## 0.23.1 (2026-11-30)
 
 - **Fix:** Tab goes from box to box on the date and time fields, no longer stopping on the calendar, clock and AM/PM buttons. From the keyboard, ArrowDown opens the picker.
