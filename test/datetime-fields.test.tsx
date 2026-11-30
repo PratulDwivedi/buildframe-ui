@@ -284,6 +284,20 @@ describe("DateTimeField", () => {
     expect(form(container).checkValidity()).toBe(true);
   });
 
+  it("tabs from the date to the time and onwards, past the picker buttons", async () => {
+    render(
+      <>
+        {field({ defaultValue: "2026-12-01T10:30" })}
+        <input aria-label="Next" />
+      </>,
+    );
+    act(() => dateBox().focus());
+    await userEvent.tab();
+    expect(timeBox()).toHaveFocus();
+    await userEvent.tab();
+    expect(screen.getByRole("textbox", { name: "Next" })).toHaveFocus();
+  });
+
   it("asks for the date when only the time is given", async () => {
     const { container } = render(field());
     await userEvent.type(timeBox(), "1030{Tab}");

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.23.1 (2026-11-30)
+
+- **Fix:** Tab goes from box to box on the date and time fields, no longer stopping on the calendar, clock and AM/PM buttons. From the keyboard, ArrowDown opens the picker.
+- Tests first.
+
 ## 0.23.0 (2026-11-30)
 
 Date and time fields that look and work the same in every browser.

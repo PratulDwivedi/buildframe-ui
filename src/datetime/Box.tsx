@@ -152,6 +152,8 @@ export function Box(p: BoxProps) {
         {meridiem && (
           <button
             type="button"
+            // Out of the Tab order, as the Combobox's arrow is: typing "p" and ArrowDown do the same from the box.
+            tabIndex={-1}
             aria-label="Switch AM or PM"
             disabled={locked || !value}
             onMouseDown={(e) => e.preventDefault()}
@@ -165,6 +167,7 @@ export function Box(p: BoxProps) {
         <button
           ref={button}
           type="button"
+          tabIndex={-1}
           aria-label={date ? "Open calendar" : "Choose time"}
           aria-expanded={!!open}
           disabled={locked}
