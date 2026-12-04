@@ -22,8 +22,16 @@ export const bfEnvFromProcess = (): BfEnv => ({
   secretKey: process.env.SUPABASE_SECRET_KEY || "",
 });
 
+/** An ordinary platform call. */
+const CALL_TIMEOUT_MS = 20_000;
+/**
+ * A new organisation is created and its confirmation mail is sent in one call, which can take longer than the rest. Giving up at 20 s could
+ * report a sign up that went through as failed. 28 s stays under the 30 s a product's own sign up route is allowed.
+ */
+const SIGNUP_TIMEOUT_MS = 28_000;
+
 export function createBf(product: string, env: BfEnv | (() => BfEnv) = bfEnvFromProcess) {
-  async function call<T extends object>(body: Record<string, unknown>): Promise<BfResult<T>> {
+  async function call<T extends object>(body: Record<string, unknown>, options: { timeoutMs?: number } = {}): Promise<BfResult<T>> {
     const { url: rawUrl, secretKey } = typeof env === "function" ? env() : env;
     const url = rawUrl?.replace(/\/+$/, "");
     if (!url || !secretKey) return { ok: false, error: "This server is not configured to reach the platform" };
@@ -35,7 +43,7 @@ export function createBf(product: string, env: BfEnv | (() => BfEnv) = bfEnvFrom
         headers: { apikey: secretKey, "Content-Type": "application/json" },
         body: JSON.stringify({ ...body, product }),
         cache: "no-store",
-        signal: AbortSignal.timeout(20_000),
+        signal: AbortSignal.timeout(options.timeoutMs ?? (body.mode === "new_tenant" ? SIGNUP_TIMEOUT_MS : CALL_TIMEOUT_MS)),
       });
     } catch {
       return { ok: false, error: "Could not reach the platform. Try again in a minute." };

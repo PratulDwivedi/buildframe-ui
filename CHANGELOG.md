@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.25.1 (2026-12-04)
+
+Two review leftovers on the sign up routes (`@buildframe/ui/server`).
+
+- **A sign up waits up to 28 s, not 20 s.** `createBf().call` now waits 28 s when the body's `mode` is `new_tenant` (so `signUpOrganisation` and the public `/api/signup` route both get it); every other call still waits 20 s. `call(body, { timeoutMs })` sets a wait for one call. A sign up that creates the organisation and sends its mail slowly is no longer reported as failed while it goes through. 28 s stays under the 30 s a product's own sign up route is allowed.
+- **No raw platform text reaches the visitor.** In `createSignupRoutes`, the platform's refusals with a status below 500 (for example "Signup is not open", "already has an account") are written for the visitor and keep their status and words. Anything else (the platform not reached, a server error, a database or configuration message) answers one plain sentence, "We could not finish this just now. Please try again in a minute.", and the real cause goes to `console.error`. The same for the resend route.
+- Tests first. No change for a product that already catches these answers: the status codes are the same, only the text for 5xx and unreachable changes.
+
 ## 0.25.0 (2026-12-04)
 
 Files on the customer's own address: no page, card, feed or mail shows the storage host.

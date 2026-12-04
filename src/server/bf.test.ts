@@ -69,4 +69,30 @@ describe("createBf", () => {
   it("hashes an invite token with sha256 hex", () => {
     expect(createBf("qevli", env).hashInviteToken("abc")).toBe("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
   });
+
+  describe("how long it waits", () => {
+    const waits = async (run: (bf: ReturnType<typeof createBf>) => Promise<unknown>) => {
+      const timeout = vi.spyOn(AbortSignal, "timeout");
+      vi.stubGlobal("fetch", reply({ ok: true, tenant_code: "T1", company_name: "Acme", mail_sent: true, mail_error: null }));
+      await run(createBf("qevli", env));
+      const ms = timeout.mock.calls[0][0];
+      timeout.mockRestore();
+      return ms;
+    };
+
+    it("gives a sign up longer than an ordinary call, because it creates the organisation and sends the mail", async () => {
+      const ordinary = await waits((bf) => bf.call({ mode: "resend_confirmation" }));
+      const signUp = await waits((bf) => bf.signUpOrganisation({ companyName: "Acme", fullName: "A", email: "a@example.com", password: "long enough", redirectTo: "https://x.example/" }));
+      expect(ordinary).toBe(20_000);
+      expect(signUp).toBe(28_000);
+    });
+
+    it("gives the same longer wait to a new_tenant call made directly (the public sign up route)", async () => {
+      expect(await waits((bf) => bf.call({ mode: "new_tenant" }))).toBe(28_000);
+    });
+
+    it("lets a caller choose its own wait", async () => {
+      expect(await waits((bf) => bf.call({ mode: "x" }, { timeoutMs: 5_000 }))).toBe(5_000);
+    });
+  });
 });

@@ -81,9 +81,43 @@ describe("createSignupRoutes: signup", () => {
     expect(await res.json()).toEqual({ ok: false, error: "Signup is not open for Acme" });
   });
 
-  it("answers 502 when the platform cannot be reached", async () => {
+  it("answers 502 when the platform cannot be reached, with words a visitor can read and the cause only in the log", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
-    expect((await createSignupRoutes(options()).signup(post(good))).status).toBe(502);
+    const res = await createSignupRoutes(options()).signup(post(good));
+    expect(res.status).toBe(502);
+    const body = await res.json();
+    expect(body).toEqual({ ok: false, error: "We could not finish this just now. Please try again in a minute." });
+    expect(JSON.stringify(body)).not.toMatch(/platform|reach/i);
+    expect(log).toHaveBeenCalled();
+    log.mockRestore();
+  });
+
+  it("keeps a platform server error, a database message and a configuration message away from the visitor, but logs them", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    for (const [status, raw] of [
+      [500, 'duplicate key value violates unique constraint "tenants_code_key"'],
+      [502, "The platform did not answer (502)"],
+      [500, "This server is not configured to reach the platform"],
+    ] as const) {
+      vi.stubGlobal("fetch", reply({ ok: false, error: raw }, status));
+      const res = await createSignupRoutes(options()).signup(post(good));
+      expect(res.status).toBe(status);
+      const text = JSON.stringify(await res.json());
+      expect(text).not.toContain(raw);
+      expect(text).toContain("Please try again in a minute");
+    }
+    expect(log).toHaveBeenCalledTimes(3);
+    log.mockRestore();
+  });
+
+  it("does the same on resend", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal("fetch", reply({ ok: false, error: "relation does not exist" }, 500));
+    const res = await createSignupRoutes(options()).resend(post({ email: "a@example.com", redirect_to: good.redirect_to, turnstile_token: "tok" }));
+    expect(res.status).toBe(500);
+    expect(JSON.stringify(await res.json())).not.toContain("relation");
+    log.mockRestore();
   });
 
   it("logs a mail that did not go and keeps the reason out of the answer", async () => {

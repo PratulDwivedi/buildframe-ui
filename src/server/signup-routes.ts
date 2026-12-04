@@ -22,9 +22,17 @@ export type SignupRoutesOptions = {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const fail = (status: number, error: string) => Response.json({ ok: false, error }, { status });
-/** The platform's refusals keep their status; no status at all means it was never reached. */
-const refused = (out: { error: string; status?: number }) =>
-  fail(out.status === undefined ? 502 : out.status >= 400 ? out.status : 400, out.error);
+const TRY_LATER = "We could not finish this just now. Please try again in a minute.";
+/**
+ * The platform's own refusals (a status below 500, such as "Signup is not open" or "already has an account") are written for the visitor and keep
+ * their status. Anything else (the platform not reached, a server error, a database or configuration message) says nothing useful to a visitor and
+ * can show how the system is built, so the visitor gets one plain sentence and the real cause goes to the log.
+ */
+const refused = (out: { error: string; status?: number }, where: string) => {
+  if (out.status !== undefined && out.status >= 400 && out.status < 500) return fail(out.status, out.error);
+  console.error(`[${where}] platform call failed:`, out.status ?? "not reached", out.error);
+  return fail(out.status === undefined ? 502 : out.status >= 500 ? out.status : 502, TRY_LATER);
+};
 
 export function createSignupRoutes(options: SignupRoutesOptions) {
   const bf = createBf(options.product, options.env ?? bfEnvFromProcess);
@@ -65,7 +73,7 @@ export function createSignupRoutes(options: SignupRoutesOptions) {
       phone: str(body.phone) || null,
       redirect_to: redirectTo,
     });
-    if (!out.ok) return refused(out);
+    if (!out.ok) return refused(out, "signup");
     if (!out.tenant_code) return fail(502, "The platform did not say what was created. Please contact us");
 
     // The organisation exists either way. A mail that did not go is otherwise invisible: log why, never answer it.
@@ -88,7 +96,7 @@ export function createSignupRoutes(options: SignupRoutesOptions) {
     if (!EMAIL_RE.test(email)) return fail(400, "That does not look like an email address");
     if (!allowed(redirectTo)) return fail(400, "That return address is not allowed");
     const out = await bf.call({ mode: "resend_confirmation", email, redirect_to: redirectTo });
-    return out.ok ? Response.json({ ok: true }) : refused(out);
+    return out.ok ? Response.json({ ok: true }) : refused(out, "signup resend");
   }
 
   return { signup, resend };
