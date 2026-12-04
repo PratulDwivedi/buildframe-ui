@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.25.0 (2026-12-04)
+
+Files on the customer's own address: no page, card, feed or mail shows the storage host.
+
+- **New `makeFileUrls({ supabaseUrl, product? })`** in `@buildframe/ui/core` returns `fileUrl`, `fileAbsolute` and `fileHtml`. A stored storage address of this project (the shared public bucket) becomes `/files/<tenant id>/<product>/<file>` on the page's own host; `fileAbsolute` adds the page's origin for Open Graph and Twitter cards, structured data, feeds and mail; `fileHtml` rewrites `src` and `href` values inside stored page text and leaves plain text alone. Anything that is not such an address (another project, another bucket, another product folder, a query or fragment, a type the route does not serve, a look-alike host, a normalised path) is returned unchanged, and a rewritten address is left as it is, so every call is safe to repeat.
+- **New for each product's `/files` route:** `parseFilePath`, `storageUrl`, `safeRange` and `answerHeaders`. Images and PDFs are served inline, Office and text files as a download, and `svg`, `html`, `js`, `xml`, `json` and anything unknown are refused, so script can never run on a customer's own domain. Every answer carries `nosniff` and a locked policy (a PDF without `sandbox`, which stops the browser's viewer); an image whose stored content type does not match its extension is refused.
+- The package decides nothing about tenants. The route asks the platform whether the host may read the folder in the address before it calls `storageUrl`; this package only shapes addresses and headers.
+- Tests first.
+
 ## 0.24.0 (2026-11-30)
 
 - **New `makeDateFormatter`** (also in `@buildframe/ui/core`) and **`useDateFormat`:** `date`, `time` and `dateTime` in the organisation's formats and zone, for printed dates. A plain `yyyy-mm-dd` is never moved to another day.

@@ -13,3 +13,4 @@ export { LINK_LIMITS, SOCIAL_NETWORKS, cleanFooter, cleanLinks, emptyFooter, foo
 export { trafficContext, browserTrafficContext, postTraffic, type TrafficEnv, type TrafficContext, type TrafficKeys } from "./traffic/client";
 export { parseDate, parseTime, formatDateText, formatTimeText, todayIn, type DateFormat, type TimeFormat } from "./datetime/parse";
 export { makeDateFormatter, type DateFormatter, type DateFormatSettings, type DateInputValue } from "./datetime/format";
+export { answerHeaders, makeFileUrls, parseFilePath, safeRange, storageUrl, type FileAddress, type FileUrlOptions, type FileUrls } from "./files/address";
