@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.26.0 (2026-12-05)
+
+A short list inside a bigger form is one shared component.
+
+- **New `EditableCards`** (`@buildframe/ui`): one card per row with Open, Remove and, when asked, Move up and down and Copy, then a New button. The caller draws the card body and opens its own panel; the component only edits the list it is given, within `max`. Read only (`canWrite` false) leaves just Open. Moved from a product with no change in behaviour.
+- Tests first.
+
 ## 0.25.2 (2026-12-05)
 
 A form's error in a slide-over is always in sight.
