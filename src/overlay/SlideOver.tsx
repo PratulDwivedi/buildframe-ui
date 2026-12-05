@@ -214,6 +214,8 @@ export function SlideOverForm({
       closeOnBackdrop={false}
       footer={(close) => (
         <>
+          {/* In the footer, not at the bottom of the scrolling form: on a long form the message was out of sight (0.25.2). */}
+          {error && <FormError message={error} className="basis-full" />}
           {footerExtra && <div className="mr-auto">{footerExtra}</div>}
           <Button variant="secondary" disabled={pending} onClick={close}>
             Cancel
@@ -227,7 +229,6 @@ export function SlideOverForm({
     >
       <form id={formId} onSubmit={onSubmit} className="space-y-5 p-5">
         {children}
-        <FormError message={error} />
       </form>
     </SlideOver>
   );

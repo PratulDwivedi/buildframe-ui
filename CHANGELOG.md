@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.25.2 (2026-12-05)
+
+A form's error in a slide-over is always in sight.
+
+- **`SlideOverForm` shows `error` in the footer, above Cancel and Save,** not at the bottom of the scrolling form. On a long form (a project with photos) the message was below the fold and the person had to scroll to learn why Save did nothing. No prop changes.
+- Tests first.
+
 ## 0.25.1 (2026-12-04)
 
 Two review leftovers on the sign up routes (`@buildframe/ui/server`).
