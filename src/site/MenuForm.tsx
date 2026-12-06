@@ -8,7 +8,8 @@ import type { ComboOption } from "../combobox/Combobox";
 import { PageSaveAction } from "../shell/PageSaveAction";
 import { useHasPageHeader } from "../shell/page-header";
 import { LinkRows } from "./LinkRows";
-import { LINK_LIMITS, menuErrors, type NavLink } from "./links";
+import { LINK_LIMITS, type NavLink } from "./links";
+import { DEFAULT_LINK_POLICY, type LinkPolicy } from "./link-policy";
 import { useFormSave } from "./useFormSave";
 
 const clean = (rows: NavLink[]): NavLink[] => rows.map((r) => ({ label: r.label.trim(), href: r.href.trim() }));
@@ -21,6 +22,7 @@ export function MenuForm({
   saveLabel = "Save menu",
   formId = "menu-form",
   max = LINK_LIMITS.menu,
+  policy = DEFAULT_LINK_POLICY,
 }: {
   value: NavLink[];
   linkOptions: ComboOption[];
@@ -28,10 +30,12 @@ export function MenuForm({
   saveLabel?: string;
   formId?: string;
   max?: number;
+  /** The product's one link policy (default: no phone or WhatsApp links). The same object must be used by its save action and its page. */
+  policy?: LinkPolicy;
 }) {
   const inTopbar = useHasPageHeader();
   const [rows, setRows] = React.useState<NavLink[]>(value);
-  const { errors, error, saved, pending, submit, touch } = useFormSave({ validate: () => menuErrors(clean(rows)), save: () => onSave(clean(rows)) });
+  const { errors, error, saved, pending, submit, touch } = useFormSave({ validate: () => policy.menuErrors(clean(rows)), save: () => onSave(clean(rows)) });
   const change = (r: NavLink[]) => {
     touch();
     setRows(r);

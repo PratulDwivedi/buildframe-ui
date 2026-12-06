@@ -14,6 +14,8 @@ export { FooterForm } from "./FooterForm";
 export { MenuForm } from "./MenuForm";
 export { LinkRows } from "./LinkRows";
 export { useFormSave } from "./useFormSave";
+export { WA_TEXT_MAX } from "./links";
+export { DEFAULT_LINK_POLICY, linkPolicy, linkProps, type LinkPolicy, type LinkPolicyOptions } from "./link-policy";
 export {
   LINK_LIMITS,
   SOCIAL_NETWORKS,

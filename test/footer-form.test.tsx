@@ -193,3 +193,35 @@ describe("MenuForm", () => {
     expect(await screen.findByText("You cannot change this")).toBeInTheDocument();
   });
 });
+
+describe("the link policy reaches the editors", () => {
+  const call: NavLink[] = [{ label: "Call us", href: "tel:+911234567890" }];
+  it("MenuForm saves a phone link only when its policy allows business contact", async () => {
+    const { linkPolicy } = await import("../src/site/link-policy");
+    const save = vi.fn(async (_l: NavLink[]) => ({ error: null as string | null }));
+    const { unmount } = render(<MenuForm value={call} linkOptions={options} onSave={save} policy={linkPolicy({ businessContact: true })} />);
+    await userEvent.click(screen.getByRole("button", { name: "Save menu" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+    expect(save.mock.calls[0]![0]).toEqual(call);
+    unmount();
+    const save2 = vi.fn(async (_l: NavLink[]) => ({ error: null as string | null }));
+    render(<MenuForm value={call} linkOptions={options} onSave={save2} />);
+    await userEvent.click(screen.getByRole("button", { name: "Save menu" }));
+    expect(save2).not.toHaveBeenCalled();
+    expect(await screen.findByText(/Phone links are not allowed/)).toBeInTheDocument();
+  });
+  it("FooterForm saves a WhatsApp link only when its policy allows business contact", async () => {
+    const { linkPolicy } = await import("../src/site/link-policy");
+    const v: FooterValue = { about: "", closing: "", groups: [{ title: "Contact", links: [{ label: "WhatsApp", href: "https://wa.me/919876543210?text=Hello" }] }], social: [] };
+    const save = vi.fn(async (_f: FooterValue) => ({ error: null as string | null }));
+    const { unmount } = render(<FooterForm value={v} linkOptions={options} onSave={save} policy={linkPolicy({ businessContact: true })} />);
+    await userEvent.click(screen.getByRole("button", { name: "Save footer" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+    expect(save.mock.calls[0]![0]).toEqual(v);
+    unmount();
+    const save2 = vi.fn(async (_f: FooterValue) => ({ error: null as string | null }));
+    render(<FooterForm value={v} linkOptions={options} onSave={save2} />);
+    await userEvent.click(screen.getByRole("button", { name: "Save footer" }));
+    expect(save2).not.toHaveBeenCalled();
+  });
+});

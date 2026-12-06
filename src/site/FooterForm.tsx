@@ -9,7 +9,8 @@ import { Combobox, type ComboOption } from "../combobox/Combobox";
 import { PageSaveAction } from "../shell/PageSaveAction";
 import { useHasPageHeader } from "../shell/page-header";
 import { LinkRows } from "./LinkRows";
-import { footerErrors, LINK_LIMITS, SOCIAL_NETWORKS, type FooterGroup, type FooterValue, type SocialLink, type SocialNetwork } from "./links";
+import { LINK_LIMITS, SOCIAL_NETWORKS, type FooterGroup, type FooterValue, type SocialLink, type SocialNetwork } from "./links";
+import { DEFAULT_LINK_POLICY, type LinkPolicy } from "./link-policy";
 import { useFormSave } from "./useFormSave";
 
 const NETWORK_OPTIONS: ComboOption[] = SOCIAL_NETWORKS.map((n) => ({ value: n.value, label: n.label }));
@@ -23,7 +24,7 @@ const clean = (f: FooterValue): FooterValue => ({
 
 /**
  * A footer: the text under the logo, the closing line, up to five columns of up to twelve links, and social links. The product supplies
- * `linkOptions` (its pages for the picker) and `onSave`. Phone numbers and WhatsApp addresses are refused (see `hrefError`). Save sits in the
+ * `linkOptions` (its pages for the picker) and `onSave`. Phone numbers and WhatsApp addresses are refused unless the product passes a `policy` that allows business contact (see `linkPolicy`). Save sits in the
  * page header when there is one (`PageSaveAction`).
  */
 export function FooterForm({
@@ -33,6 +34,7 @@ export function FooterForm({
   saveLabel = "Save footer",
   formId = "footer-form",
   children,
+  policy = DEFAULT_LINK_POLICY,
 }: {
   value: FooterValue;
   linkOptions: ComboOption[];
@@ -41,10 +43,12 @@ export function FooterForm({
   formId?: string;
   /** The product's own sections (for example a chat button), drawn inside the form after the social links, so one Save covers them. The product's `onSave` saves them. */
   children?: React.ReactNode;
+  /** The product's one link policy (default: no phone or WhatsApp links). The same object must be used by its save action and its page. */
+  policy?: LinkPolicy;
 }) {
   const inTopbar = useHasPageHeader();
   const [f, setF] = React.useState<FooterValue>(value);
-  const { errors, error, saved, pending, submit, touch } = useFormSave({ validate: () => footerErrors(clean(f)), save: () => onSave(clean(f)) });
+  const { errors, error, saved, pending, submit, touch } = useFormSave({ validate: () => policy.footerErrors(clean(f)), save: () => onSave(clean(f)) });
   const set = (p: Partial<FooterValue>) => {
     touch();
     setF((x) => ({ ...x, ...p }));

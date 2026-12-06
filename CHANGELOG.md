@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.27.0 (2026-12-06)
+
+One link policy per product, for a business number that is public by design.
+
+- **New `linkPolicy({ businessContact })`** (`@buildframe/ui/site` and `core`): one object a product creates once and uses everywhere (the editors, its save action, its page's draw-time clean). It returns the bound `hrefError`, `menuErrors`, `footerErrors`, `cleanLinks` and `cleanFooter`, so a link the form accepted can never be silently dropped when the page is drawn, or the reverse. `DEFAULT_LINK_POLICY` is today's behaviour: no phone link, no WhatsApp address, same words. With `businessContact: true` a product accepts `tel:` (an optional +, then 8 to 15 ASCII digits) and `https://wa.me/<8 to 15 digits>` with an optional percent-encoded `?text=` of at most 300 characters. Everything else on wa.me or whatsapp.com (api, web, chat, channel, a catalogue path), parameters, extensions, spaces, look-alike digits and `javascript:`, `data:`, `sms:` stay refused. Social links never accept a phone or WhatsApp address, under any policy.
+- **`MenuForm` and `FooterForm` take an optional `policy`** (default: `DEFAULT_LINK_POLICY`), so every existing screen is unchanged.
+- **New `linkProps(href)`**: `target="_blank"` and `rel="noopener noreferrer"` for an https address, nothing for the rest.
+- **New `src/site/link-vectors.json`**: one list of addresses each policy must accept or refuse, read by these tests and by a product's own database tests, so the TypeScript wall and the SQL wall cannot drift.
+- The plain `hrefError`, `menuErrors`, `footerErrors`, `cleanLinks` and `cleanFooter` keep their signatures and behaviour; their new trailing `businessContact` parameter is for the policy object, products use the policy.
+- **A stray argument never enables it:** only the boolean `true` turns business contact on (`["/a", tel].map(hrefError)` stays default). `WA_TEXT_MAX` is exported. The vectors file is reachable as `@buildframe/ui/site/link-vectors.json`; a reader skips keys that start with `_`.
+- **What a product must still do** is written at the top of `src/site/link-policy.ts`: escape `href` in markup, never decode `?text=`, one policy object everywhere, a database check that matches the vectors, the operator's number shown only after an opt in, one source for the JSON-LD telephone, `linkProps` on anchors.
+- **A stricter web address host, for every policy (a security tightening, found by the break pass).** A host is now ASCII letters, digits, dots and hyphens only, and a trailing dot no longer hides WhatsApp. Before, `https://wa.me./N`, `https://wa.me\N`, `https://wa%2eme/N`, `https://wa。me/N` and `https://whatsapp.com./send` were accepted as ordinary https links, and a browser sends all five to WhatsApp, so a number could be published under the default rule. They are refused now, with the same words as any other WhatsApp link where the host is recognised. A web address on an international domain is written in its ASCII (punycode) form. Real Estate's own page check (`hrefOk`) already refuses all of these, so nothing changes there; a product with links already stored in those forms would see them refused on the next save.
+- Tests first (128 new). No change for a product that does not pass a policy, except the host rule above.
+
 ## 0.26.0 (2026-12-05)
 
 A short list inside a bigger form is one shared component.
