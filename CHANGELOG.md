@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.29.0 (2026-12-07)
+
+Kit step S2: how a tenant site finds its tenant, as shared code. All under `@buildframe/ui/tenant-site/<module>`.
+
+- **`identity`**: the `TenantSiteIdentity` object a product writes once (product code, free host suffix, dev tenant variable, Google cookie name, the four request header names; none derived by a naming rule, so a product adopts without renaming anything), `isTenantLabel`, `tenantHeaderList`.
+- **`host`**: `lookupHost(rawHost, devTenant, id)`: real host as is; `<code>.localhost` and bare localhost for development. Reads no environment.
+- **`resolve`**: `createHostResolver({ rpc, params, map })` with the one minute cache and the fault rule (not found, status 404, is an answer and returns null; any other failure throws and is never cached), and `platformHostResolver(productCode)` for `bf_fn_resolve_host`.
+- **`context`** (server only): `createTenantContext({ identity, createClient, transform })` returns `getTenantRequest` (reads the proxy's headers) and `tenantClient(publicKey)` (the anon client that carries the tenant key). The product passes its own supabase-js `createClient`, so this package still does not depend on supabase-js.
+- **`convert`**: `withOwnFileAddresses`, `createOwnFileAddresses(productCode)`: storage addresses leave as `/files/...` on the visitor's own host.
+- **`not-found-page`**: `tenantNotFoundHtml(host, devHint?)`, the self-contained page for an unknown address.
+- No default sign up or cron paths and no product names live here. Tests are generic (`acme`, `example.test`); 9 mutation checks, 8 caught (the ninth is an equivalent change). Nothing existing changes.
+
 ## 0.28.0 (2026-12-07)
 
 Kit step S1: the small helpers every public tenant site repeats, moved here from a product.
