@@ -9,6 +9,6 @@ Last updated 2026-12-06. History is in `CHANGELOG.md`.
 - [x] S3 released as v0.30.0 (dd839f6) and live in Real Estate (64a0996, push C), production check passed 2026-12-07.
 - [x] S4 released as v0.31.0 (f33b31b), live in Real Estate (8e7ac33, push D). His Google sign-in on the demo tenant passed (2026-12-07).
 - [x] S5 released as v0.32.0 (75973b8), live in Real Estate (b15298b, push E).
-- [ ] Next: S6b (link policy wrapper test), S7 (may be dropped), S8 (close the kit).
-- [ ] Later releases add `@buildframe/ui/tenant-site` (host and tenant resolution, files route, rate and Turnstile helpers, Google relay routes, proxy factory). Needs `server-only` as a dependency with a vitest alias, and a `"./tenant-site/*"` export entry. Steps S1 to S5 of the plan.
+- [x] Kit closed 2026-12-07 (S6b test in Real Estate, S8 docs). S7 dropped: move a helper only when a second product needs it.
+- [ ] Before Ecomm adopts: make `headers.tenant` optional in the identity (Ecomm has no tenant header).
 - [ ] Products still holding their own copies after the kit exists: Ecomm (needs the proxy's all-paths `session` hook first), Sites, TripSetu, GenFashion (paused). Their own `PENDING.md` lines name the files.
