@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.33.0 (2026-12-07)
+
+- **`drawablePageHtml(html, links?)`** (from `core`): the draw-time check of a tenant's own page text, moved from Real Estate. With a `linkPolicy({ businessContact: true })` it also draws phone and WhatsApp links in the exact grammar of the policy; the default refuses them as before. It also accepts a picture addressed as the site's own `/files/<tenant>/<product>/<file>`.
+- No change for a product that does not use it.
+
 ## 0.32.0 (2026-12-07)
 
 Kit step S5: the front door of a tenant site, as a factory.

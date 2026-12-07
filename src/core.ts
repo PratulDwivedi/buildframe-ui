@@ -17,3 +17,4 @@ export { parseDate, parseTime, formatDateText, formatTimeText, todayIn, type Dat
 export { makeDateFormatter, type DateFormatter, type DateFormatSettings, type DateInputValue } from "./datetime/format";
 export { answerHeaders, makeFileUrls, parseFilePath, safeRange, storageUrl, type FileAddress, type FileUrlOptions, type FileUrls } from "./files/address";
 export { GREETING_MAX, greetingError, whatsappUrl } from "./lib/whatsapp";
+export { drawablePageHtml } from "./site/page-html";
