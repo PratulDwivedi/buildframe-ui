@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.31.0 (2026-12-07)
+
+Kit step S4: staff Google sign-in on a tenant site, as three routes written once. All under `@buildframe/ui/tenant-site/<module>`.
+
+- **`google-seal`**: `googleSeal(id)` gives `seal`, `open`, `bindingOf`, `STATE_SECONDS`, `TICKET_SECONDS`. The sealed `state` (to Google) and `ticket` (back from the relay) are AES-256-GCM, each under its own key, naming one host and expiring (ten minutes, one minute). The key label is derived: `<productCode>-google-<kind>`, so a product that adopts the kit keeps its exact keys and a sign-in started just before a deploy still completes.
+- **`google-relay`**: `googleRelay(id)` gives the one relay host (`login<hostSuffix>`), `isGoogleRelay`, `relayOrigin`, `signInHost`, `isLocalHost`. Pure.
+- **`google-routes`** (server only): `createGoogleRelayRoutes(id, deps)` returns `start`, `callback` and `finish`. The code is exchanged on the relay host and never passed on; a tenant's host gets only a ticket sealed for itself; finish checks the ticket's host and the browser's cookie, then that the person's OWN tenant is this tenant and the product's `mayEnter` agrees, and signs out and refuses otherwise. A production deployment refuses a state that names a local host. Collaborators (`google`, `getTenantRequest`, `resolveHost`, `lookupHost`, `createClient`, `callRpc`, `mayEnter`, `isGoogleError`, optional `landing`) are arguments, so a product's wrapper modules and test mocks stay in charge. `defaultLanding` keeps the landing inside /admin and out of the sign-in steps.
+- No change for a product that does not use it. Tests first, ported from the routes they replace (56 new); 23 mutation checks on the security lines, all caught.
+
 ## 0.30.0 (2026-12-07)
 
 Kit step S3: the public files route, as a factory.
