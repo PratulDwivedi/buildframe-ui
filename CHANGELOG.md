@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.30.0 (2026-12-07)
+
+Kit step S3: the public files route, as a factory.
+
+- **`tenant-site/files-route`**: `createFilesRoute({ id, fileAllowed, lookupHost })` returns the `GET` handler of `/files/[...path]`. The host decides the tenant (through `fileAllowed`, so a tenant id in the address can never choose it); every refusal is the same plain 404; storage is not touched for a refused address; one simple range is passed on, anything else dropped; the answer headers (nosniff, a locked content security policy, content type checked against the extension) are the existing `answerHeaders`. Collaborators are arguments, so a product's own wrapper modules and test mocks stay in charge.
+- **`tenant-site/allowed`** (server only): `fileAllowed` and `clearAllowedCache`, the one minute memory of the platform's `bf_fn_file_allowed` answer. A failed call throws and is never remembered.
+- **One behaviour change, found by the break pass:** when storage cannot be reached (the fetch itself fails) the route now answers an uncached 503 with `Retry-After: 60`. Before, the error was uncaught and the visitor got a framework 500.
+- Tests first (32 new, 10 mutation checks, one weak test strengthened: a missing file must answer an uncached 404).
+
 ## 0.29.0 (2026-12-07)
 
 Kit step S2: how a tenant site finds its tenant, as shared code. All under `@buildframe/ui/tenant-site/<module>`.
