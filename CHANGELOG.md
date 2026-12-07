@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.32.0 (2026-12-07)
+
+Kit step S5: the front door of a tenant site, as a factory.
+
+- **`tenant-site/proxy`** (for a product's `proxy.ts`): `createTenantProxy({ identity, openPaths, resolve, notFound, onResolveFault, devHint, isAdminPath, adminSession })`. In order: open paths pass untouched; the host is looked up; a resolver failure gets the product's fault answer; an unknown host 404 (noindex); a non-primary host 307 to the primary one (not in development); the identity's headers are stripped from the browser's request and set from the answer. A product that refreshes its session on every page passes `session` in place of `isAdminPath` and `adminSession`.
+- The redirect target is built by setting the path on the primary origin, so a path that starts with two slashes cannot change the host.
+- The matcher stays a literal in each product. A path it skips keeps the browser's own headers.
+- No change for a product that does not use it.
+
 ## 0.31.0 (2026-12-07)
 
 Kit step S4: staff Google sign-in on a tenant site, as three routes written once. All under `@buildframe/ui/tenant-site/<module>`.
