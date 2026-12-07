@@ -32,3 +32,4 @@ export {
   type SocialLink,
   type SocialNetwork,
 } from "./links";
+export { TurnstileWidget } from "./TurnstileWidget";

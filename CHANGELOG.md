@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.28.0 (2026-12-07)
+
+Kit step S1: the small helpers every public tenant site repeats, moved here from a product.
+
+- **New subpath `@buildframe/ui/tenant-site/<module>`** (server only, imported by module, no barrel): `rate` (`underLimit`: `ok`, `over` or `unavailable`; the caller decides open or closed, the helper never does), `visitor` (`clientIp`, `visitorKey`: a one-way 16 character name, the address is never kept), `turnstile` (`verifyTurnstile`, `turnstileMessage`; fails closed in production when the secret is missing, passes locally with a warning; the visitor's refusal text is the `unavailableMessage` option, with a neutral default). `rate` and `turnstile` import `server-only`, which is now a dependency, so a client component that pulls them in fails the build.
+- **`@buildframe/ui/core`** gains `GREETING_MAX`, `greetingError`, `whatsappUrl` (pure; the 10 digit Indian mobile rule and fixed `91` unchanged).
+- **`@buildframe/ui/site`** gains `TurnstileWidget` (renders only when `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is set).
+- Behaviour is the same as the product copies it replaces; no existing export changes. Tests first (18 new, 3 mutation checks caught, one weak test strengthened). `package-lock.json` also records the optional `recharts` peer that 0.2x had left out.
+
 ## 0.27.0 (2026-12-06)
 
 One link policy per product, for a business number that is public by design.

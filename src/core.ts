@@ -16,3 +16,4 @@ export { trafficContext, browserTrafficContext, postTraffic, type TrafficEnv, ty
 export { parseDate, parseTime, formatDateText, formatTimeText, todayIn, type DateFormat, type TimeFormat } from "./datetime/parse";
 export { makeDateFormatter, type DateFormatter, type DateFormatSettings, type DateInputValue } from "./datetime/format";
 export { answerHeaders, makeFileUrls, parseFilePath, safeRange, storageUrl, type FileAddress, type FileUrlOptions, type FileUrls } from "./files/address";
+export { GREETING_MAX, greetingError, whatsappUrl } from "./lib/whatsapp";
