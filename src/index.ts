@@ -4,6 +4,8 @@ export { Input, Textarea, Label, Field, FormError, FormNotice, Checkbox, inputCl
 export { StatusPill, Skeleton, EmptyState, Card, type Tone } from "./primitives/Status";
 export { ProgressBar, type ProgressTone } from "./primitives/Progress";
 export { RowsEditor, type RowColumn } from "./primitives/RowsEditor";
+export { PhotoList, type PhotoItem } from "./files/PhotoList";
+export { prepareImage, PHOTO_TYPES, PHOTO_MAX_BYTES } from "./files/prepare";
 export { EditableCards } from "./lists/EditableCards";
 
 // People

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.34.0 (2026-12-07)
+
+- **`PhotoList`**: an ordered list of pictures (add several, move, caption, remove; the first is the cover). The product passes `upload(file)`, so where the file goes and who may send it stay in the product.
+- **`prepareImage`**, `PHOTO_TYPES`, `PHOTO_MAX_BYTES`: shrinks a large phone photo in the browser before upload.
+- Moved from a product. No change for a product that does not use it.
+
 ## 0.33.0 (2026-12-07)
 
 - **`drawablePageHtml(html, links?)`** (from `core`): the draw-time check of a tenant's own page text, moved from Real Estate. With a `linkPolicy({ businessContact: true })` it also draws phone and WhatsApp links in the exact grammar of the policy; the default refuses them as before. It also accepts a picture addressed as the site's own `/files/<tenant>/<product>/<file>`.
