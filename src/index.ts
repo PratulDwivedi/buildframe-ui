@@ -41,6 +41,8 @@ export type { ViewPrefs, SavedView, Density, Layout } from "./data/prefs";
 // Dashboards
 export { StatTile, StatRow, DashCard, Change, BarSeries, ShareBars, PeriodSwitch, type StatTone, type StatSubTone, type StatLayout, type BarKey } from "./dashboard/Stats";
 export { periodChange, bucketSeries, pickPeriod, type PeriodChange, type SeriesPoint } from "./dashboard/series";
+export { PeriodBar, CountBars, HeatMap } from "./dashboard/ReportParts";
+export { dayIn, PERIODS, parsePeriod, periodHref, dayLong, rateText, tileText, heatGrid, hourText, WEEKDAYS, type Period, type Figure } from "./dashboard/report";
 
 // Customer domains
 export { DnsRecords } from "./domains/DnsRecords";

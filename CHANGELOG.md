@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.35.0 (2026-12-10)
+
+The parts a dashboard and a website analytics page share, moved from Real Estate and Fleetsite (the same code in both).
+
+- **`PeriodBar`** (7, 30, 90 days or a range of the person's own; keeps the open tab), **`CountBars`** (share bars with whole numbers the Indian way), **`HeatMap`** (views by weekday and hour), all from `@buildframe/ui`.
+- **`DayTrend`** from `@buildframe/ui/charts`: a per-day chart (rows keyed `day`) that reads days as "23 Nov".
+- Pure helpers (also from `@buildframe/ui/core`): `PERIODS`, `parsePeriod`, `periodHref`, `dayIn`, `dayLong`, `rateText`, `tileText(figure, format, custom?)`, `heatGrid`, `hourText`, `WEEKDAYS`, types `Period` and `Figure`. A format other than "count" and "rate" (money, hours) goes to the product's own `custom` function, so no product's formats live here.
+- Tests first, moved from the two products and extended (period limits of exactly 180 days, a repeated query value, rate base of 19 and 20, a day in a time zone, the busiest hour). The components are tested with the router mocked; the page behaviour in a browser is checked in each product.
+- No change for a product that does not use it.
+
 ## 0.34.0 (2026-12-07)
 
 - **`PhotoList`**: an ordered list of pictures (add several, move, caption, remove; the first is the cover). The product passes `upload(file)`, so where the file goes and who may send it stay in the product.
