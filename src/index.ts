@@ -44,6 +44,10 @@ export { periodChange, bucketSeries, pickPeriod, type PeriodChange, type SeriesP
 export { PeriodBar, CountBars, HeatMap } from "./dashboard/ReportParts";
 export { dayIn, PERIODS, parsePeriod, periodHref, dayLong, rateText, tileText, heatGrid, hourText, WEEKDAYS, type Period, type Figure } from "./dashboard/report";
 
+// Plan and usage card
+export { PlanCard } from "./plan/PlanCard";
+export { PLAN_STATUS, planMeters, planNote, showPlanCard, sizeLabel, storageRefusal, trialDaysText, type PlanMeter, type PlanMeterRow, type PlanNotes, type PlanUsage } from "./plan/plan";
+
 // Customer domains
 export { DnsRecords } from "./domains/DnsRecords";
 export { DomainsCard, DOMAINS_URL, mayOpenDomains } from "./domains/DomainsCard";

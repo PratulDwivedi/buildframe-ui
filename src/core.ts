@@ -5,6 +5,7 @@ export { inviteDoor, isInviteClosed, INVITE_CLOSED, type Invitation, type Invite
 export { safeNext, authMessage, signInErrorText, AUTH_MESSAGES, type AuthMessageCode } from "./auth/messages";
 export * from "./dashboard/series";
 export * from "./dashboard/report";
+export { PLAN_STATUS, planMeters, planNote, showPlanCard, sizeLabel, storageRefusal, trialDaysText, type PlanMeter, type PlanMeterRow, type PlanNotes, type PlanUsage } from "./plan/plan";
 export { domainStatus, type DnsRecord, type DomainStatus } from "./domains/status";
 export { CATEGORY_COUNT, categoryOf, categoryStyle } from "./lib/category";
 export { themeInitScript, type ThemeDefault } from "./theme/init";

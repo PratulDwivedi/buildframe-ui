@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.39.0 (2026-12-15)
+
+- **`PlanCard`**: the dashboard card for a tenant's plan: the plan name, a status pill, the days left of a trial and one bar per limit the plan sets. Moved here because two products already carried their own copy; a third was the trigger. `<PlanCard usage={usage} meters={[{ key: "items", label: "Menu items" }, { key: "storage_mb", label: "Pictures and files", format: "size" }]} notes={...} />`. The product says which limits to show; `notes` replaces the line under the bars for `trial`, `suspended` or `active`. Absent when there is nothing to say.
+- **Pure helpers** (also from `@buildframe/ui/core`): `planMeters`, `showPlanCard`, `trialDaysText`, `planNote`, `sizeLabel`, `storageRefusal` (why an upload was refused when the plan's storage is used up), `PLAN_STATUS`, types `PlanUsage`, `PlanMeterRow`, `PlanMeter`, `PlanNotes`. A limit of zero reads as full, a missing usage figure as none.
+- Tests first (16). The bars' look at 400px and in dark mode is checked in each product.
+- No change for a product that does not use it.
+
 ## 0.38.0 (2026-12-15)
 
 - **Page style** on the Appearance screen: `AppearanceValue.style` (`"" | "warm" | "cool"`, blank keeps the product's own default), `PAGE_STYLES`, `isPageStyle`, type `PageStyle`, checked by `appearanceErrors`.
