@@ -10,7 +10,7 @@ import { useHasPageHeader } from "../shell/page-header";
 import { ColorField } from "./ColorField";
 import { AppearanceSample } from "./AppearanceSample";
 import { useFormSave } from "./useFormSave";
-import { APPEARANCE_MODES, appearanceErrors, type AppearanceMode, type AppearanceValue } from "./appearance";
+import { APPEARANCE_MODES, appearanceErrors, PAGE_STYLES, type AppearanceMode, type AppearanceValue, type PageStyle } from "./appearance";
 
 export type ImageSlot = {
   /** "logo", "favicon", or a default picture's slot name. */
@@ -36,6 +36,7 @@ export function AppearanceForm({
   renderImage,
   saveLabel = "Save appearance",
   formId = "appearance-form",
+  pageStyles = false,
 }: {
   value: AppearanceValue;
   /** The tenant's name, for the sample. */
@@ -46,6 +47,8 @@ export function AppearanceForm({
   saveLabel?: string;
   /** The form's id, which the header Save button points at. */
   formId?: string;
+  /** Show the Warm or Cool page style choice (a product whose pages can use either). */
+  pageStyles?: boolean;
 }) {
   const inTopbar = useHasPageHeader();
   const [f, setF] = React.useState<AppearanceValue>(value);
@@ -81,6 +84,11 @@ export function AppearanceForm({
             <ColorField id="ap-brand-dark" label="Primary in dark mode" hint="Optional. Blank uses the primary." value={f.brandDark} error={errors.brandDark} onChange={(v) => set("brandDark", v)} />
             <ColorField id="ap-accent" label="Accent colour" hint="Badges and small highlights." value={f.accent} error={errors.accent} onChange={(v) => set("accent", v)} />
           </div>
+          {pageStyles ? (
+            <Field label="Page style" htmlFor="ap-style" hint="The page background, text and line colours." error={errors.style}>
+              <Combobox id="ap-style" required value={f.style || "cool"} onChange={(v) => set("style", v as PageStyle)} options={PAGE_STYLES.map((m) => ({ value: m.value, label: m.label }))} />
+            </Field>
+          ) : null}
           <AppearanceSample value={f} name={name} />
           <Field label="Default mode" htmlFor="ap-mode" hint="What a first-time visitor sees. A visitor who switches keeps their own choice." error={errors.mode}>
             <Combobox id="ap-mode" required value={f.mode} onChange={(v) => set("mode", v as AppearanceMode)} options={APPEARANCE_MODES.map((m) => ({ value: m.value, label: m.label }))} />

@@ -11,6 +11,14 @@ export const APPEARANCE_MODES = [
 export type AppearanceMode = (typeof APPEARANCE_MODES)[number]["value"];
 export const isAppearanceMode = (v: unknown): v is AppearanceMode => APPEARANCE_MODES.some((m) => m.value === v);
 
+/** The page, text and line colours: the platform's blue-grey ("cool") or warm stone ("warm"). */
+export const PAGE_STYLES = [
+  { value: "warm", label: "Warm (cream and stone)" },
+  { value: "cool", label: "Cool (blue-grey)" },
+] as const;
+export type PageStyle = (typeof PAGE_STYLES)[number]["value"];
+export const isPageStyle = (v: unknown): v is PageStyle => PAGE_STYLES.some((m) => m.value === v);
+
 export type AppearanceValue = {
   logoUrl: string;
   faviconUrl: string;
@@ -19,6 +27,8 @@ export type AppearanceValue = {
   brandDark: string;
   accent: string;
   mode: AppearanceMode;
+  /** "" keeps the product's own default style. */
+  style: PageStyle | "";
   /** Show the name beside the logo (off when the logo already holds the name). */
   showName: boolean;
   /** Show visitors the light or dark switch. */
@@ -34,6 +44,7 @@ export const emptyAppearance = (): AppearanceValue => ({
   brandDark: "",
   accent: "",
   mode: "system",
+  style: "",
   showName: true,
   showToggle: true,
   images: {},
@@ -49,6 +60,7 @@ export function appearanceErrors(v: AppearanceValue): Record<string, string> {
   if (!colour(v.brandDark)) e.brandDark = "Use a colour like #93c5fd, or leave it blank";
   if (!colour(v.accent)) e.accent = "Use a colour like #facc15, or leave it blank";
   if (!isAppearanceMode(v.mode)) e.mode = "Choose light, dark or the visitor's device";
+  if (v.style !== "" && !isPageStyle(v.style)) e.style = "Choose warm or cool";
   if (!https(v.logoUrl)) e.logoUrl = "The logo must be uploaded here, not a web link";
   if (!https(v.faviconUrl)) e.faviconUrl = "The favicon must be uploaded here, not a web link";
   for (const [slot, url] of Object.entries(v.images)) if (!https(url)) e[`image:${slot}`] = "That picture must be uploaded here, not a web link";
@@ -56,7 +68,7 @@ export function appearanceErrors(v: AppearanceValue): Record<string, string> {
 }
 
 /** The colours as `brandCss` wants them: a blank or bad colour is null, so the platform default stays. */
-export function brandFromAppearance(v: Pick<AppearanceValue, "brand" | "brandDark" | "accent">): Pick<BrandColours, "brand" | "brandDark" | "accent"> {
+export function brandFromAppearance(v: Pick<AppearanceValue, "brand" | "brandDark" | "accent"> & { style?: AppearanceValue["style"] }): BrandColours {
   const hex = (s: string) => (isHex(s) ? s : null);
-  return { brand: hex(v.brand), brandDark: hex(v.brandDark), accent: hex(v.accent) };
+  return { brand: hex(v.brand), brandDark: hex(v.brandDark), accent: hex(v.accent), ...(v.style === "warm" ? { neutrals: "warm" as const } : {}) };
 }

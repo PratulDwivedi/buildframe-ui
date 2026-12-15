@@ -118,3 +118,18 @@ describe("inside a page header", () => {
     await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
   });
 });
+
+describe("AppearanceForm page style", () => {
+  const save = vi.fn(async (_v: AppearanceValue) => ({ error: null as string | null }));
+  it("is not shown unless the product asks for it", () => {
+    render(<AppearanceForm value={emptyAppearance()} name="Acme" onSave={save} renderImage={() => null} />);
+    expect(screen.queryByText("Page style")).toBeNull();
+  });
+  it("shows the saved style, and a blank one as the platform's cool", () => {
+    const { unmount } = render(<AppearanceForm value={{ ...emptyAppearance(), style: "warm" }} name="Acme" onSave={save} renderImage={() => null} pageStyles />);
+    expect(screen.getByLabelText("Page style")).toHaveValue("Warm (cream and stone)");
+    unmount();
+    render(<AppearanceForm value={emptyAppearance()} name="Acme" onSave={save} renderImage={() => null} pageStyles />);
+    expect(screen.getByLabelText("Page style")).toHaveValue("Cool (blue-grey)");
+  });
+});

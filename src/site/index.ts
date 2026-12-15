@@ -7,8 +7,11 @@ export {
   brandFromAppearance,
   emptyAppearance,
   isAppearanceMode,
+  isPageStyle,
+  PAGE_STYLES,
   type AppearanceMode,
   type AppearanceValue,
+  type PageStyle,
 } from "./appearance";
 export { FooterForm } from "./FooterForm";
 export { MenuForm } from "./MenuForm";

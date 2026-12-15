@@ -65,3 +65,17 @@ describe("themeInitScript with a default mode", () => {
     expect(() => themeInitScript("k", "x');alert(1);('" as never)).toThrow();
   });
 });
+
+describe("page style", () => {
+  it("is blank, warm or cool, and nothing else", () => {
+    expect(appearanceErrors(ok())).toEqual({});
+    expect(appearanceErrors(ok({ style: "warm" }))).toEqual({});
+    expect(appearanceErrors(ok({ style: "cool" }))).toEqual({});
+    expect(appearanceErrors(ok({ style: "neon" as never })).style).toBeTruthy();
+  });
+  it("gives warm neutrals only for warm; cool and blank keep the platform's", () => {
+    expect(brandFromAppearance(ok({ style: "warm" })).neutrals).toBe("warm");
+    expect(brandFromAppearance(ok({ style: "cool" })).neutrals).toBeUndefined();
+    expect(brandFromAppearance(ok()).neutrals).toBeUndefined();
+  });
+});

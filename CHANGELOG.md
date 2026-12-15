@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.38.0 (2026-12-15)
+
+- **Page style** on the Appearance screen: `AppearanceValue.style` (`"" | "warm" | "cool"`, blank keeps the product's own default), `PAGE_STYLES`, `isPageStyle`, type `PageStyle`, checked by `appearanceErrors`.
+- **`<AppearanceForm pageStyles />`** shows a "Page style" choice (Warm or Cool); off unless the product asks, so no other product's screen changes.
+- **`brandFromAppearance`** now also gives `neutrals: "warm"` for a warm style (and nothing otherwise), ready for `brandCss`.
+- No change for a product that does not use it.
+
 ## 0.37.0 (2026-12-15)
 
 - **`brandCss({ ..., neutrals: "warm" })`**: warm stone page, text and line colours (light and dark) in place of the platform's blue-grey, for a product whose design asks for them. Off unless asked; the brand and accent output is unchanged. `neutrals` alone (no brand colour) works.
