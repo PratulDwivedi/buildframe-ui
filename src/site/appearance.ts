@@ -56,7 +56,7 @@ export function appearanceErrors(v: AppearanceValue): Record<string, string> {
 }
 
 /** The colours as `brandCss` wants them: a blank or bad colour is null, so the platform default stays. */
-export function brandFromAppearance(v: Pick<AppearanceValue, "brand" | "brandDark" | "accent">): Required<{ [K in keyof BrandColours]: string | null }> {
+export function brandFromAppearance(v: Pick<AppearanceValue, "brand" | "brandDark" | "accent">): Pick<BrandColours, "brand" | "brandDark" | "accent"> {
   const hex = (s: string) => (isHex(s) ? s : null);
   return { brand: hex(v.brand), brandDark: hex(v.brandDark), accent: hex(v.accent) };
 }

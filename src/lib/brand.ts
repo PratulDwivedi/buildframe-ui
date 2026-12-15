@@ -45,6 +45,16 @@ function textSafe(hex: string, surface: string, dir: 1 | -1): string {
   return c;
 }
 
+/** Warm neutrals (stone, not blue-grey) for a product whose design asks for them: page, cards, text and lines. */
+const WARM = {
+  light:
+    "--bf-canvas:#fbf8f5;--bf-surface-alt:#f4eee8;--bf-ink:#1f1a17;--bf-copy:#3a322d;--bf-muted:#6f645d;" +
+    "--bf-line:#eee6df;--bf-line-strong:#ddd2c9;--bf-neutral-bg:#f4eee8;--bf-neutral-ink:#6f645d;",
+  dark:
+    "--bf-canvas:#17120f;--bf-surface:#201a16;--bf-surface-alt:#2a231e;--bf-ink:#f7f1ec;--bf-copy:#d5cbc3;--bf-muted:#ab9f96;" +
+    "--bf-line:#352d27;--bf-line-strong:#483e36;--bf-neutral-bg:#2a231e;--bf-neutral-ink:#ab9f96;",
+};
+
 function vars(brand: string | undefined, accent: string | undefined, dark: boolean): string {
   let css = "";
   if (isHex(brand)) {
@@ -69,6 +79,8 @@ export type BrandColours = {
   brandDark?: string | null;
   /** The second colour (highlights). */
   accent?: string | null;
+  /** "warm" swaps the blue-grey page, text and line colours for warm stone ones, light and dark. Anything else keeps the platform's. */
+  neutrals?: "warm" | null;
 };
 
 /**
@@ -76,11 +88,12 @@ export type BrandColours = {
  * .dark and device-preference blocks whatever order the stylesheets load in. Returns "" when no
  * colour is valid, so the InsightUno defaults stand.
  */
-export function brandCss({ brand, brandDark, accent }: BrandColours): string {
+export function brandCss({ brand, brandDark, accent, neutrals }: BrandColours): string {
   const b = brand ?? undefined;
   const bd = isHex(brandDark) ? brandDark : b;
-  const light = vars(b, accent ?? undefined, false);
-  const dark = vars(bd, accent ?? undefined, true);
+  const warm = neutrals === "warm";
+  const light = (warm ? WARM.light : "") + vars(b, accent ?? undefined, false);
+  const dark = (warm ? WARM.dark : "") + vars(bd, accent ?? undefined, true);
   let css = "";
   if (light) css += `:root:root:root{${light}}`;
   if (dark) {
