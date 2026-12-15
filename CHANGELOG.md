@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.36.0 (2026-12-15)
+
+- **`DomainsCard`**: the Settings card "Your own web address" (the address the site answers on, and a button to the account's Domains page), moved from Fleetsite and Foodsite, where the same code stood twice. `<DomainsCard address={host} />`; optional `url` for another Domains page.
+- **`mayOpenDomains(scopes, productCode)`**: true when the person holds `<productCode>.domains:read`. **`DOMAINS_URL`** is the account's Domains page.
+- No change for a product that does not use it.
+
 ## 0.35.0 (2026-12-10)
 
 The parts a dashboard and a website analytics page share, moved from Real Estate and Fleetsite (the same code in both).

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { DnsRecords, domainStatus, type DnsRecord } from "../src";
+import { DnsRecords, DomainsCard, DOMAINS_URL, domainStatus, mayOpenDomains, type DnsRecord } from "../src";
 
 const records: DnsRecord[] = [
   { type: "A", name: "acme.example", value: "192.0.2.1" },
@@ -52,5 +52,33 @@ describe("DnsRecords", () => {
   it("draws nothing without records", () => {
     const { container } = render(<DnsRecords records={[]} />);
     expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("mayOpenDomains", () => {
+  it("needs the product's own right to see domains", () => {
+    expect(mayOpenDomains(["shop.domains:read"], "shop")).toBe(true);
+    expect(mayOpenDomains(["shop.domains:manage"], "shop")).toBe(false);
+    expect(mayOpenDomains(["other.domains:read"], "shop")).toBe(false);
+    expect(mayOpenDomains([], "shop")).toBe(false);
+  });
+});
+
+describe("DomainsCard", () => {
+  it("names the current address and opens the Domains page in a new tab", () => {
+    render(<DomainsCard address="acme.example.com" />);
+    expect(screen.getByText("acme.example.com")).toBeInTheDocument();
+    const link = screen.getByRole("link", { name: "Open Domains" });
+    expect(link).toHaveAttribute("href", DOMAINS_URL);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link.getAttribute("rel")).toContain("noopener");
+  });
+  it("opens another Domains page when given one", () => {
+    render(<DomainsCard address="acme.example.com" url="https://account.example.test/admin/domains" />);
+    expect(screen.getByRole("link", { name: "Open Domains" })).toHaveAttribute("href", "https://account.example.test/admin/domains");
+  });
+  it("writes no dashes in the copy", () => {
+    const { container } = render(<DomainsCard address="x.example.com" />);
+    expect(container.textContent).not.toMatch(/[–—]/);
   });
 });

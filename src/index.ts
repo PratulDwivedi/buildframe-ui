@@ -46,6 +46,7 @@ export { dayIn, PERIODS, parsePeriod, periodHref, dayLong, rateText, tileText, h
 
 // Customer domains
 export { DnsRecords } from "./domains/DnsRecords";
+export { DomainsCard, DOMAINS_URL, mayOpenDomains } from "./domains/DomainsCard";
 export { domainStatus, type DnsRecord, type DomainStatus } from "./domains/status";
 
 // Help panel (the "?" at the right end of a page header)
