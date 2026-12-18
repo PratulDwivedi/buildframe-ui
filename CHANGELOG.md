@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.43.0 (2026-12-18)
+
+- **The platform's machine-readable `code` now reaches a product's sign up form.** `createBf().call` keeps `code` on a failed result (`{ ok: false, error, status, code? }`), `signUpOrganisation` returns it, and the sign up route answers `{ ok: false, error, code }` for a platform refusal below 500. The first code is `existing_account` (`bf-signup` v16): the address already has a Buildframe account, so a form can offer "Sign in to add <product> to your account" instead of a dead end. A response without a code is unchanged, and server errors still become the plain "try again" sentence.
+- Tests (2) written with the change. Nothing in a browser to check; the form wording is each product's.
+
 ## 0.42.0 (2026-12-18)
 
 - **WhatsApp as a footer social network, opt-in.** `FooterForm` offers a WhatsApp row only when the product's policy is `linkPolicy({ businessContact: true })`; by default nothing changes and a WhatsApp address is still refused. The address must be the strict `https://wa.me/<number>` link (optionally `?text=`) of `hrefError`; `api.whatsapp.com`, `web.whatsapp.com`, `chat.whatsapp.com` and look-alike hosts stay refused. New exports `WHATSAPP_NETWORK` and `socialNetworks(businessContact)`; `socialUrlError`, `footerErrors` and `cleanFooter` take the policy.

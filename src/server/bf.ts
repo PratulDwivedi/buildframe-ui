@@ -7,14 +7,14 @@ import { createHash } from "node:crypto";
  *
  * Server only. `createBf("qevli")` binds the product name once; the body's own `product` can never override it.
  */
-export type BfResult<T> = ({ ok: true } & T) | { ok: false; error: string; status?: number };
+export type BfResult<T> = ({ ok: true } & T) | { ok: false; error: string; status?: number; code?: string };
 
 export type BfEnv = { url?: string; secretKey?: string };
 
 export type SignupInput = { companyName: string; fullName: string; email: string; password: string; redirectTo: string };
 export type SignupResult =
   | { ok: true; tenantCode: string; companyName: string; mailSent: boolean; mailError: string | null }
-  | { ok: false; error: string };
+  | { ok: false; error: string; code?: string };
 
 /** Reads the usual environment names. `||`, not `??`: a Vercel Sensitive variable can exist and be EMPTY. */
 export const bfEnvFromProcess = (): BfEnv => ({
@@ -48,9 +48,9 @@ export function createBf(product: string, env: BfEnv | (() => BfEnv) = bfEnvFrom
     } catch {
       return { ok: false, error: "Could not reach the platform. Try again in a minute." };
     }
-    const out = (await res.json().catch(() => null)) as (BfResult<T> & { error?: string }) | null;
+    const out = (await res.json().catch(() => null)) as (BfResult<T> & { error?: string; code?: string }) | null;
     if (!out) return { ok: false, error: `The platform did not answer (${res.status})`, status: res.status };
-    if (!out.ok) return { ok: false, error: out.error ?? "Unknown error", status: res.status };
+    if (!out.ok) return { ok: false, error: out.error ?? "Unknown error", status: res.status, ...(typeof out.code === "string" ? { code: out.code } : {}) };
     return out;
   }
 
@@ -65,7 +65,7 @@ export function createBf(product: string, env: BfEnv | (() => BfEnv) = bfEnvFrom
       redirect_to: input.redirectTo,
       data: {},
     });
-    if (!out.ok) return { ok: false, error: out.error };
+    if (!out.ok) return { ok: false, error: out.error, ...(out.code ? { code: out.code } : {}) };
     return { ok: true, tenantCode: out.tenant_code, companyName: out.company_name, mailSent: out.mail_sent, mailError: out.mail_error };
   }
 

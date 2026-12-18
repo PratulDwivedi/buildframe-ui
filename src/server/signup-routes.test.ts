@@ -81,6 +81,13 @@ describe("createSignupRoutes: signup", () => {
     expect(await res.json()).toEqual({ ok: false, error: "Signup is not open for Acme" });
   });
 
+  it("passes the platform's code through so a form can tell an existing account from other refusals", async () => {
+    vi.stubGlobal("fetch", reply({ ok: false, error: "you@example.com already has a Buildframe account. Sign in instead", code: "existing_account" }, 409));
+    const res = await createSignupRoutes(options()).signup(post(good));
+    expect(res.status).toBe(409);
+    expect(await res.json()).toEqual({ ok: false, error: "you@example.com already has a Buildframe account. Sign in instead", code: "existing_account" });
+  });
+
   it("answers 502 when the platform cannot be reached, with words a visitor can read and the cause only in the log", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));

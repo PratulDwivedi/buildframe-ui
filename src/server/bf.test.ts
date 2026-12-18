@@ -46,6 +46,11 @@ describe("createBf", () => {
     expect(await createBf("qevli", env).call({})).toMatchObject({ ok: false, status: 502 });
   });
 
+  it("keeps the platform's machine-readable code", async () => {
+    vi.stubGlobal("fetch", reply({ ok: false, error: "Already has an account", code: "existing_account" }, 409));
+    expect(await createBf("qevli", env).call({})).toEqual({ ok: false, error: "Already has an account", status: 409, code: "existing_account" });
+  });
+
   it("passes the platform's own error and status through", async () => {
     vi.stubGlobal("fetch", reply({ ok: false, error: "Email already used" }, 409));
     expect(await createBf("qevli", env).call({})).toEqual({ ok: false, error: "Email already used", status: 409 });

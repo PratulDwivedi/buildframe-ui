@@ -21,15 +21,15 @@ export type SignupRoutesOptions = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
-const fail = (status: number, error: string) => Response.json({ ok: false, error }, { status });
+const fail = (status: number, error: string, code?: string) => Response.json(code ? { ok: false, error, code } : { ok: false, error }, { status });
 const TRY_LATER = "We could not finish this just now. Please try again in a minute.";
 /**
  * The platform's own refusals (a status below 500, such as "Signup is not open" or "already has an account") are written for the visitor and keep
  * their status. Anything else (the platform not reached, a server error, a database or configuration message) says nothing useful to a visitor and
  * can show how the system is built, so the visitor gets one plain sentence and the real cause goes to the log.
  */
-const refused = (out: { error: string; status?: number }, where: string) => {
-  if (out.status !== undefined && out.status >= 400 && out.status < 500) return fail(out.status, out.error);
+const refused = (out: { error: string; status?: number; code?: string }, where: string) => {
+  if (out.status !== undefined && out.status >= 400 && out.status < 500) return fail(out.status, out.error, out.code);
   console.error(`[${where}] platform call failed:`, out.status ?? "not reached", out.error);
   return fail(out.status === undefined ? 502 : out.status >= 500 ? out.status : 502, TRY_LATER);
 };
