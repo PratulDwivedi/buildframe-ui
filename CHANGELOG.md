@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.40.0 (2026-12-18)
+
+- **`ConfirmDialog`** and **`useConfirm`**: the "are you sure" dialog, in place of `window.confirm`. A bottom sheet on a phone, a centred card on a desktop; Escape and a click outside cancel (not while pending), Tab stays inside, focus returns to where it was, a `tone="danger"` action starts on Cancel. `<ConfirmDialog open title message confirmLabel tone pending onConfirm onCancel />`, or `const { confirm, dialog } = useConfirm()` then `if (!(await confirm({ title, tone: "danger" }))) return;` and render `{dialog}`.
+- Tests first (8). Behaviour in a real browser (focus, Escape, the phone sheet at 400px) is checked in the first product that adopts it.
+- No change for a product that does not use it.
+
 ## 0.39.0 (2026-12-15)
 
 - **`PlanCard`**: the dashboard card for a tenant's plan: the plan name, a status pill, the days left of a trial and one bar per limit the plan sets. Moved here because two products already carried their own copy; a third was the trigger. `<PlanCard usage={usage} meters={[{ key: "items", label: "Menu items" }, { key: "storage_mb", label: "Pictures and files", format: "size" }]} notes={...} />`. The product says which limits to show; `notes` replaces the line under the bars for `trial`, `suspended` or `active`. Absent when there is nothing to say.

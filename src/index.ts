@@ -28,6 +28,7 @@ export { parseDate, parseTime, formatDateText, formatTimeText, todayIn, type Dat
 
 // Overlays
 export { SlideOver, SlideOverForm, type SlideOverWidth } from "./overlay/SlideOver";
+export { ConfirmDialog, useConfirm, type ConfirmOptions, type ConfirmTone } from "./overlay/ConfirmDialog";
 export { Popover, MenuItem, MenuLabel, MenuSeparator, menuItemClass } from "./overlay/Menu";
 
 // Lists

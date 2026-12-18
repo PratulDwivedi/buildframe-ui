@@ -26,7 +26,7 @@ a fix means tag, then bump the pin in each app.
 | G4 | Base element rules | Body colour, heading font, pointer cursor on buttons, reduced motion. Every app carries its own copy. |
 | G5 | Form field borders | `bf-line-strong` is about 1.4:1 on the page; WCAG 1.4.11 asks 3:1 for a control edge. Decide on `--bf-input-line` before changing, it makes every field heavier. |
 | G6 | Playground | A small Next app that renders every component, light and dark, for 400px checks. Not built. Focus trap and keyboard handling under SlideOver, Menu and Combobox are tested only in unit tests until it exists. |
-| G7 | Primitives not yet shared | Switch, Dialog (confirm). Add when the first app needs them, from the most evolved local copy. |
+| G7 | Primitives not yet shared | Switch. (Confirm dialog built, 0.40.0.) Add when the first app needs them, from the most evolved local copy. |
 
 ## 3. DataTable, later
 
