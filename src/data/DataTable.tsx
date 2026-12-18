@@ -20,6 +20,7 @@ import { Button } from "../primitives/Button";
 import { Checkbox, Input, inputClass } from "../primitives/Field";
 import { Combobox, type ComboOption } from "../combobox/Combobox";
 import { MultiCombobox } from "../combobox/MultiCombobox";
+import { DateField } from "../datetime/fields";
 import { PageActions } from "../shell/page-header";
 import { PAGE_SIZES, rangeParams, splitMany, type ListQuery } from "./list";
 import { emptyPrefs, loadPrefs, orderColumns, savePrefs, type ViewPrefs } from "./prefs";
@@ -702,16 +703,12 @@ function FilterControl({
 
   if (f.type === "date") {
     return (
-      <label className="flex w-[calc(50%-0.25rem)] items-center gap-1.5 sm:w-auto">
+      <div className="flex w-[calc(50%-0.25rem)] items-center gap-1.5 sm:w-auto">
         <span className="text-xs text-bf-muted">{f.placeholder}</span>
-        <Input
-          type="date"
-          value={query.filters[f.param] ?? ""}
-          onChange={(e) => push({ [f.param]: e.target.value, ...clears })}
-          aria-label={f.placeholder}
-          className="h-9 px-2 text-[13px] sm:w-36"
-        />
-      </label>
+        <div className="min-w-0 flex-1 sm:w-36 sm:flex-none">
+          <DateField value={query.filters[f.param] ?? ""} onChange={(v) => push({ [f.param]: v, ...clears })} aria-label={f.placeholder} className="h-9 px-2 text-[13px]" />
+        </div>
+      </div>
     );
   }
 
@@ -721,23 +718,25 @@ function FilterControl({
       <fieldset className="flex w-full items-center gap-1.5 sm:w-auto">
         <legend className="sr-only">{name}</legend>
         <span className="shrink-0 text-xs text-bf-muted">{name}</span>
-        <Input
-          type="date"
-          value={query.filters[a] ?? ""}
-          max={query.filters[b] || undefined}
-          onChange={(e) => push({ [a]: e.target.value, ...clears })}
-          aria-label={`${name} from`}
-          className="h-9 min-w-0 flex-1 px-2 text-[13px] sm:w-36 sm:flex-none"
-        />
+        <div className="min-w-0 flex-1 sm:w-36 sm:flex-none">
+          <DateField
+            value={query.filters[a] ?? ""}
+            max={query.filters[b] || undefined}
+            onChange={(v) => push({ [a]: v, ...clears })}
+            aria-label={`${name} from`}
+            className="h-9 px-2 text-[13px]"
+          />
+        </div>
         <span className="text-xs text-bf-muted">to</span>
-        <Input
-          type="date"
-          value={query.filters[b] ?? ""}
-          min={query.filters[a] || undefined}
-          onChange={(e) => push({ [b]: e.target.value, ...clears })}
-          aria-label={`${name} to`}
-          className="h-9 min-w-0 flex-1 px-2 text-[13px] sm:w-36 sm:flex-none"
-        />
+        <div className="min-w-0 flex-1 sm:w-36 sm:flex-none">
+          <DateField
+            value={query.filters[b] ?? ""}
+            min={query.filters[a] || undefined}
+            onChange={(v) => push({ [b]: v, ...clears })}
+            aria-label={`${name} to`}
+            className="h-9 px-2 text-[13px]"
+          />
+        </div>
       </fieldset>
     );
   }

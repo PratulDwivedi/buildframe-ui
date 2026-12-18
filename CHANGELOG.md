@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.41.0 (2026-12-18)
+
+- **`DataTable` date filters use the shared date field.** A `date` filter and a `date-range` filter drew the browser's own `<input type="date">`, so a list's date box looked and behaved unlike every other date in the product. Both now draw `DateField`: the date is typed or picked in the organisation's format (put `DateFormatProvider` around the signed-in area; without one it reads dd/mm/yyyy in the device's zone), and the URL still carries plain `yyyy-mm-dd` in the same parameters, so no screen's filters, links or database function change.
+- A box left half typed shows its message under the box and does not change the list until the date is complete; emptying a box removes its parameter.
+- Tests first (4). The look at 400px and the picker's keyboard handling are checked in each product.
+
 ## 0.40.0 (2026-12-18)
 
 - **`ConfirmDialog`** and **`useConfirm`**: the "are you sure" dialog, in place of `window.confirm`. A bottom sheet on a phone, a centred card on a desktop; Escape and a click outside cancel (not while pending), Tab stays inside, focus returns to where it was, a `tone="danger"` action starts on Cancel. `<ConfirmDialog open title message confirmLabel tone pending onConfirm onCancel />`, or `const { confirm, dialog } = useConfirm()` then `if (!(await confirm({ title, tone: "danger" }))) return;` and render `{dialog}`.
