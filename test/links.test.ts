@@ -1,4 +1,4 @@
-import { cleanFooter, cleanLinks, emptyFooter, footerErrors, hrefError, menuErrors, socialUrlError, SOCIAL_NETWORKS, type FooterValue } from "../src/site/links";
+import { cleanFooter, cleanLinks, emptyFooter, footerErrors, hrefError, menuErrors, socialUrlError, socialNetworks, SOCIAL_NETWORKS, type FooterValue } from "../src/site/links";
 
 describe("hrefError: only a path of the site, https or mailto", () => {
   it.each(["/about", "/buy/noida?q=sea+view", "/#contact", "https://www.example.com/page", "mailto:hello@example.com"])("accepts %s", (h) => {
@@ -142,5 +142,34 @@ describe("cleanLinks and cleanFooter read stored data defensively", () => {
       social: [{ network: "instagram", url: "https://instagram.com/a" }, { network: "instagram", url: "https://instagram.com/b" }],
     });
     expect(cleanFooter(null)).toEqual(emptyFooter());
+  });
+});
+
+describe("WhatsApp as a social network: opt-in, strict wa.me only", () => {
+  const wa = "https://wa.me/919876543210";
+  it("is not offered by default and is refused without the business-contact policy", () => {
+    expect(socialNetworks().map((n) => n.value)).toEqual(SOCIAL_NETWORKS.map((n) => n.value));
+    expect(socialUrlError("whatsapp", wa)).toBeTruthy();
+    expect(socialUrlError("whatsapp", wa, false)).toBeTruthy();
+  });
+  it("is offered last, and accepted as a plain wa.me number, with the policy", () => {
+    expect(socialNetworks(true).at(-1)?.value).toBe("whatsapp");
+    expect(socialUrlError("whatsapp", wa, true)).toBeNull();
+    expect(socialUrlError("whatsapp", `${wa}?text=Hello%20there`, true)).toBeNull();
+  });
+  it("refuses every other WhatsApp or look-alike address even with the policy", () => {
+    for (const bad of ["", "https://api.whatsapp.com/send?phone=919876543210", "https://web.whatsapp.com/", "https://wa.me/", "https://wa.me/12", "https://wa.me/919876543210/x", "https://wa.me.evil.example/919876543210", "http://wa.me/919876543210", "tel:+919876543210", "https://chat.whatsapp.com/abc"]) {
+      expect(socialUrlError("whatsapp", bad, true), bad).toBeTruthy();
+    }
+  });
+  it("another network never takes a wa.me address", () => {
+    expect(socialUrlError("instagram", wa, true)).toBeTruthy();
+  });
+  it("footerErrors and cleanFooter follow the policy", () => {
+    const f: FooterValue = { ...emptyFooter(), social: [{ network: "whatsapp", url: wa }] };
+    expect(footerErrors(f)["social:0"]).toBeTruthy();
+    expect(footerErrors(f, true)["social:0"]).toBeUndefined();
+    expect(cleanFooter(f).social).toEqual([]);
+    expect(cleanFooter(f, true).social).toEqual([{ network: "whatsapp", url: wa }]);
   });
 });

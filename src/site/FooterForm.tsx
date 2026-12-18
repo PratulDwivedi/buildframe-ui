@@ -9,11 +9,10 @@ import { Combobox, type ComboOption } from "../combobox/Combobox";
 import { PageSaveAction } from "../shell/PageSaveAction";
 import { useHasPageHeader } from "../shell/page-header";
 import { LinkRows } from "./LinkRows";
-import { LINK_LIMITS, SOCIAL_NETWORKS, type FooterGroup, type FooterValue, type SocialLink, type SocialNetwork } from "./links";
+import { LINK_LIMITS, socialNetworks, type FooterGroup, type FooterValue, type SocialLink, type SocialNetwork } from "./links";
 import { DEFAULT_LINK_POLICY, type LinkPolicy } from "./link-policy";
 import { useFormSave } from "./useFormSave";
 
-const NETWORK_OPTIONS: ComboOption[] = SOCIAL_NETWORKS.map((n) => ({ value: n.value, label: n.label }));
 
 const clean = (f: FooterValue): FooterValue => ({
   about: f.about.trim(),
@@ -72,7 +71,9 @@ export function FooterForm({
     setSocial(n);
   };
   // A new row starts on the first network not yet used, so a first footer reads Instagram, Facebook... and a repeat is a choice.
-  const nextNetwork = (): SocialNetwork => SOCIAL_NETWORKS.find((n) => !f.social.some((s) => s.network === n.value))?.value ?? f.social.at(-1)?.network ?? "instagram";
+  const networks = socialNetworks(policy.businessContact);
+  const networkOptions: ComboOption[] = networks.map((n) => ({ value: n.value, label: n.label }));
+  const nextNetwork = (): SocialNetwork => networks.find((n) => !f.social.some((s) => s.network === n.value))?.value ?? f.social.at(-1)?.network ?? "instagram";
 
   return (
     <form id={formId} onSubmit={submit} noValidate className="space-y-4">
@@ -123,9 +124,9 @@ export function FooterForm({
         </div>
         {f.social.map((s, i) => (
           <div key={i} className="grid grid-cols-1 gap-2 sm:grid-cols-[11rem_1fr_auto] sm:items-start">
-            <Combobox aria-label="Network" required value={s.network} onChange={(v) => patchSocial(i, { network: v as SocialNetwork })} options={NETWORK_OPTIONS} />
+            <Combobox aria-label="Network" required value={s.network} onChange={(v) => patchSocial(i, { network: v as SocialNetwork })} options={networkOptions} />
             <Field label="" error={errors[`social:${i}`]}>
-              <Input aria-label="Social address" value={s.url} onChange={(e) => patchSocial(i, { url: e.target.value })} placeholder="https://www.instagram.com/yourpage" maxLength={500} aria-invalid={errors[`social:${i}`] ? true : undefined} />
+              <Input aria-label="Social address" value={s.url} onChange={(e) => patchSocial(i, { url: e.target.value })} placeholder={s.network === "whatsapp" ? "https://wa.me/91XXXXXXXXXX" : "https://www.instagram.com/yourpage"} maxLength={500} aria-invalid={errors[`social:${i}`] ? true : undefined} />
             </Field>
             <div className="flex items-center gap-1">
               <IconButton icon={<ArrowUpIcon />} label="Move social link up" disabled={i === 0} onClick={() => moveSocial(i, -1)} type="button" />

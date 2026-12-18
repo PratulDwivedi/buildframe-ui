@@ -22,6 +22,8 @@ export { DEFAULT_LINK_POLICY, linkPolicy, linkProps, type LinkPolicy, type LinkP
 export {
   LINK_LIMITS,
   SOCIAL_NETWORKS,
+  WHATSAPP_NETWORK,
+  socialNetworks,
   cleanFooter,
   cleanLinks,
   emptyFooter,

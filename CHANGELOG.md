@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.42.0 (2026-12-18)
+
+- **WhatsApp as a footer social network, opt-in.** `FooterForm` offers a WhatsApp row only when the product's policy is `linkPolicy({ businessContact: true })`; by default nothing changes and a WhatsApp address is still refused. The address must be the strict `https://wa.me/<number>` link (optionally `?text=`) of `hrefError`; `api.whatsapp.com`, `web.whatsapp.com`, `chat.whatsapp.com` and look-alike hosts stay refused. New exports `WHATSAPP_NETWORK` and `socialNetworks(businessContact)`; `socialUrlError`, `footerErrors` and `cleanFooter` take the policy.
+- **Type change to note:** `SocialNetwork` now also includes `"whatsapp"`, so a product's own icon `switch` over it needs a `whatsapp` case or a `default`.
+- Tests (5) written after the change, not before. The form's WhatsApp row in a browser is checked in ecomm, the first product to opt in.
+
 ## 0.41.0 (2026-12-18)
 
 - **`DataTable` date filters use the shared date field.** A `date` filter and a `date-range` filter drew the browser's own `<input type="date">`, so a list's date box looked and behaved unlike every other date in the product. Both now draw `DateField`: the date is typed or picked in the organisation's format (put `DateFormatProvider` around the signed-in area; without one it reads dd/mm/yyyy in the device's zone), and the URL still carries plain `yyyy-mm-dd` in the same parameters, so no screen's filters, links or database function change.

@@ -17,7 +17,16 @@ export const SOCIAL_NETWORKS = [
   { value: "youtube", label: "YouTube", domains: ["youtube.com", "youtu.be"] },
   { value: "linkedin", label: "LinkedIn", domains: ["linkedin.com"] },
 ] as const;
-export type SocialNetwork = (typeof SOCIAL_NETWORKS)[number]["value"];
+/**
+ * WhatsApp as a social network. It carries a phone number, so it is NOT in SOCIAL_NETWORKS: it exists only for a product whose policy has
+ * `businessContact: true` (see `socialNetworks`), and its address must be the strict `https://wa.me/<number>` grammar of `hrefError`.
+ */
+export const WHATSAPP_NETWORK = { value: "whatsapp", label: "WhatsApp", domains: ["wa.me"] } as const;
+export type SocialNetwork = (typeof SOCIAL_NETWORKS)[number]["value"] | typeof WHATSAPP_NETWORK.value;
+
+/** The networks a form offers: the five always, WhatsApp only when the product's policy allows business contact. */
+export const socialNetworks = (businessContact = false): ReadonlyArray<{ value: SocialNetwork; label: string }> =>
+  businessContact ? [...SOCIAL_NETWORKS, WHATSAPP_NETWORK] : SOCIAL_NETWORKS;
 export type SocialLink = { network: SocialNetwork; url: string };
 
 export type FooterValue = { about: string; closing: string; groups: FooterGroup[]; social: SocialLink[] };
@@ -77,8 +86,12 @@ export function hrefError(href: unknown, allowBusinessContact: unknown = false):
     : "Use a page of your site, an https address or an email link. Phone links are not allowed";
 }
 
-/** The reason a social address is wrong for its network, or null. It must be https on the network's own domain. */
-export function socialUrlError(network: string, url: unknown): string | null {
+/** The reason a social address is wrong for its network, or null. It must be https on the network's own domain. WhatsApp is accepted only with `businessContact`, and only as a `https://wa.me/<number>` link. */
+export function socialUrlError(network: string, url: unknown, businessContact = false): string | null {
+  if (network === WHATSAPP_NETWORK.value && businessContact) {
+    if (typeof url !== "string" || url === "") return "Add your WhatsApp link";
+    return url.startsWith("https://wa.me/") && hrefError(url, true) === null ? null : WA_HELP;
+  }
   const n = SOCIAL_NETWORKS.find((x) => x.value === network);
   if (!n) return "Choose a network";
   if (typeof url !== "string" || url === "") return "Add the address of your page";
@@ -122,7 +135,7 @@ export function footerErrors(f: FooterValue, businessContact = false): Record<st
   });
   if (f.social.length > LINK_LIMITS.social) e.social = `At most ${LINK_LIMITS.social} social links`;
   f.social.forEach((s, i) => {
-    const bad = socialUrlError(s.network, s.url);
+    const bad = socialUrlError(s.network, s.url, businessContact);
     if (bad) e[`social:${i}`] = bad;
   });
   return e;
@@ -163,7 +176,7 @@ export function cleanFooter(raw: unknown, businessContact = false): FooterValue 
       const so = obj(s);
       const network = typeof so.network === "string" ? so.network : "";
       const url = typeof so.url === "string" ? so.url : "";
-      if (socialUrlError(network, url) === null) social.push({ network: network as SocialNetwork, url });
+      if (socialUrlError(network, url, businessContact) === null) social.push({ network: network as SocialNetwork, url });
       if (social.length >= LINK_LIMITS.social) break;
     }
   }

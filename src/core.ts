@@ -11,7 +11,7 @@ export { CATEGORY_COUNT, categoryOf, categoryStyle } from "./lib/category";
 export { themeInitScript, type ThemeDefault } from "./theme/init";
 export { APPEARANCE_MODES, appearanceErrors, brandFromAppearance, emptyAppearance, isAppearanceMode, isPageStyle, PAGE_STYLES, type AppearanceMode, type AppearanceValue, type PageStyle } from "./site/appearance";
 export { initials, type AvatarUser } from "./people/initials";
-export { LINK_LIMITS, SOCIAL_NETWORKS, cleanFooter, cleanLinks, emptyFooter, footerErrors, hrefError, menuErrors, socialUrlError, type FooterGroup, type FooterValue, type NavLink, type SocialLink, type SocialNetwork } from "./site/links";
+export { LINK_LIMITS, SOCIAL_NETWORKS, WHATSAPP_NETWORK, socialNetworks, cleanFooter, cleanLinks, emptyFooter, footerErrors, hrefError, menuErrors, socialUrlError, type FooterGroup, type FooterValue, type NavLink, type SocialLink, type SocialNetwork } from "./site/links";
 export { WA_TEXT_MAX } from "./site/links";
 export { DEFAULT_LINK_POLICY, linkPolicy, linkProps, type LinkPolicy, type LinkPolicyOptions } from "./site/link-policy";
 export { trafficContext, browserTrafficContext, postTraffic, type TrafficEnv, type TrafficContext, type TrafficKeys } from "./traffic/client";
