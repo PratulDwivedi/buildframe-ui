@@ -3,7 +3,7 @@
 import * as React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button } from "../primitives/Button";
-import { Input } from "../primitives/Field";
+import { DateField } from "../datetime/fields";
 import { ShareBars } from "./Stats";
 import { heatGrid, hourText, PERIODS, type Period } from "./report";
 
@@ -44,9 +44,9 @@ export function PeriodBar({ period, today }: { period: Period; today: string }) 
           if (from && to) go({ from, to });
         }}
       >
-        <Input type="date" aria-label="From date" className="h-8 w-36 text-[13px]" value={from} max={to} required onChange={(e) => setFrom(e.target.value)} />
+        <DateField aria-label="From date" className="h-8 text-[13px]" value={from} max={to} today={today} required onChange={setFrom} />
         <span className="text-xs text-bf-muted">to</span>
-        <Input type="date" aria-label="To date" className="h-8 w-36 text-[13px]" value={to} min={from} max={today} required onChange={(e) => setTo(e.target.value)} />
+        <DateField aria-label="To date" className="h-8 text-[13px]" value={to} min={from} max={today} today={today} required onChange={setTo} />
         <Button type="submit" size="sm" variant={period.custom ? "primary" : "secondary"}>
           Apply
         </Button>

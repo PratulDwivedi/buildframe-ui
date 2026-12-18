@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.44.0 (2026-12-18)
+
+- **`PeriodBar` uses the shared `DateField`.** Its From and To boxes drew the browser's own `<input type="date">`, so the period of every dashboard and analytics page looked unlike every other date. Both now draw `DateField`: typed or picked in the organisation's format (inside `DateFormatProvider`), still limited to the same range, and the address still carries plain `yyyy-mm-dd` in `from` and `to`, so no page or database function changes.
+- Test (1) written with the change. Look at it in a browser in the first product that pins it (Food).
+
 ## 0.43.0 (2026-12-18)
 
 - **The platform's machine-readable `code` now reaches a product's sign up form.** `createBf().call` keeps `code` on a failed result (`{ ok: false, error, status, code? }`), `signUpOrganisation` returns it, and the sign up route answers `{ ok: false, error, code }` for a platform refusal below 500. The first code is `existing_account` (`bf-signup` v16): the address already has a Buildframe account, so a form can offer "Sign in to add <product> to your account" instead of a dead end. A response without a code is unchanged, and server errors still become the plain "try again" sentence.

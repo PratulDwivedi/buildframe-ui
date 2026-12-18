@@ -27,6 +27,11 @@ describe("PeriodBar", () => {
     fireEvent.click(screen.getByRole("button", { name: "30 days" }));
     expect(push).toHaveBeenLastCalledWith("/admin/analytics");
   });
+  it("draws the shared date field, not the browser's own date input", () => {
+    const { container } = render(<PeriodBar period={parsePeriod({ from: "2026-12-01", to: "2026-12-05" }, today)} today={today} />);
+    expect(container.querySelector('input[type="date"]')).toBeNull();
+    expect(screen.getAllByRole("textbox").length).toBeGreaterThanOrEqual(2);
+  });
   it("keeps the open tab", () => {
     query = "tab=sources";
     render(<PeriodBar period={parsePeriod({}, today)} today={today} />);
