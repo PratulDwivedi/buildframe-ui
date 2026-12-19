@@ -58,3 +58,65 @@ it("MultiCombobox toggles values and stays open", async () => {
   expect(onChange).toHaveBeenCalledWith(["in", "us"]);
   expect(screen.getByRole("listbox")).toBeInTheDocument();
 });
+
+describe("on a phone the list is a bottom sheet, like the date picker", () => {
+  const was = window.matchMedia;
+  beforeEach(() => {
+    window.matchMedia = ((q: string) => ({ matches: q.includes("max-width") })) as unknown as typeof window.matchMedia;
+  });
+  afterEach(() => {
+    window.matchMedia = was;
+  });
+
+  it("opens a dialog with its own search box, and the closed field does not raise the keyboard", async () => {
+    render(<Combobox label="Country" options={options} value="" onChange={() => {}} />);
+    const box = screen.getByRole("combobox", { name: "Country" });
+    expect(box).toHaveAttribute("readonly");
+    await userEvent.click(box);
+    const sheet = screen.getByRole("dialog", { name: "Country" });
+    expect(sheet).toBeInTheDocument();
+    expect(screen.getAllByRole("option")).toHaveLength(4);
+    await userEvent.type(screen.getByRole("searchbox", { name: "Search" }), "brit");
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+  });
+
+  it("picking a row closes the sheet and reports the value", async () => {
+    const onChange = vi.fn();
+    render(<Combobox label="Country" options={options} value="" onChange={onChange} />);
+    await userEvent.click(screen.getByRole("combobox"));
+    await userEvent.click(screen.getByRole("option", { name: "India" }));
+    expect(onChange).toHaveBeenCalledWith("in");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("the Close button and Escape close it without a pick", async () => {
+    const onChange = vi.fn();
+    render(<Combobox label="Country" options={options} value="" onChange={onChange} />);
+    await userEvent.click(screen.getByRole("combobox"));
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await userEvent.click(screen.getByRole("combobox"));
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("the many-choice list is a sheet too, stays open while ticking, and Done closes it", async () => {
+    const onChange = vi.fn();
+    render(<MultiCombobox label="Countries" options={options} value={[]} onChange={onChange} />);
+    await userEvent.click(screen.getByRole("combobox"));
+    expect(screen.getByRole("dialog", { name: "Countries" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("option", { name: "India" }));
+    expect(onChange).toHaveBeenCalledWith(["in"]);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Done" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+});
+
+it("on a wide screen the list stays a popover, not a dialog", async () => {
+  render(<Combobox label="Country" options={options} value="" onChange={() => {}} />);
+  await userEvent.click(screen.getByRole("combobox"));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.getByRole("listbox")).toBeInTheDocument();
+});

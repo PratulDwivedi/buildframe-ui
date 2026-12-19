@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.45.0 (2026-12-19)
+
+- **Dropdowns open as a bottom sheet on a phone.** `Combobox` and `MultiCombobox` under 640px draw their list the way the date picker does: a sheet from the bottom with the field's title, a Close button (Done for the pick-many list), its own search box and larger rows, over a dimmed page. The closed field is read only on a phone, so a tap never raises the keyboard; the sheet's search box does, only when tapped. A wide screen is unchanged (popover under the field). New internal `OptionSheet` and `usePhone` in `src/combobox/OptionSheet.tsx`.
+- Tests (5) written first. Not checked in a real browser or on a real phone yet: the sheet at 400px, light and dark, with the keyboard up in the search box.
+
 ## 0.44.0 (2026-12-18)
 
 - **`PeriodBar` uses the shared `DateField`.** Its From and To boxes drew the browser's own `<input type="date">`, so the period of every dashboard and analytics page looked unlike every other date. Both now draw `DateField`: typed or picked in the organisation's format (inside `DateFormatProvider`), still limited to the same range, and the address still carries plain `yyyy-mm-dd` in `from` and `to`, so no page or database function changes.

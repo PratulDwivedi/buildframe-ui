@@ -6,6 +6,7 @@ import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { cn } from "../lib/cn";
 import { inputClass } from "../primitives/Field";
 import { matchesQuery, useOutsidePress, usePopoverPosition } from "./position";
+import { OptionSheet, usePhone } from "./OptionSheet";
 
 /**
  * The only dropdown. Looks like a select, types like a search box, works with the keyboard, and posts
@@ -99,7 +100,9 @@ export function Combobox({
   const boxRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const listRef = React.useRef<HTMLUListElement>(null);
-  const pos = usePopoverPosition(open, boxRef, 180);
+  const sheetRef = React.useRef<HTMLDivElement>(null);
+  const phone = usePhone();
+  const pos = usePopoverPosition(open && !phone, boxRef, 180);
   const listId = `${id}-listbox`;
 
   const [remoteOpts, setRemoteOpts] = React.useState<ComboOption[] | null>(null);
@@ -146,7 +149,7 @@ export function Combobox({
     setQuery("");
     setActive(0);
   }
-  useOutsidePress(open, [boxRef, listRef], close);
+  useOutsidePress(open, [boxRef, listRef, sheetRef], close);
 
   function openList() {
     if (disabled) return;
@@ -206,6 +209,45 @@ export function Combobox({
     document.getElementById(`${id}-opt-${active}`)?.scrollIntoView({ block: "nearest" });
   }, [active, open, id]);
 
+  const renderRows = () => (
+    <>
+              {matches.length === 0 && (
+                <li className="px-3 py-2 text-sm pointer-coarse:py-3 text-bf-muted">{remote && searching ? "Searching…" : `Nothing matches "${query}".`}</li>
+              )}
+              {matches.map((o, i) => {
+                const isSelected = o.value === current;
+                return (
+                  <li
+                    key={o.value || "__empty"}
+                    id={`${id}-opt-${i}`}
+                    role="option"
+                    aria-selected={isSelected}
+                    aria-disabled={o.disabled || undefined}
+                    onMouseDown={(e) => {
+                      // mousedown, not click: blur would close the list first.
+                      e.preventDefault();
+                      commit(o);
+                    }}
+                    onMouseEnter={() => setActive(i)}
+                    className={cn(
+                      "flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-sm pointer-coarse:py-3",
+                      i === active && "bg-bf-surface-alt",
+                      isSelected ? "font-semibold text-bf-ink" : "text-bf-copy",
+                      o.value === "" && "text-bf-muted",
+                      o.disabled && "cursor-not-allowed opacity-50",
+                    )}
+                  >
+                    <span className="min-w-0 flex-1 truncate">
+                      {o.label}
+                      {o.hint && <span className="ml-2 text-xs font-normal text-bf-muted">{o.hint}</span>}
+                    </span>
+                    {isSelected && <CheckIcon className="size-4 shrink-0 text-bf-brand-strong" />}
+                  </li>
+                );
+              })}
+    </>
+  );
+
   return (
     <div className="min-w-0">
       {label && (
@@ -228,11 +270,13 @@ export function Combobox({
           aria-autocomplete="list"
           aria-activedescendant={open && matches[active] ? `${id}-opt-${active}` : undefined}
           autoComplete="off"
+          // On a phone the search box is inside the sheet, so this field never raises the keyboard.
+          readOnly={phone || undefined}
           required={required}
           disabled={disabled}
           className={cn(inputClass, "cursor-pointer pr-9 text-ellipsis", SIZE[size], open && "cursor-text", className)}
-          placeholder={open ? "Search…" : (placeholder ?? (required ? "Select…" : undefined))}
-          value={open ? query : (selected?.label ?? emptyDisplay)}
+          placeholder={open && !phone ? "Search…" : (placeholder ?? (required ? "Select…" : undefined))}
+          value={open && !phone ? query : (selected?.label ?? emptyDisplay)}
           onChange={(e) => {
             setQuery(e.target.value);
             setActive(0);
@@ -260,8 +304,7 @@ export function Combobox({
           <ChevronDownIcon className={cn("size-4 transition-transform", open && "rotate-180")} />
         </button>
 
-        {open &&
-          pos &&
+        {open && !phone && pos &&
           createPortal(
             <ul
               ref={listRef}
@@ -270,43 +313,36 @@ export function Combobox({
               style={{ position: "fixed", left: pos.left, width: pos.width, top: pos.top, bottom: pos.bottom, maxHeight: pos.maxHeight }}
               className="z-[80] overflow-auto rounded-xl border border-bf-line bg-bf-surface p-1 shadow-[var(--bf-shadow-pop)]"
             >
-              {matches.length === 0 && (
-                <li className="px-3 py-2 text-sm text-bf-muted">{remote && searching ? "Searching…" : `Nothing matches "${query}".`}</li>
-              )}
-              {matches.map((o, i) => {
-                const isSelected = o.value === current;
-                return (
-                  <li
-                    key={o.value || "__empty"}
-                    id={`${id}-opt-${i}`}
-                    role="option"
-                    aria-selected={isSelected}
-                    aria-disabled={o.disabled || undefined}
-                    onMouseDown={(e) => {
-                      // mousedown, not click: blur would close the list first.
-                      e.preventDefault();
-                      commit(o);
-                    }}
-                    onMouseEnter={() => setActive(i)}
-                    className={cn(
-                      "flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-sm",
-                      i === active && "bg-bf-surface-alt",
-                      isSelected ? "font-semibold text-bf-ink" : "text-bf-copy",
-                      o.value === "" && "text-bf-muted",
-                      o.disabled && "cursor-not-allowed opacity-50",
-                    )}
-                  >
-                    <span className="min-w-0 flex-1 truncate">
-                      {o.label}
-                      {o.hint && <span className="ml-2 text-xs font-normal text-bf-muted">{o.hint}</span>}
-                    </span>
-                    {isSelected && <CheckIcon className="size-4 shrink-0 text-bf-brand-strong" />}
-                  </li>
-                );
-              })}
+              {renderRows()}
             </ul>,
             document.body,
           )}
+        {open && phone && (
+          <OptionSheet
+            title={label ?? ariaLabel ?? placeholder ?? emptyLabel}
+            sheetRef={sheetRef}
+            onClose={close}
+            search={
+              <input
+                type="search"
+                aria-label="Search"
+                autoComplete="off"
+                placeholder="Search…"
+                className={inputClass}
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActive(0);
+                }}
+                onKeyDown={onKeyDown}
+              />
+            }
+          >
+            <ul ref={listRef} id={listId} role="listbox" className="min-h-0 flex-1 overflow-auto px-2 pb-1">
+              {renderRows()}
+            </ul>
+          </OptionSheet>
+        )}
       </div>
 
       {hint && <p className="mt-1 text-xs text-bf-muted">{hint}</p>}
