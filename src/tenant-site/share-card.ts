@@ -52,7 +52,7 @@ export function createShareImageRoute(files: FilesHandler, toJpeg: (picture: Arr
     const file = path.pop();
     if (!file || !/\.(webp|jpe?g|png|gif|avif)\.jpg$/i.test(file)) return notFound();
     // No range is passed on: the whole picture is needed to draw it again.
-    const answer = await files(new Request(request.url, { headers: { host: request.headers.get("host") ?? "" } }), { params: Promise.resolve({ path: [...path, file.slice(0, -4)] }) });
+    const answer = await files(new Request(request.url.split("?")[0]!, { headers: { host: request.headers.get("host") ?? "" } }), { params: Promise.resolve({ path: [...path, file.slice(0, -4)] }) });
     if (answer.status !== 200) return answer;
     let body: Uint8Array;
     try {

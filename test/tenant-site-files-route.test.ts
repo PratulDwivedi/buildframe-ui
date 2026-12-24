@@ -126,3 +126,35 @@ describe("createFilesRoute GET", () => {
     expect(m.asked[1]).toEqual(["acme", "dev1.acme.example.test", 9]);
   });
 });
+
+describe("createFilesRoute with resize", () => {
+  const resize = vi.fn(async (_p: ArrayBuffer, w: number) => ({ body: new TextEncoder().encode(w === 480 ? "S" : "LONGER"), type: "image/webp" }));
+  const sized = createFilesRoute({ id, lookupHost: (raw, dev) => lookupHost(raw, dev, id), fileAllowed: async () => m.allowed, resize });
+  const ask = (file: string, query: string, headers: Record<string, string> = {}) =>
+    sized(new Request(`https://a.example/files/9/acme/${file}${query}`, { headers: { host: "a.example", ...headers } }), { params: Promise.resolve({ path: ["9", "acme", file] }) });
+  beforeEach(() => void resize.mockClear());
+
+  it("answers a smaller copy with the same safe headers, and never the whole file's length", async () => {
+    const r = await ask("a.webp", "?w=480", { range: "bytes=0-1" });
+    expect([r.status, await r.text(), r.headers.get("content-length"), rangeSent().Range]).toEqual([200, "S", null, undefined]);
+    expect([r.headers.get("x-content-type-options"), r.headers.get("cache-control")]).toEqual(["nosniff", expect.stringContaining("max-age=86400")]);
+  });
+  it("serves the file as uploaded for a width it does not make, a GIF, a copy that is larger, and a picture it cannot draw", async () => {
+    expect(await (await ask("a.webp", "?w=481")).text()).toBe("IMG");
+    expect(resize).not.toHaveBeenCalled();
+    upstream.mockResolvedValue(new Response("IMG", { headers: { "content-type": "image/webp" } }));
+    expect(await (await ask("a.webp", "?w=828")).text()).toBe("IMG");
+    upstream.mockResolvedValue(new Response("IMG", { headers: { "content-type": "image/webp" } }));
+    resize.mockRejectedValueOnce(new Error("bad"));
+    expect(await (await ask("a.webp", "?w=480")).text()).toBe("IMG");
+    resize.mockClear();
+    upstream.mockResolvedValue(new Response("GIF", { headers: { "content-type": "image/gif" } }));
+    expect(await (await ask("a.gif", "?w=480")).text()).toBe("GIF");
+    expect(resize).not.toHaveBeenCalled();
+  });
+  it("still refuses another tenant's picture", async () => {
+    m.allowed = false;
+    expect((await ask("a.webp", "?w=480")).status).toBe(404);
+    expect(upstream).not.toHaveBeenCalled();
+  });
+});

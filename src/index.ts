@@ -5,6 +5,7 @@ export { StatusPill, Skeleton, EmptyState, Card, type Tone } from "./primitives/
 export { ProgressBar, type ProgressTone } from "./primitives/Progress";
 export { RowsEditor, type RowColumn } from "./primitives/RowsEditor";
 export { PhotoList, type PhotoItem } from "./files/PhotoList";
+export { SitePicture } from "./files/SitePicture";
 export { prepareImage, PHOTO_TYPES, PHOTO_MAX_BYTES } from "./files/prepare";
 export { EditableCards } from "./lists/EditableCards";
 

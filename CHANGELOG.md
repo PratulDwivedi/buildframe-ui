@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.54.0 (2026-12-24)
+
+- **Pictures at the size a screen needs:** new `SitePicture`, and `pictureSet`, `sizedPicture` and `sizePageHtml` in `/core`. They ask the product's own `/files` address for a copy (`?w=480`, 828, 1200, 1600 or 1920).
+- **`createFilesRoute` takes `resize`,** which draws that copy the first time; the CDN keeps it. Nothing stored changes, and every picture already uploaded works. A product without `resize` serves the whole file, as before.
+- `SectionList` pictures use it.
+
 ## 0.53.0 (2026-12-24)
 
 - **`SlideOver` takes `width="drawer"`,** for a site's phone menu: it leaves a strip of the page in view, and a swipe to the right closes it.

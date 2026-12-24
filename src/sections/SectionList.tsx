@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { SitePicture } from "../files/SitePicture";
 import { linkProps } from "../site/link-policy";
 import { SectionIcon } from "./icons";
 import type { CardItem, HighlightItem, PriceItem, Section, SectionLink, StatItem } from "./model";
@@ -80,8 +81,7 @@ function body(s: Section, money: (n: number) => string, pictureSrc: (url: string
             {list.map((i, k) => (
               <li key={k} className={card}>
                 {i.picture ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- the tenant's own upload, any size
-                  <img src={pictureSrc(i.picture.url)} alt={i.picture.alt} loading="lazy" className="mb-4 aspect-[16/10] w-full rounded-lg object-cover" />
+                  <SitePicture src={pictureSrc(i.picture.url)} alt={i.picture.alt} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="mb-4 aspect-[16/10] w-full rounded-lg object-cover" />
                 ) : (
                   <SectionIcon name={i.icon} />
                 )}

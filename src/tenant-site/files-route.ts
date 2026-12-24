@@ -1,4 +1,5 @@
 import { answerHeaders, parseFilePath, safeRange, storageUrl } from "../files/address";
+import { askedWidth } from "../files/picture-size";
 import type { TenantSiteIdentity } from "./identity";
 
 /**
@@ -16,10 +17,16 @@ const notFound = (maxAge = 30) =>
   new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": `public, max-age=0, s-maxage=${maxAge}`, "X-Robots-Tag": "noindex" } });
 const tryAgain = () => new Response("Try again in a minute", { status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "60" } });
 
+/**
+ * With `resize` the route also answers ?w=<one of PICTURE_WIDTHS> with a smaller copy, which the CDN then keeps (`SitePicture` writes those
+ * addresses). It is the product's (sharp), so this package does not carry it. A picture it cannot draw, or a copy that is not smaller, is
+ * served as uploaded. Without `resize`, ?w= is ignored.
+ */
 export function createFilesRoute(o: {
   id: TenantSiteIdentity;
   fileAllowed: (product: string, host: string, tenantId: number) => Promise<boolean>;
   lookupHost: (rawHost: string, devTenant: string | undefined) => { lookup: string | null; isDev: boolean };
+  resize?: (picture: ArrayBuffer, width: number) => Promise<{ body: Uint8Array; type: string }>;
 }) {
   return async function GET(request: Request, { params }: { params: Promise<{ path: string[] }> }): Promise<Response> {
     const address = parseFilePath((await params).path ?? [], o.id.productCode);
@@ -38,7 +45,8 @@ export function createFilesRoute(o: {
 
     const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
     if (!base) return tryAgain();
-    const range = safeRange(request.headers.get("range"));
+    const width = o.resize && /^(webp|jpe?g|png|avif)$/.test(address.ext) ? askedWidth(request.url) : null;
+    const range = width ? null : safeRange(request.headers.get("range"));
     let upstream: Response;
     try {
       upstream = await fetch(storageUrl(base, address), { headers: range ? { Range: range } : {}, cache: "no-store" });
@@ -50,6 +58,14 @@ export function createFilesRoute(o: {
     }
     const headers = answerHeaders(address, upstream.headers);
     if (!headers) return notFound();
-    return new Response(upstream.body, { status: upstream.status, headers });
+    if (!width) return new Response(upstream.body, { status: upstream.status, headers });
+
+    const whole = await upstream.arrayBuffer();
+    const small = await o.resize!(whole, width).catch(() => null);
+    // Of the copy or of the whole file, but never the length of the one with the body of the other.
+    for (const name of ["content-length", "content-range", "accept-ranges", "etag"]) headers.delete(name);
+    if (!small || small.body.byteLength >= whole.byteLength) return new Response(whole, { headers });
+    headers.set("Content-Type", small.type);
+    return new Response(small.body as BodyInit, { headers });
   };
 }
