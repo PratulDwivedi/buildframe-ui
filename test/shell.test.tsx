@@ -66,3 +66,14 @@ it("opens an item marked external in a new tab, and the others where they are", 
   expect(site.getAttribute("rel")).toBe("noopener noreferrer");
   expect(screen.getByRole("link", { name: "Dashboard" }).getAttribute("target")).toBeNull();
 });
+
+it("lets a wide logo take its own width, so it never lies over the name", () => {
+  render(
+    <AppShell brand={{ logo: <img alt="logo" src="/wide.png" />, name: "Acme", href: "/admin" }} nav={nav} user={{ name: "A", email: "a@example.com" }} onSignOut={() => {}}>
+      <p>page</p>
+    </AppShell>,
+  );
+  const slot = screen.getByRole("img", { name: "logo" }).parentElement!;
+  expect(slot.className).toContain("min-w-8");
+  expect(slot.className).not.toContain("size-8");
+});

@@ -205,7 +205,8 @@ function SidebarBody({
       <div className={cn("flex h-14 shrink-0 items-center gap-2.5 border-b border-bf-line px-4", narrow && "lg:justify-center lg:px-0")}>
         <Link href={brand.href} className="flex min-w-0 items-center gap-2.5">
           <LinkPending />
-          <span className="grid size-8 shrink-0 place-items-center">{brand.logo}</span>
+          {/* At least a square, and as wide as a wide logo needs: the product caps how wide that is. */}
+          <span className="grid h-8 min-w-8 shrink-0 place-items-center">{brand.logo}</span>
           <span className={cn("min-w-0 leading-tight", narrow && "lg:hidden")}>
             <span className="block truncate text-sm font-bold tracking-tight text-bf-ink">{brand.wordmark ?? brand.name}</span>
             {brand.subtitle && <span className="block truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-bf-muted">{brand.subtitle}</span>}

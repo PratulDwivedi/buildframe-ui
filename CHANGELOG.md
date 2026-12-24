@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.48.1 (2026-12-24)
+
+- **Fix:** a wide logo in `AppShell`'s sidebar lay over the name beside it. The logo's place is as wide as the logo now, and still a square at least. A square logo looks as before.
+
 ## 0.48.0 (2026-12-24)
 
 - **`AppShell` menu items take `external`:** the item opens in a new tab, as `profileLinks` already could. For "View website" in a console's sidebar.
