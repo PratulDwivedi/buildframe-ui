@@ -97,26 +97,35 @@ export function Board<T extends BoardItem>({
 
   // A menu move remounts the card elsewhere, so the focus would fall to the page and nothing would be said.
   const root = React.useRef<HTMLDivElement>(null);
-  const asked = React.useRef<{ id: string; columnId: string; index: number; items: T[] } | null>(null);
+  const asked = React.useRef<{ id: string; columnId: string; index: number; until: number } | null>(null);
   const [said, setSaid] = React.useState("");
   const menuMove = (id: string, to: string, index: number, atEnd: boolean) => {
     const item = items.find((i) => i.id === id);
-    if (item) asked.current = { id, columnId: item.columnId, index: inColumn(item.columnId).indexOf(item), items };
+    if (item) asked.current = { id, columnId: item.columnId, index: inColumn(item.columnId).indexOf(item), until: Date.now() + 10_000 };
     setSaid("");
     onMove(id, to, index, atEnd);
   };
   React.useEffect(() => {
     const was = asked.current;
-    if (!was || was.items === items) return;
-    asked.current = null;
+    if (!was) return;
+    // Refused, or never answered: a much later change is not this move.
+    if (Date.now() > was.until) {
+      asked.current = null;
+      return;
+    }
     const item = items.find((i) => i.id === was.id);
     if (!item) return;
     const cards = items.filter((i) => i.columnId === item.columnId);
     const index = cards.indexOf(item);
+    // Not moved yet: the caller may still be saving.
     if (item.columnId === was.columnId && index === was.index) return;
+    asked.current = null;
     const column = columns.find((c) => c.id === item.columnId);
-    setSaid(`Moved ${cardName(item)} to ${column?.title ?? "a column"}, position ${index + 1} of ${column?.total ?? cards.length}.`);
+    setSaid(`Moved ${cardName(item)} to ${column?.title ?? "a column"}, position ${index + 1} of ${Math.max(column?.total ?? cards.length, index + 1)}.`);
     const button = Array.from(root.current?.querySelectorAll<HTMLButtonElement>("[data-bf-move]") ?? []).find((b) => b.dataset.bfMove === item.id);
+    // Never out of something else the person has gone to (a form, a panel).
+    const at = document.activeElement;
+    if (at && at !== document.body && !root.current?.contains(at)) return;
     button?.focus();
     // On a phone the card may now be in a column that is not shown: stay on the board.
     if (button && document.activeElement !== button) root.current?.focus();
@@ -161,7 +170,7 @@ export function Board<T extends BoardItem>({
   };
 
   return (
-    <div ref={root} role="group" aria-label={label} tabIndex={-1} className={cn("outline-none", className)}>
+    <div ref={root} role="group" aria-label={label} tabIndex={-1} className={cn("rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-bf-brand/50", className)}>
       <p data-testid="bf-board-said" role="status" className="sr-only">
         {said}
       </p>
@@ -177,7 +186,10 @@ export function Board<T extends BoardItem>({
       <DndContext
         sensors={sensors}
         collisionDetection={closestCorners}
-        onDragStart={() => setDragging(true)}
+        onDragStart={() => {
+          asked.current = null;
+          setDragging(true);
+        }}
         onDragEnd={onDragEnd}
         onDragCancel={() => setDragging(false)}
         accessibility={{
@@ -315,7 +327,8 @@ function Card<T extends BoardItem>({
   if (index > 0) places.push(["Move up", index - 1, false]);
   if (index < count - 1) places.push(["Move down", index + 1, false]);
   if (index > 0) places.push(["Move to top", 0, false]);
-  if (index < count - 1) places.push(["Move to bottom", count - 1, true]);
+  // Cards not loaded sit below the last loaded one.
+  if (index < count - 1 || (column.total ?? count) > count) places.push(["Move to bottom", count - 1, true]);
   const others = columns.filter((c) => c.id !== column.id);
   return (
     <li

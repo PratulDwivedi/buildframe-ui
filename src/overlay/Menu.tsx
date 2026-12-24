@@ -65,11 +65,15 @@ export function Popover({
       setPos({ top: r.bottom + 6, left: Math.max(view.left + 8, Math.min(left, view.right - w - 8)) });
     };
     place();
+    // A scroll inside the panel (a long menu) does not move the button.
+    const scrolled = (e: Event) => {
+      if (!(e.target instanceof Node && panel.current?.contains(e.target))) place();
+    };
     window.addEventListener("resize", place);
-    window.addEventListener("scroll", place, true);
+    window.addEventListener("scroll", scrolled, true);
     return () => {
       window.removeEventListener("resize", place);
-      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("scroll", scrolled, true);
     };
   }, [open, align, width]);
 
@@ -85,9 +89,14 @@ export function Popover({
     if (Math.abs(wanted - pos.top) > 1) setPos({ ...pos, top: wanted });
   }, [open, pos]);
 
+  // Once per opening: placing the panel again must not take the person back to the first item.
+  const entered = React.useRef(false);
   React.useEffect(() => {
+    if (!open) entered.current = false;
+    if (!open || !pos || entered.current) return;
+    entered.current = true;
     // A panel with nothing to focus (plain text) takes the focus itself, so Escape still closes it.
-    if (open) (panel.current?.querySelector<HTMLElement>('[role="menuitem"],[role="menuitemcheckbox"],input,button') ?? panel.current)?.focus();
+    (panel.current?.querySelector<HTMLElement>('[role="menuitem"],[role="menuitemcheckbox"],input,button') ?? panel.current)?.focus();
   }, [open, pos]);
 
   function onKey(e: React.KeyboardEvent) {
