@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.50.0 (2026-12-24)
+
+- **New in `@buildframe/ui/server`:** `createListExport` and `filteredList`, one list download for every product: who may, record it first, the screen's own rows and columns, at most 5,000.
+- No change in what is drawn.
+
 ## 0.49.0 (2026-12-24)
 
 - **New `tenant-site/json-ld`:** `jsonLdText`, `breadcrumbJsonLd` and `faqPageJsonLd`, the structured data a tenant's public site writes for search engines.
