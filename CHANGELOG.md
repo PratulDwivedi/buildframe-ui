@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.50.1 (2026-12-24)
+
+- `RowsEditor` columns take `inputMode`, so a phone can show a number keyboard.
+- No change in what is drawn.
+
 ## 0.50.0 (2026-12-24)
 
 - **New in `@buildframe/ui/server`:** `createListExport` and `filteredList`, one list download for every product: who may, record it first, the screen's own rows and columns, at most 5,000.

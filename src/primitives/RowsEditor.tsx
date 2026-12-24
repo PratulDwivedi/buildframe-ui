@@ -11,6 +11,8 @@ export type RowColumn = {
   label: string;
   placeholder?: string;
   maxLength?: number;
+  /** Which keyboard a phone shows, e.g. "decimal" for a number. */
+  inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
   /** A text box of a few lines, on a line of its own. */
   multiline?: boolean;
   /** Choices: the column is then the searchable dropdown, and one of them must be picked. */
@@ -69,6 +71,7 @@ export function RowsEditor({
                 value: row[c.key] ?? "",
                 placeholder: c.placeholder,
                 maxLength: c.maxLength,
+                inputMode: c.inputMode,
                 disabled,
                 onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => patch(i, c.key, e.target.value),
               };

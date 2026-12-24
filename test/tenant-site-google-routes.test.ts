@@ -82,13 +82,13 @@ describe("callback (relay host)", () => {
 
   it("exchanges the code here and sends the tenant host only a ticket sealed for it", async () => {
     const s = state();
-    const res = await ask(`?code=c1&state=${s}&scope=email&next=https://evil.example`);
+    const res = await ask(`?code=the-google-code&state=${s}&scope=email&next=https://evil.example`);
     expect(res.status).toBe(303);
-    expect(m.exchange).toHaveBeenCalledWith({ code: "c1", state: s, origin: "https://login.acme.example.test", pending: { state: s, verifier: "v", nonce: "n", next: "" } });
+    expect(m.exchange).toHaveBeenCalledWith({ code: "the-google-code", state: s, origin: "https://login.acme.example.test", pending: { state: s, verifier: "v", nonce: "n", next: "" } });
     const to = target(res);
     expect(to.origin + to.pathname).toBe("https://homes.example.test/admin/auth/google/finish");
     expect([...to.searchParams.keys()]).toEqual(["ticket"]);
-    expect(to.toString()).not.toMatch(/c1|id-token/);
+    expect(to.toString()).not.toMatch(/the-google-code|id-token/);
     expect(open("ticket", to.searchParams.get("ticket"), "key", now())).toMatchObject({ host: "homes.example.test", bind: "b1", idToken: "id-token", nonce: "n" });
     expect(res.headers.get("set-cookie")).toBeNull();
     expect(res.headers.get("referrer-policy")).toBe("no-referrer");
@@ -96,10 +96,10 @@ describe("callback (relay host)", () => {
   it("never passes the code on, even when the exchange fails, and logs the code only", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     m.exchange.mockRejectedValue(new FakeGoogleError("bad_audience"));
-    expect(target(await ask(`?code=c1&state=${state()}`)).search).toBe("?error=failed");
+    expect(target(await ask(`?code=the-google-code&state=${state()}`)).search).toBe("?error=failed");
     expect(warn).toHaveBeenCalledWith("google sign-in refused:", "bad_audience");
     m.exchange.mockRejectedValue(new Error("account person@example.test refused"));
-    await ask(`?code=c1&state=${state()}`);
+    await ask(`?code=the-google-code&state=${state()}`);
     expect(warn).toHaveBeenLastCalledWith("google sign-in refused:", "unknown");
     warn.mockRestore();
   });
