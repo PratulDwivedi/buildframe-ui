@@ -19,5 +19,5 @@ Order and detail: `../buildframe-fleetsite/intent/2026-12-24-mobile-seo-audit/pl
 - [ ] Real Estate and Food move to the shared `tenant-site/share-card` and `json-ld` when each is next re-pinned; delete their own copies.
 - [ ] Smaller copies of a picture on upload, with `srcset` helpers (waits for decision A); lazy pictures in drawn page html.
 - [ ] Touch sizes: 44px for `Button`, `IconButton`, `Input`, `MenuItem`, filter chips and column arrows on `pointer-coarse`.
-- [ ] `Popover` scrolls when taller than the screen; `SlideOver` footer keeps clear of the iPhone home bar.
+- [ ] `Popover` scrolls when taller than the screen.
 - [ ] `PhotoList` caption on its own line on a phone; wide tables in rich text scroll inside their own box.

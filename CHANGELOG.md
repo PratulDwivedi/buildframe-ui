@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.53.0 (2026-12-24)
+
+- **`SlideOver` takes `width="drawer"`,** for a site's phone menu: it leaves a strip of the page in view, and a swipe to the right closes it.
+- **Every `SlideOver` on a phone:** the close button is 44px under a finger, and the footer keeps clear of the iPhone home bar when the page reaches the screen's edges (`viewportFit: 'cover'`).
+
 ## 0.52.0 (2026-12-24)
 
 - **New `tenant-site/share-card`:** `pageMetadata`, the whole head of one public page (title, description, canonical address, share card); `clipText`, one line cut at a word; `createShareImageRoute`, an uploaded picture as a 1200 by 630 JPEG, because an upload can pass the 600 KB WhatsApp takes. The product brings `sharp`.

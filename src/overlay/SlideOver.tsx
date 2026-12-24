@@ -24,8 +24,9 @@ const SLIDE_MS = 200;
 const noop = () => () => {};
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select,textarea,[tabindex]:not([tabindex="-1"])';
 
-export type SlideOverWidth = "md" | "lg" | "xl";
-const WIDTH: Record<SlideOverWidth, string> = { md: "sm:max-w-[460px]", lg: "sm:max-w-[560px]", xl: "sm:max-w-[720px]" };
+/** `drawer`: a site's phone menu. It leaves a strip of the page in view, and a swipe to the right closes it. */
+export type SlideOverWidth = "drawer" | "md" | "lg" | "xl";
+const WIDTH: Record<SlideOverWidth, string> = { drawer: "max-w-[min(85vw,340px)]", md: "sm:max-w-[460px]", lg: "sm:max-w-[560px]", xl: "sm:max-w-[720px]" };
 
 export function SlideOver({
   open: openProp,
@@ -63,6 +64,7 @@ export function SlideOver({
   const panelRef = React.useRef<HTMLElement>(null);
   const lastFocus = React.useRef<HTMLElement | null>(null);
   const titleId = React.useId();
+  const swipe = React.useRef<{ x: number; y: number } | null>(null);
 
   React.useEffect(() => {
     if (wanted) {
@@ -138,8 +140,21 @@ export function SlideOver({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
+        onTouchStart={width === "drawer" ? (e) => { swipe.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; } : undefined}
+        onTouchEnd={
+          width === "drawer"
+            ? (e) => {
+                const from = swipe.current;
+                swipe.current = null;
+                if (!from) return;
+                const dx = e.changedTouches[0].clientX - from.x;
+                // Mostly sideways, or it was a scroll.
+                if (dx > 60 && dx > 2 * Math.abs(e.changedTouches[0].clientY - from.y)) close();
+              }
+            : undefined
+        }
         className={cn(
-          "fixed inset-y-0 right-0 z-[70] flex w-full flex-col border-l border-bf-line bg-bf-surface text-bf-copy shadow-2xl outline-none transition-transform duration-200 ease-out",
+          "fixed inset-y-0 right-0 z-[70] flex w-full flex-col border-l border-bf-line bg-bf-surface pr-[env(safe-area-inset-right)] text-bf-copy shadow-2xl outline-none transition-transform duration-200 ease-out motion-reduce:transition-none",
           WIDTH[width],
           shown ? "translate-x-0" : "translate-x-full",
         )}
@@ -155,14 +170,14 @@ export function SlideOver({
             type="button"
             onClick={close}
             aria-label="Close"
-            className="grid size-8 shrink-0 place-items-center rounded-lg text-bf-muted transition hover:bg-bf-surface-alt hover:text-bf-ink"
+            className="grid size-8 shrink-0 place-items-center rounded-lg text-bf-muted transition hover:bg-bf-surface-alt hover:text-bf-ink pointer-coarse:-my-1.5 pointer-coarse:-mr-2 pointer-coarse:size-11"
           >
-            <XIcon className="size-4" />
+            <XIcon className="size-4 pointer-coarse:size-5" />
           </button>
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
         {footer && (
-          <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-bf-line bg-bf-surface px-5 py-3">
+          <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-bf-line bg-bf-surface px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             {typeof footer === "function" ? footer(close) : footer}
           </footer>
         )}
