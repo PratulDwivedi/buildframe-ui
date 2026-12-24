@@ -54,3 +54,15 @@ it("lights an item under its match path", () => {
   expect(activeHref("/admin/invoicing/invoices/inv_1", groups)).toBe("/admin/invoicing/invoices");
   expect(activeHref("/admin/invoicingx", groups)).toBeUndefined();
 });
+
+it("opens an item marked external in a new tab, and the others where they are", () => {
+  render(
+    <AppShell brand={{ logo: null, name: "Acme", href: "/admin" }} nav={[{ group: "Home", items: [{ href: "/admin", label: "Dashboard", exact: true }, { href: "/", label: "View website", exact: true, external: true }] }]} user={{ name: "A", email: "a@example.com" }} onSignOut={() => {}}>
+      <p>page</p>
+    </AppShell>,
+  );
+  const site = screen.getByRole("link", { name: /View website/ });
+  expect(site.getAttribute("target")).toBe("_blank");
+  expect(site.getAttribute("rel")).toBe("noopener noreferrer");
+  expect(screen.getByRole("link", { name: "Dashboard" }).getAttribute("target")).toBeNull();
+});

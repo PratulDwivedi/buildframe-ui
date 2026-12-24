@@ -38,6 +38,8 @@ export type NavItem = {
   match?: string;
   /** A count or tag at the end of the row. */
   badge?: React.ReactNode;
+  /** Opens in a new tab, for a place outside the console such as the person's own website. */
+  external?: boolean;
 };
 export type NavGroup = { group: string; items: NavItem[] };
 
@@ -253,6 +255,7 @@ function SidebarBody({
                   <li key={it.href}>
                     <Link
                       href={it.href}
+                      {...(it.external ? { target: "_blank", rel: "noopener noreferrer" } : null)}
                       title={narrow ? it.label : undefined}
                       aria-current={on ? "page" : undefined}
                       className={cn(
@@ -261,7 +264,8 @@ function SidebarBody({
                         on ? "bg-bf-brand-bg font-semibold text-bf-brand-strong" : "text-bf-ink hover:bg-bf-surface-alt [&_svg]:opacity-75",
                       )}
                     >
-                      <LinkPending />
+                      {/* A new tab leaves this page where it is, so there is nothing to wait for here. */}
+                      {it.external ? null : <LinkPending />}
                       {it.icon}
                       <span className={cn("min-w-0 flex-1 truncate", narrow && "lg:sr-only")}>{it.label}</span>
                       {it.badge && <span className={cn("shrink-0 text-xs text-bf-muted", narrow && "lg:hidden")}>{it.badge}</span>}
