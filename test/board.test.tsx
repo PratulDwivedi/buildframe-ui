@@ -63,3 +63,72 @@ it("moving to an empty column goes to the top of it", async () => {
   await userEvent.click(within(screen.getByRole("menu")).getByRole("menuitem", { name: "Done" }));
   expect(onMove).toHaveBeenCalledWith("b", "done", 0);
 });
+
+// ---------------------------------------------------------------- reorder by menu, stacked, read only, totals
+
+const open = async (name: string) => {
+  await userEvent.click(screen.getByRole("button", { name: `Move ${name}` }));
+  return screen.getByRole("menu");
+};
+const names = (menu: HTMLElement) => within(menu).getAllByRole("menuitem").map((m) => m.textContent);
+const three = [
+  { id: "a", columnId: "todo", title: "One" },
+  { id: "b", columnId: "todo", title: "Two" },
+  { id: "c", columnId: "todo", title: "Three" },
+];
+const draw = (props: Partial<React.ComponentProps<typeof Board<(typeof three)[number]>>> = {}) =>
+  render(<Board label="Board" columns={columns} items={three} renderCard={(i) => <span>{i.title}</span>} cardName={(i) => i.title} onMove={() => {}} {...props} />);
+
+it.each([
+  ["Move up", 0],
+  ["Move down", 2],
+  ["Move to top", 0],
+  ["Move to bottom", 2],
+])("the menu reorders the middle card inside its column: %s", async (label, index) => {
+  const onMove = vi.fn();
+  draw({ onMove });
+  await userEvent.click(within(await open("Two")).getByRole("menuitem", { name: label }));
+  expect(onMove).toHaveBeenCalledWith("b", "todo", index);
+});
+
+it("the first card is not offered a way up, the last not a way down, a lone card neither", async () => {
+  draw();
+  expect(names(await open("One"))).toEqual(["Move down", "Move to bottom", "In progress", "Done"]);
+  await userEvent.keyboard("{Escape}");
+  expect(names(await open("Three"))).toEqual(["Move up", "Move to top", "In progress", "Done"]);
+});
+
+it("read only: no drag handle and no Move menu, the cards still show", () => {
+  draw({ readOnly: true });
+  expect(screen.queryByRole("button", { name: /^(Drag|Move) / })).toBeNull();
+  expect(screen.getByText("Two")).toBeInTheDocument();
+});
+
+it("a column's true total wins over the number of cards loaded, in the heading and the phone tab", () => {
+  draw({ columns: [{ id: "todo", title: "To do", total: 205 }] });
+  expect(within(screen.getByRole("region", { name: "To do" })).getByText("205")).toBeInTheDocument();
+  expect(screen.getByRole("tab", { name: /To do/ })).toHaveTextContent("205");
+});
+
+it("stacked: every section shows at once, with no phone tabs", () => {
+  draw({ layout: "stack" });
+  expect(screen.queryByRole("tablist")).toBeNull();
+  for (const c of columns) expect(screen.getByRole("region", { name: c.title }).className).not.toMatch(/(^|\s)hidden(\s|$)/);
+});
+
+it("draws the caller's extra head and foot for a section", () => {
+  draw({ renderColumnHead: (c) => <span>head {c.id}</span>, renderColumnFoot: (c) => <a href="#more">more in {c.id}</a> });
+  const todo = screen.getByRole("region", { name: "To do" });
+  expect(within(todo).getByText("head todo")).toBeInTheDocument();
+  expect(within(todo).getByRole("link", { name: "more in todo" })).toBeInTheDocument();
+});
+
+it("tells the caller when a drag starts and ends, so it can hold a reload until then", async () => {
+  const onDragChange = vi.fn();
+  draw({ onDragChange });
+  screen.getByRole("button", { name: "Drag One" }).focus();
+  await userEvent.keyboard(" ");
+  expect(onDragChange).toHaveBeenLastCalledWith(true);
+  await userEvent.keyboard("{Escape}");
+  expect(onDragChange).toHaveBeenLastCalledWith(false);
+});

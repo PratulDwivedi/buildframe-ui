@@ -1,12 +1,20 @@
 # Changelog
 
+## 0.47.0 (not released)
+
+- **`Board` reorders by menu:** Move up, Move down, Move to top and Move to bottom, so nobody has to drag to reorder (WCAG 2.5.7).
+- **`Board` gains** `layout="stack"` (full width sections, all shown on a phone), `renderColumnHead`, `renderColumnFoot`, `column.total` for a partly loaded column, `readOnly`, and `onDragChange`.
+- **Fix:** `Avatar` shows initials when a server drawn picture had already failed before the page became interactive (it showed a broken image), and tries again when the picture changes.
+- Tests first. Not checked: the stacked layout and read only in a real browser.
+- A product that uses `Board` sees new items in the Move menu; nothing else changes.
+
 ## 0.46.0 (2026-12-24)
 
 - **`@buildframe/ui/sections`**: a page built from an ordered list of sections. `SectionList` draws them on the server (`cards`, `highlights`, `stats`, `price_cards`, `cta`, `text`); `SectionsEditor` adds, orders, hides, removes and edits them in a slide-over, and may sit inside the page's own form. A product adds its own types with a `SectionKind` (editor) and `custom` (drawing). `readSections`, `sectionErrors` and the limits are also in `core`. Link policy and picture upload come from the product.
 - Tests written first. Tried on Fleetsite at desktop width; not checked at 400px or in dark mode.
 - No change for a product that does not use it.
 
-## 0.45.1 (not released)
+## 0.45.1 (2026-12-24)
 
 - **Fix:** on a phone, a `Combobox` or `MultiCombobox` labelled by a form's own `<label>` (not the `label` prop) titled its sheet with the empty text, such as "None". The sheet now takes the field's label, without the required star.
 - Test (1) written first.

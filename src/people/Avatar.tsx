@@ -38,7 +38,14 @@ export function Avatar({
   decorative?: boolean;
   className?: string;
 }) {
-  const [broken, setBroken] = React.useState(false);
+  // The address that failed, not a flag, so a new picture is tried again.
+  const [broken, setBroken] = React.useState<string | null>(null);
+  // A server drawn picture can fail before the page is interactive, and then onError never fires: look once when
+  // the image is attached. An SVG may report no width though it loaded, so it is left to onError.
+  const check = React.useCallback((img: HTMLImageElement | null) => {
+    const src = img?.getAttribute("src");
+    if (img && src && img.complete && img.naturalWidth === 0 && !/\.svg(\?|$)|^data:image\/svg/i.test(src)) setBroken(src);
+  }, []);
   const name = user.name?.trim() || user.email || "Unknown";
   const a11y = decorative ? ({ "aria-hidden": true } as const) : ({ role: "img", "aria-label": name } as const);
   const base = cn("grid shrink-0 select-none place-items-center overflow-hidden rounded-full font-semibold", SIZES[size], className);
@@ -51,11 +58,11 @@ export function Avatar({
     );
   }
 
-  if (user.avatar && !broken) {
+  if (user.avatar && broken !== user.avatar) {
     return (
       <span data-bf-avatar {...a11y} title={decorative ? undefined : name} className={base}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={user.avatar} alt="" className="size-full object-cover" onError={() => setBroken(true)} />
+        <img key={user.avatar} ref={check} src={user.avatar} alt="" className="size-full object-cover" onError={() => setBroken(user.avatar ?? null)} />
       </span>
     );
   }
