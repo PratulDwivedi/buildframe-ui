@@ -4,6 +4,7 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { cn } from "../lib/cn";
+import { isAppPath } from "../lib/app-path";
 import { useOutsidePress, viewport } from "../combobox/position";
 
 /**
@@ -128,8 +129,8 @@ export function Popover({
             tabIndex={-1}
             aria-label={label}
             onKeyDown={onKey}
-            style={{ position: "fixed", top: pos.top, left: pos.left, width: Math.min(width, viewport().right - viewport().left - 16) }}
-            className={cn("z-[80] rounded-xl border border-bf-line bg-bf-surface p-1 text-sm text-bf-copy shadow-[var(--bf-shadow-pop)] outline-none", className)}
+            style={{ position: "fixed", top: pos.top, left: pos.left, width: Math.min(width, viewport().right - viewport().left - 16), maxHeight: viewport().bottom - viewport().top - 16 }}
+            className={cn("z-[80] overflow-y-auto overscroll-contain rounded-xl border border-bf-line bg-bf-surface p-1 text-sm text-bf-copy shadow-[var(--bf-shadow-pop)] outline-none", className)}
           >
             {typeof children === "function" ? children(close) : children}
           </div>,
@@ -140,7 +141,7 @@ export function Popover({
 }
 
 export const menuItemClass =
-  "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-bf-copy outline-none hover:bg-bf-surface-alt focus:bg-bf-surface-alt [&_svg]:size-4 [&_svg]:text-bf-muted";
+  "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 pointer-coarse:py-3 text-left text-sm text-bf-copy outline-none hover:bg-bf-surface-alt focus:bg-bf-surface-alt [&_svg]:size-4 [&_svg]:text-bf-muted";
 
 export function MenuItem({
   href,
@@ -157,7 +158,7 @@ export function MenuItem({
 }) {
   // A page of this app opens through the router, without loading everything again. A download, another site and an address with a
   // query or hash stay plain links (a form already on the page would not read a new query). No prefetch: the path may be a route handler.
-  if (href && !download && /^\/(?!\/)[^?#]*$/.test(href)) {
+  if (href && !download && isAppPath(href)) {
     return (
       <Link role="menuitem" href={href} prefetch={false} onClick={onSelect} className={cn(menuItemClass, className)}>
         {children}

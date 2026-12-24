@@ -15,9 +15,7 @@ Last updated 2026-12-24. History is in `CHANGELOG.md`.
 
 ## Phone-first and SEO audit (2026-12-24)
 Order and detail: `../buildframe-fleetsite/intent/2026-12-24-mobile-seo-audit/plan.md`.
-- [ ] `SectionList` links to the site's own paths use the router, not a full reload.
 - [ ] Real Estate and Food move to the shared `tenant-site/share-card` and `json-ld` when each is next re-pinned; delete their own copies.
 - [ ] The other products pass `resize` to their `/files` route and draw public pictures with `SitePicture`.
-- [ ] Touch sizes: 44px for `Button`, `IconButton`, `Input`, `MenuItem`, filter chips and column arrows on `pointer-coarse`.
-- [ ] `Popover` scrolls when taller than the screen.
-- [ ] `PhotoList` caption on its own line on a phone; wide tables in rich text scroll inside their own box.
+- [ ] Touch sizes left: filter chip crosses and column arrows in `DataTable`.
+- [ ] `PhotoList` caption on its own line on a phone.

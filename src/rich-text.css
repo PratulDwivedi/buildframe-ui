@@ -61,6 +61,11 @@
 .bf-rich-text::after { content: ""; display: block; clear: both; }
 .bf-rich-text h1, .bf-rich-text h2, .bf-rich-text hr, .bf-rich-text table { clear: both; }
 
+/* The box sizePageHtml puts around a table. On a phone a column keeps a readable width and the box scrolls. */
+.bf-rich-text .bf-table-scroll { clear: both; overflow-x: auto; }
+@media (max-width: 640px) {
+  .bf-table-scroll :is(th, td) { min-width: 7rem; }
+}
 .bf-rich-text table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .bf-rich-text th, .bf-rich-text td { border: 1px solid var(--bf-rich-line); padding: 0.5em 0.75em; text-align: left; vertical-align: top; }
 .bf-rich-text th { background: var(--bf-rich-soft); font-weight: 600; }

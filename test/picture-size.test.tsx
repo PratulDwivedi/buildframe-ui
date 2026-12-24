@@ -31,3 +31,7 @@ it("sizes the pictures of a written page and keeps everything else", () => {
   expect(out).toContain(`<p>Hi</p><img src="${OWN}" alt="A" width="600" loading="lazy" decoding="async" srcset="${OWN}?w=480 480w`);
   expect(out).toContain('<img src="https://example.com/b.png" loading="lazy" decoding="async">');
 });
+
+it("puts a table in a box of its own, so it can scroll", () => {
+  expect(sizePageHtml("<table><tbody><tr><td>A</td></tr></tbody></table><p>x</p>")).toBe('<div class="bf-table-scroll"><table><tbody><tr><td>A</td></tr></tbody></table></div><p>x</p>');
+});

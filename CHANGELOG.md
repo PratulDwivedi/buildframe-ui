@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.55.0 (2026-12-24)
+
+- **Touch sizes:** under a finger (`pointer: coarse`) `Button`, `IconButton`, `Input` and the dropdown and date boxes are 44px high, their small sizes 40px, and menu items 44px. With a mouse nothing changes.
+- **`bf-tap`** (new class in `theme.css`): the same for a text link that stands on its own.
+- **`Popover` scrolls** when it is taller than the screen.
+- **`SectionList` links** to the site's own pages open through the router, not with a full page load.
+- **`sizePageHtml`** also puts a wide table in a box that scrolls sideways (`.bf-table-scroll` in `rich-text.css`).
+- What changes in a product on upgrade: controls are a little taller on phones and tablets.
+
 ## 0.54.0 (2026-12-24)
 
 - **Pictures at the size a screen needs:** new `SitePicture`, and `pictureSet`, `sizedPicture` and `sizePageHtml` in `/core`. They ask the product's own `/files` address for a copy (`?w=480`, 828, 1200, 1600 or 1920).

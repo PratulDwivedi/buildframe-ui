@@ -3,7 +3,7 @@ import { cn } from "../lib/cn";
 
 /** One input look, so an input on the login page and one on a product form cannot drift apart. */
 export const inputClass =
-  "h-10 w-full min-w-0 rounded-[0.625rem] border border-bf-line bg-bf-surface px-3 text-sm text-bf-ink " +
+  "h-10 pointer-coarse:h-11 w-full min-w-0 rounded-[0.625rem] border border-bf-line bg-bf-surface px-3 text-sm text-bf-ink " +
   "placeholder:text-bf-muted outline-none transition-colors focus:border-bf-brand focus:ring-3 focus:ring-bf-brand/15 " +
   "disabled:cursor-not-allowed disabled:opacity-55 aria-invalid:border-bf-danger";
 
@@ -18,7 +18,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTML
   { className, rows = 4, ...rest },
   ref,
 ) {
-  return <textarea ref={ref} rows={rows} className={cn(inputClass, "h-auto py-2 leading-relaxed", className)} {...rest} />;
+  return <textarea ref={ref} rows={rows} className={cn(inputClass, "h-auto pointer-coarse:h-auto py-2 leading-relaxed", className)} {...rest} />;
 });
 
 export function Label({ className, required, children, ...rest }: React.LabelHTMLAttributes<HTMLLabelElement> & { required?: boolean }) {

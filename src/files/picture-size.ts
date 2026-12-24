@@ -26,10 +26,15 @@ export function pictureSet(url: string): { src: string; srcSet?: string } {
  */
 export const phoneSizes = (sizes: string): string => `(max-width: 640px) and (min-resolution: 2.5dppx) calc(${sizes.split(",").pop()!.trim()} * 0.67), ${sizes}`;
 
-/** Checked page html (`drawablePageHtml`) with every own picture given its smaller copies, and every picture loaded only as it comes near the screen. */
+/**
+ * Checked page html (`drawablePageHtml`) made ready for a phone: every own picture gets its smaller copies, every picture loads only as it comes
+ * near the screen, and a wide table scrolls sideways inside its own box (`.bf-table-scroll` in rich-text.css) instead of being squeezed.
+ */
 export const sizePageHtml = (html: string, sizes = "(min-width: 768px) 736px, 100vw"): string =>
   html.replace(/<img((?:\s+[a-z][a-z-]*="[^"<]*")*)\s*\/?>/g, (_whole, attrs: string) => {
     const src = /\ssrc="([^"]*)"/.exec(attrs)?.[1] ?? "";
     const { srcSet } = pictureSet(src);
     return `<img${attrs} loading="lazy" decoding="async"${srcSet ? ` srcset="${srcSet}" sizes="${phoneSizes(sizes)}"` : ""}>`;
-  });
+  })
+    .replace(/<table(?=[\s>])/g, '<div class="bf-table-scroll"><table')
+    .replace(/<\/table\s*>/g, "</table></div>");

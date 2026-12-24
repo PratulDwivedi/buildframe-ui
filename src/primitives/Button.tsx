@@ -7,7 +7,7 @@ import { cn } from "../lib/cn";
 
 /**
  * One button shape, four intents, four sizes (InsightUno's `btn btn-primary btn-sm`, as utilities so it
- * does not depend on an app's CSS). Give `href` for a link that looks like a button.
+ * does not depend on an app's CSS). Under a finger every size grows: 44px for md and icon, 40px for the two small ones. Give `href` for a link that looks like a button.
  */
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "icon" | "icon-sm";
@@ -25,10 +25,10 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-8 rounded-lg px-3 text-[13px]",
-  md: "h-10 rounded-[0.625rem] px-4 text-sm",
-  icon: "size-10 rounded-[0.625rem]",
-  "icon-sm": "size-8 rounded-lg [&_svg]:size-[15px]",
+  sm: "h-8 rounded-lg px-3 text-[13px] pointer-coarse:h-10",
+  md: "h-10 rounded-[0.625rem] px-4 text-sm pointer-coarse:h-11",
+  icon: "size-10 rounded-[0.625rem] pointer-coarse:size-11",
+  "icon-sm": "size-8 rounded-lg [&_svg]:size-[15px] pointer-coarse:size-10 pointer-coarse:[&_svg]:size-[18px]",
 };
 
 export function buttonClass({ variant = "secondary", size = "md", className }: { variant?: ButtonVariant; size?: ButtonSize; className?: string } = {}) {

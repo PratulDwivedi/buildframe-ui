@@ -253,6 +253,15 @@
   .bf-nav-progress.is-pending { animation: none; }
 }
 
+/* A plain text link that stands on its own (a footer link, "See all"): a full finger high on a touch screen, unchanged with a mouse. */
+@utility bf-tap {
+  display: inline-flex;
+  align-items: center;
+  @media (pointer: coarse) {
+    min-height: 2.75rem;
+  }
+}
+
 @utility bf-num {
   font-variant-numeric: tabular-nums;
 }

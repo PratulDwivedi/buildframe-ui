@@ -1,6 +1,8 @@
 import * as React from "react";
+import Link from "next/link";
 import { cn } from "../lib/cn";
 import { SitePicture } from "../files/SitePicture";
+import { isAppPath } from "../lib/app-path";
 import { linkProps } from "../site/link-policy";
 import { SectionIcon } from "./icons";
 import type { CardItem, HighlightItem, PriceItem, Section, SectionLink, StatItem } from "./model";
@@ -58,13 +60,22 @@ export function SectionHeading({ heading, intro, action }: { heading?: string; i
 const card = "flex min-w-0 flex-col rounded-xl border border-bf-line bg-bf-surface p-5 [overflow-wrap:anywhere]";
 const COLUMNS: Record<number, string> = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-2 lg:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" };
 
-function TextLink({ link }: { link?: SectionLink }) {
-  if (!link) return null;
-  return (
-    <a href={link.href} {...linkProps(link.href)} className="mt-4 inline-block text-sm font-semibold text-bf-brand-strong hover:underline">
+/** A page of the site opens through the router; anything else is a plain link. */
+function SectionAnchor({ link, className }: { link: SectionLink; className: string }) {
+  return isAppPath(link.href) ? (
+    <Link href={link.href} className={className}>
+      {link.label}
+    </Link>
+  ) : (
+    <a href={link.href} {...linkProps(link.href)} className={className}>
       {link.label}
     </a>
   );
+}
+
+function TextLink({ link }: { link?: SectionLink }) {
+  if (!link) return null;
+  return <SectionAnchor link={link} className="mt-4 inline-block text-sm font-semibold text-bf-brand-strong hover:underline pointer-coarse:-mb-3 pointer-coarse:mt-1 pointer-coarse:py-3" />;
 }
 
 function body(s: Section, money: (n: number) => string, pictureSrc: (url: string) => string): React.ReactNode {
@@ -172,9 +183,7 @@ function body(s: Section, money: (n: number) => string, pictureSrc: (url: string
           <h2 className="text-2xl font-semibold text-bf-ink">{title}</h2>
           {text ? <p className="mx-auto mt-2 max-w-xl text-sm text-bf-copy">{text}</p> : null}
           {button ? (
-            <a href={button.href} {...linkProps(button.href)} className="mt-5 inline-flex h-10 items-center rounded-[0.625rem] bg-bf-brand px-5 text-sm font-semibold text-bf-on-brand hover:bg-bf-brand-hover">
-              {button.label}
-            </a>
+            <SectionAnchor link={button} className="mt-5 inline-flex h-10 items-center rounded-[0.625rem] bg-bf-brand px-5 text-sm font-semibold text-bf-on-brand hover:bg-bf-brand-hover pointer-coarse:h-11" />
           ) : null}
         </div>
       );

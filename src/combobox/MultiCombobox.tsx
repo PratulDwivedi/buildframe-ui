@@ -9,7 +9,7 @@ import type { ComboOption, ComboSize } from "./Combobox";
 import { matchesQuery, useOutsidePress, usePopoverPosition } from "./position";
 import { OptionSheet, usePhone } from "./OptionSheet";
 
-const SIZE: Record<ComboSize, string> = { md: "", sm: "h-9 text-[13px]", xs: "h-7 rounded-md px-2 text-xs" };
+const SIZE: Record<ComboSize, string> = { md: "", sm: "h-9 pointer-coarse:h-10 text-[13px]", xs: "h-7 pointer-coarse:h-9 rounded-md px-2 text-xs" };
 
 /**
  * The pick-many twin of Combobox (a status filter that takes "Paid" and "Shipped"). Same look and keys; the

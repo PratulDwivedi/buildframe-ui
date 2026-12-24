@@ -38,8 +38,8 @@ export type ComboSize = "md" | "sm" | "xs";
 
 const SIZE: Record<ComboSize, string> = {
   md: "",
-  sm: "h-9 text-[13px]",
-  xs: "h-7 rounded-md px-2 text-xs",
+  sm: "h-9 pointer-coarse:h-10 text-[13px]",
+  xs: "h-7 pointer-coarse:h-9 rounded-md px-2 text-xs",
 };
 
 export function Combobox({
