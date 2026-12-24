@@ -6,6 +6,7 @@
 - **`Board` gains** `layout="stack"` (full width sections, all shown on a phone), `renderColumnHead`, `renderColumnFoot`, `column.total` for a partly loaded column, `readOnly`, and `onDragChange`.
 - **`onMove` has a fourth argument, `atEnd`,** true when the end of a column was asked for, so a partly loaded column is saved right. A menu move now keeps focus on the card and is announced, and a long menu scrolls.
 - **Fix:** `Avatar` shows initials when a server drawn picture had already failed before the page became interactive (it showed a broken image), and tries again when the picture changes.
+- **Fix:** a `Popover` no longer jumps back to its first item when the page or the panel scrolls.
 - Tests first. Not checked: the stacked layout and read only in a real browser.
 - A product that uses `Board` sees new items in the Move menu; nothing else changes.
 
