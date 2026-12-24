@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.47.0 (not released)
+## 0.47.0 (2026-12-24)
 
 - **`Board` reorders by menu:** Move up, Move down, Move to top and Move to bottom, so nobody has to drag to reorder (WCAG 2.5.7).
 - **`Board` gains** `layout="stack"` (full width sections, all shown on a phone), `renderColumnHead`, `renderColumnFoot`, `column.total` for a partly loaded column, `readOnly`, and `onDragChange`.
