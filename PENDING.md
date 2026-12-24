@@ -16,7 +16,7 @@ Last updated 2026-12-24. History is in `CHANGELOG.md`.
 ## Phone-first and SEO audit (2026-12-24)
 Order and detail: `../buildframe-fleetsite/intent/2026-12-24-mobile-seo-audit/plan.md`.
 - [ ] `SectionList` links to the site's own paths use the router, not a full reload.
-- [ ] Share card helper, and structured data for a business, a service with prices and a list (`tenant-site/`).
+- [ ] Real Estate and Food move to the shared `tenant-site/share-card` and `json-ld` when each is next re-pinned; delete their own copies.
 - [ ] Smaller copies of a picture on upload, with `srcset` helpers (waits for decision A); lazy pictures in drawn page html.
 - [ ] Touch sizes: 44px for `Button`, `IconButton`, `Input`, `MenuItem`, filter chips and column arrows on `pointer-coarse`.
 - [ ] `Popover` scrolls when taller than the screen; `SlideOver` footer keeps clear of the iPhone home bar.

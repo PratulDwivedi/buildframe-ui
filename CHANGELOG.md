@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.52.0 (2026-12-24)
+
+- **New `tenant-site/share-card`:** `pageMetadata`, the whole head of one public page (title, description, canonical address, share card); `clipText`, one line cut at a word; `createShareImageRoute`, an uploaded picture as a 1200 by 630 JPEG, because an upload can pass the 600 KB WhatsApp takes. The product brings `sharp`.
+- **`tenant-site/json-ld` gains** `businessJsonLd`, `serviceJsonLd`, `offersJsonLd`, `itemListJsonLd` and `absoluteUrl`. A price of 0 is left out.
+- No change in what is drawn.
+
 ## 0.51.0 (2026-12-24)
 
 - **`Field` marks its control when it has an error:** red border, `aria-invalid`, and the error's words are read out with it. Works for `Input`, `Textarea`, `Combobox` and the date and time fields; `Combobox` and the date fields take `aria-invalid` and `aria-describedby`.
