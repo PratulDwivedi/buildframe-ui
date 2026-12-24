@@ -1,10 +1,15 @@
 # Changelog
 
+## 0.46.0 (2026-12-24)
+
+- **`@buildframe/ui/sections`**: a page built from an ordered list of sections. `SectionList` draws them on the server (`cards`, `highlights`, `stats`, `price_cards`, `cta`, `text`); `SectionsEditor` adds, orders, hides, removes and edits them in a slide-over, and may sit inside the page's own form. A product adds its own types with a `SectionKind` (editor) and `custom` (drawing). `readSections`, `sectionErrors` and the limits are also in `core`. Link policy and picture upload come from the product.
+- Tests written first. Tried on Fleetsite at desktop width; not checked at 400px or in dark mode.
+- No change for a product that does not use it.
+
 ## 0.45.1 (not released)
 
 - **Fix:** on a phone, a `Combobox` or `MultiCombobox` labelled by a form's own `<label>` (not the `label` prop) titled its sheet with the empty text, such as "None". The sheet now takes the field's label, without the required star.
 - Test (1) written first.
-
 ## 0.45.0 (2026-12-19)
 
 - **Dropdowns open as a bottom sheet on a phone.** `Combobox` and `MultiCombobox` under 640px draw their list the way the date picker does: a sheet from the bottom with the field's title, a Close button (Done for the pick-many list), its own search box and larger rows, over a dimmed page. The closed field is read only on a phone, so a tap never raises the keyboard; the sheet's search box does, only when tapped. A wide screen is unchanged (popover under the field). New internal `OptionSheet` and `usePhone` in `src/combobox/OptionSheet.tsx`.

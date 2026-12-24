@@ -1,6 +1,6 @@
 {
   "name": "@buildframe/ui",
-  "version": "0.45.1",
+  "version": "0.46.0",
   "description": "Shared React components for Buildframe products: searchable dropdown, data table with phone cards and advanced views, slide-over, app shell, auth forms and a rich text editor.",
   "license": "MIT",
   "type": "module",
@@ -13,6 +13,7 @@
     "./editor": "./src/editor/index.ts",
     "./board": "./src/board/index.ts",
     "./charts": "./src/charts/index.ts",
+    "./sections": "./src/sections/index.ts",
     "./site": "./src/site/index.ts",
     "./site/link-vectors.json": "./src/site/link-vectors.json",
     "./tenant-site/*": "./src/tenant-site/*.ts",

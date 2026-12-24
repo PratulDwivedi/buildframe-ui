@@ -20,3 +20,4 @@ export { makeDateFormatter, type DateFormatter, type DateFormatSettings, type Da
 export { answerHeaders, makeFileUrls, parseFilePath, safeRange, storageUrl, type FileAddress, type FileUrlOptions, type FileUrls } from "./files/address";
 export { GREETING_MAX, greetingError, whatsappUrl } from "./lib/whatsapp";
 export { drawablePageHtml } from "./site/page-html";
+export { BUILTIN_TYPES, SECTION_ICONS, SECTION_LIMITS, newSection, readSections, sectionErrors, type Section, type SectionLink, type SectionPicture, type ReadOptions, type CardItem, type HighlightItem, type StatItem, type PriceItem } from "./sections/model";
