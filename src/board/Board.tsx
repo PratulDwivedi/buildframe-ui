@@ -48,8 +48,12 @@ export type BoardProps<T extends BoardItem> = {
   renderCard: (item: T) => React.ReactNode;
   /** The card's name for its drag handle and Move button, e.g. its title. */
   cardName: (item: T) => string;
-  /** `toIndex` is the place among the target column's other cards (0 = top). */
-  onMove: (id: string, toColumnId: string, toIndex: number) => void;
+  /**
+   * `toIndex` is the place among the target column's other cards that are loaded (0 = top). `atEnd` is true when the
+   * person asked for the end of the column (a drop on the column itself, Move to bottom, Move to another column): a
+   * caller holding only part of a column (`total`) must then put the card after the ones not loaded too.
+   */
+  onMove: (id: string, toColumnId: string, toIndex: number, atEnd: boolean) => void;
   emptyText?: string;
   className?: string;
   /** "stack": full width sections one under another (a backlog and its sprints), all shown on a phone too. */
@@ -91,31 +95,76 @@ export function Board<T extends BoardItem>({
 
   const inColumn = (id: string) => items.filter((i) => i.columnId === id);
 
+  // A menu move remounts the card elsewhere, so the focus would fall to the page and nothing would be said.
+  const root = React.useRef<HTMLDivElement>(null);
+  const asked = React.useRef<{ id: string; columnId: string; index: number; items: T[] } | null>(null);
+  const [said, setSaid] = React.useState("");
+  const menuMove = (id: string, to: string, index: number, atEnd: boolean) => {
+    const item = items.find((i) => i.id === id);
+    if (item) asked.current = { id, columnId: item.columnId, index: inColumn(item.columnId).indexOf(item), items };
+    setSaid("");
+    onMove(id, to, index, atEnd);
+  };
+  React.useEffect(() => {
+    const was = asked.current;
+    if (!was || was.items === items) return;
+    asked.current = null;
+    const item = items.find((i) => i.id === was.id);
+    if (!item) return;
+    const cards = items.filter((i) => i.columnId === item.columnId);
+    const index = cards.indexOf(item);
+    if (item.columnId === was.columnId && index === was.index) return;
+    const column = columns.find((c) => c.id === item.columnId);
+    setSaid(`Moved ${cardName(item)} to ${column?.title ?? "a column"}, position ${index + 1} of ${column?.total ?? cards.length}.`);
+    const button = Array.from(root.current?.querySelectorAll<HTMLButtonElement>("[data-bf-move]") ?? []).find((b) => b.dataset.bfMove === item.id);
+    button?.focus();
+    // On a phone the card may now be in a column that is not shown: stay on the board.
+    if (button && document.activeElement !== button) root.current?.focus();
+  }, [items, columns, cardName]);
+
+  // A board taken off the screen mid drag must not leave its caller holding reloads for ever.
+  const dragging = React.useRef(false);
+  const report = React.useRef(onDragChange);
+  report.current = onDragChange;
+  const setDragging = (on: boolean) => {
+    dragging.current = on;
+    report.current?.(on);
+  };
+  React.useEffect(
+    () => () => {
+      if (dragging.current) report.current?.(false);
+    },
+    [],
+  );
+
   /** The Move menu's choice: the end of that column, which is where a card with no drop point belongs. */
-  const moveToEnd = (id: string, to: string) => onMove(id, to, inColumn(to).filter((i) => i.id !== id).length);
+  const moveToEnd = (id: string, to: string) => menuMove(id, to, inColumn(to).filter((i) => i.id !== id).length, true);
 
   const onDragEnd = (e: DragEndEvent) => {
     drop(e);
-    // After the move, so a held reload reads the new order.
-    onDragChange?.(false);
+    // After onMove, so a caller that saves there has started before a held reload runs.
+    setDragging(false);
   };
 
   const drop = (e: DragEndEvent) => {
     const active = String(e.active.id);
     const over = e.over ? String(e.over.id) : null;
-    if (!over || over === active) return;
+    if (readOnly || !over || over === active) return;
     if (over.startsWith("column:")) {
       const to = over.slice("column:".length);
-      onMove(active, to, inColumn(to).filter((i) => i.id !== active).length);
+      onMove(active, to, inColumn(to).filter((i) => i.id !== active).length, true);
       return;
     }
     const target = items.find((i) => i.id === over);
     if (!target) return;
-    onMove(active, target.columnId, inColumn(target.columnId).findIndex((i) => i.id === over));
+    onMove(active, target.columnId, inColumn(target.columnId).findIndex((i) => i.id === over), false);
   };
 
   return (
-    <div role="group" aria-label={label} className={className}>
+    <div ref={root} role="group" aria-label={label} tabIndex={-1} className={cn("outline-none", className)}>
+      <p data-testid="bf-board-said" role="status" className="sr-only">
+        {said}
+      </p>
       {!stack && (
         <Tabs
           label="Columns"
@@ -128,9 +177,9 @@ export function Board<T extends BoardItem>({
       <DndContext
         sensors={sensors}
         collisionDetection={closestCorners}
-        onDragStart={() => onDragChange?.(true)}
+        onDragStart={() => setDragging(true)}
         onDragEnd={onDragEnd}
-        onDragCancel={() => onDragChange?.(false)}
+        onDragCancel={() => setDragging(false)}
         accessibility={{
           announcements: boardAnnouncements(items, columns, cardName),
           screenReaderInstructions: {
@@ -150,7 +199,7 @@ export function Board<T extends BoardItem>({
               head={renderColumnHead?.(c)}
               foot={renderColumnFoot?.(c)}
               readOnly={readOnly}
-              onMove={onMove}
+              onMove={menuMove}
               renderCard={renderCard}
               cardName={cardName}
               moveToEnd={moveToEnd}
@@ -182,7 +231,7 @@ function Column<T extends BoardItem>({
   head?: React.ReactNode;
   foot?: React.ReactNode;
   readOnly?: boolean;
-  onMove: (id: string, toColumnId: string, toIndex: number) => void;
+  onMove: (id: string, toColumnId: string, toIndex: number, atEnd: boolean) => void;
   column: BoardColumn;
   cards: T[];
   columns: BoardColumn[];
@@ -204,11 +253,13 @@ function Column<T extends BoardItem>({
         isOver && "border-bf-brand",
       )}
     >
-      <h3 className="flex flex-wrap items-center gap-2 px-1.5 pb-2 pt-1 text-xs font-semibold uppercase tracking-wide text-bf-muted">
-        {column.title}
-        <span className="rounded-full bg-bf-neutral-bg px-1.5 text-[11px] font-semibold tabular-nums text-bf-neutral-ink">{column.total ?? cards.length}</span>
-        {head && <span className="flex flex-1 flex-wrap items-center gap-2 font-normal normal-case tracking-normal">{head}</span>}
-      </h3>
+      <div className="flex flex-wrap items-center gap-2 px-1.5 pb-2 pt-1">
+        <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-bf-muted">
+          {column.title}
+          <span className="rounded-full bg-bf-neutral-bg px-1.5 text-[11px] font-semibold tabular-nums text-bf-neutral-ink">{column.total ?? cards.length}</span>
+        </h3>
+        {head && <div className="flex flex-1 flex-wrap items-center gap-2 text-xs">{head}</div>}
+      </div>
       <SortableContext items={cards.map((c) => c.id)} strategy={verticalListSortingStrategy}>
         <ul className="flex min-h-12 flex-col gap-2">
           {cards.map((card, i) => (
@@ -229,7 +280,7 @@ function Column<T extends BoardItem>({
           ))}
         </ul>
       </SortableContext>
-      {cards.length === 0 && <p className="px-2 py-3 text-center text-xs text-bf-muted">{emptyText}</p>}
+      {cards.length === 0 && !column.total && <p className="px-2 py-3 text-center text-xs text-bf-muted">{emptyText}</p>}
       {foot && <div className="px-2 pt-2 text-center text-xs text-bf-muted">{foot}</div>}
     </section>
   );
@@ -249,7 +300,7 @@ function Card<T extends BoardItem>({
 }: {
   index: number;
   count: number;
-  onMove: (id: string, toColumnId: string, toIndex: number) => void;
+  onMove: (id: string, toColumnId: string, toIndex: number, atEnd: boolean) => void;
   readOnly?: boolean;
   card: T;
   name: string;
@@ -260,11 +311,11 @@ function Card<T extends BoardItem>({
 }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: card.id, disabled: readOnly });
   // Places are among the column's other cards, as onMove means them.
-  const places: [string, number][] = [];
-  if (index > 0) places.push(["Move up", index - 1]);
-  if (index < count - 1) places.push(["Move down", index + 1]);
-  if (index > 0) places.push(["Move to top", 0]);
-  if (index < count - 1) places.push(["Move to bottom", count - 1]);
+  const places: [string, number, boolean][] = [];
+  if (index > 0) places.push(["Move up", index - 1, false]);
+  if (index < count - 1) places.push(["Move down", index + 1, false]);
+  if (index > 0) places.push(["Move to top", 0, false]);
+  if (index < count - 1) places.push(["Move to bottom", count - 1, true]);
   const others = columns.filter((c) => c.id !== column.id);
   return (
     <li
@@ -293,6 +344,7 @@ function Card<T extends BoardItem>({
               <button
                 type="button"
                 aria-label={`Move ${name}`}
+                data-bf-move={card.id}
                 className="-mr-1 grid size-6 shrink-0 place-items-center rounded-md text-bf-muted outline-none hover:bg-bf-surface-alt hover:text-bf-ink focus-visible:ring-2 focus-visible:ring-bf-brand/50"
                 {...p}
               >
@@ -301,13 +353,13 @@ function Card<T extends BoardItem>({
             )}
           >
             {(close) => (
-              <>
-                {places.map(([text, to]) => (
+              <div className="max-h-[50dvh] overflow-y-auto">
+                {places.map(([text, to, atEnd]) => (
                   <MenuItem
                     key={text}
                     onSelect={() => {
                       close();
-                      onMove(card.id, column.id, to);
+                      onMove(card.id, column.id, to, atEnd);
                     }}
                   >
                     {text}
@@ -325,7 +377,7 @@ function Card<T extends BoardItem>({
                     {c.title}
                   </MenuItem>
                 ))}
-              </>
+              </div>
             )}
           </Popover>
         )}

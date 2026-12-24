@@ -30,3 +30,12 @@ it("tries again when the person's picture changes", () => {
   rerender(<Avatar user={{ ...user, avatar: "https://example.test/new.png" }} />);
   expect(container.querySelector("img")).toHaveAttribute("src", "https://example.test/new.png");
 });
+
+it("tries a picture again when it comes back after another one", () => {
+  imageState(true, 0);
+  const { container, rerender } = render(<Avatar user={user} />);
+  imageState(true, 64);
+  rerender(<Avatar user={{ ...user, avatar: "https://example.test/new.png" }} />);
+  rerender(<Avatar user={user} />);
+  expect(container.querySelector("img")).toHaveAttribute("src", user.avatar);
+});

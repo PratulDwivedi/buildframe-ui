@@ -40,8 +40,14 @@ export function Avatar({
 }) {
   // The address that failed, not a flag, so a new picture is tried again.
   const [broken, setBroken] = React.useState<string | null>(null);
+  const [seen, setSeen] = React.useState(user.avatar);
+  if (seen !== user.avatar) {
+    setSeen(user.avatar);
+    setBroken(null);
+  }
   // A server drawn picture can fail before the page is interactive, and then onError never fires: look once when
-  // the image is attached. An SVG may report no width though it loaded, so it is left to onError.
+  // the image is attached. An SVG may report no width though it loaded, so an address that says it is one is left
+  // to onError.
   const check = React.useCallback((img: HTMLImageElement | null) => {
     const src = img?.getAttribute("src");
     if (img && src && img.complete && img.naturalWidth === 0 && !/\.svg(\?|$)|^data:image\/svg/i.test(src)) setBroken(src);
