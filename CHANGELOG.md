@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.49.0 (2026-12-24)
+
+- **New `tenant-site/json-ld`:** `jsonLdText`, `breadcrumbJsonLd` and `faqPageJsonLd`, the structured data a tenant's public site writes for search engines.
+- No change in what is drawn.
+
 ## 0.48.1 (2026-12-24)
 
 - **Fix:** a wide logo in `AppShell`'s sidebar lay over the name beside it. The logo's place is as wide as the logo now, and still a square at least. A square logo looks as before.
