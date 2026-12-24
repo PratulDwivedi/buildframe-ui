@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.51.0 (2026-12-24)
+
+- **`Field` marks its control when it has an error:** red border, `aria-invalid`, and the error's words are read out with it. Works for `Input`, `Textarea`, `Combobox` and the date and time fields; `Combobox` and the date fields take `aria-invalid` and `aria-describedby`.
+- **New `useFocusInvalid` and `focusFirstInvalid`:** after a refused submit, the person is taken to the first wrong field on the page.
+- **`TimeField` shows on its AM/PM button which half is on,** so it can be told even in a narrow box.
+- **`MenuItem` opens the app's own pages through the router,** not with a full page load. Downloads, other sites and addresses with a query or hash stay plain links.
+- What changes in a product on upgrade: fields with an error get a red border.
+
 ## 0.50.1 (2026-12-24)
 
 - `RowsEditor` columns take `inputMode`, so a phone can show a number keyboard.

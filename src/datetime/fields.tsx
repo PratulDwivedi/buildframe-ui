@@ -28,6 +28,9 @@ export interface DateInputProps {
   /** Names the picker and, on DateTimeField, the time box ("Pickup time"). */
   label?: string;
   "aria-label"?: string;
+  /** Set by `Field` when it has an error. */
+  "aria-invalid"?: React.AriaAttributes["aria-invalid"];
+  "aria-describedby"?: string;
   /** The form's own complaint about this value ("cannot end before it starts"). Shown at once, and blocks the form. */
   error?: string | null;
   /** Extra classes for the text boxes. */
@@ -156,8 +159,8 @@ function Fields({ kinds, ...p }: DateInputProps & { kinds: Kind[] }) {
               disabled={p.disabled}
               readOnly={p.readOnly}
               problem={problems[i]}
-              invalid={visible[i]}
-              describedBy={shown >= 0 ? errorId : undefined}
+              invalid={visible[i] || (i === 0 && !!p["aria-invalid"] && p["aria-invalid"] !== "false")}
+              describedBy={[p["aria-describedby"], shown >= 0 ? errorId : ""].filter(Boolean).join(" ") || undefined}
               className={p.className}
               onType={(text) => {
                 setTexts((t) => t.map((was, j) => (j === i ? text : was)));

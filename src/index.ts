@@ -64,6 +64,8 @@ export { PageHeaderProvider, PageHeader, PageActions, usePageHeader, usePageActi
 export { PageSaveAction } from "./shell/PageSaveAction";
 /** The few-seconds "Saved" that `PageSaveAction` shows (`saved`). */
 export { useFlash } from "./lib/useFlash";
+/** After a refused submit: scrolls to and focuses the first field marked invalid. */
+export { focusFirstInvalid, useFocusInvalid } from "./lib/useFocusInvalid";
 export { NavProgressProvider, LinkPending, useNavProgress } from "./shell/NavProgress";
 
 // Theming

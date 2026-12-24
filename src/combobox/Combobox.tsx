@@ -60,6 +60,8 @@ export function Combobox({
   className,
   remote,
   "aria-label": ariaLabel,
+  "aria-invalid": ariaInvalid,
+  "aria-describedby": describedBy,
 }: {
   id?: string;
   label?: string;
@@ -86,6 +88,9 @@ export function Combobox({
    */
   remote?: (query: string) => Promise<ComboOption[]>;
   "aria-label"?: string;
+  /** Set by `Field` when it has an error. */
+  "aria-invalid"?: React.AriaAttributes["aria-invalid"];
+  "aria-describedby"?: string;
 }) {
   const auto = React.useId();
   const id = idProp ?? `bf-cb-${auto.replace(/:/g, "")}`;
@@ -265,6 +270,8 @@ export function Combobox({
           type="text"
           role="combobox"
           aria-label={label ? undefined : (ariaLabel ?? placeholder ?? emptyLabel)}
+          aria-invalid={ariaInvalid}
+          aria-describedby={describedBy}
           aria-expanded={open}
           aria-controls={listId}
           aria-autocomplete="list"

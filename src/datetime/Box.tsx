@@ -160,8 +160,15 @@ export function Box(p: BoxProps) {
             onClick={() => p.onDone(formatTimeText(toggleMeridiem(value), p.format))}
             className={cn(iconButton, "flex-col text-[9px] font-bold leading-[1.15]")}
           >
-            <span aria-hidden>AM</span>
-            <span aria-hidden>PM</span>
+            {/* The half that is on stands out, so AM or PM can be told even where the box is too narrow for the whole time. */}
+            {(["AM", "PM"] as const).map((half) => {
+              const on = !!value && (value < "12:00") === (half === "AM");
+              return (
+                <span key={half} aria-hidden data-on={on || undefined} className={cn(on ? "text-bf-brand-strong" : value && "opacity-50")}>
+                  {half}
+                </span>
+              );
+            })}
           </button>
         )}
         <button

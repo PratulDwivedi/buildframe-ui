@@ -1,6 +1,6 @@
 # Pending (to-do only)
 
-Last updated 2026-12-06. History is in `CHANGELOG.md`.
+Last updated 2026-12-24. History is in `CHANGELOG.md`.
 
 ## Shared tenant-site kit (plan: `../buildframe-fleetsite/intent/2026-12-06-shared-site-kit/`)
 - [ ] 0.27.0 (link policy) is written and tested, not yet tagged: independent review note, break pass on the grammar, then Pratul's go to tag and push (this repo is public).
@@ -12,3 +12,12 @@ Last updated 2026-12-06. History is in `CHANGELOG.md`.
 - [x] Kit closed 2026-12-07 (S6b test in Real Estate, S8 docs). S7 dropped: move a helper only when a second product needs it.
 - [ ] Before Ecomm adopts: make `headers.tenant` optional in the identity (Ecomm has no tenant header).
 - [ ] Products still holding their own copies after the kit exists: Ecomm (needs the proxy's all-paths `session` hook first), Sites, TripSetu, GenFashion (paused). Their own `PENDING.md` lines name the files.
+
+## Phone-first and SEO audit (2026-12-24)
+Order and detail: `../buildframe-fleetsite/intent/2026-12-24-mobile-seo-audit/plan.md`.
+- [ ] `SectionList` links to the site's own paths use the router, not a full reload.
+- [ ] Share card helper, and structured data for a business, a service with prices and a list (`tenant-site/`).
+- [ ] Smaller copies of a picture on upload, with `srcset` helpers (waits for decision A); lazy pictures in drawn page html.
+- [ ] Touch sizes: 44px for `Button`, `IconButton`, `Input`, `MenuItem`, filter chips and column arrows on `pointer-coarse`.
+- [ ] `Popover` scrolls when taller than the screen; `SlideOver` footer keeps clear of the iPhone home bar.
+- [ ] `PhotoList` caption on its own line on a phone; wide tables in rich text scroll inside their own box.

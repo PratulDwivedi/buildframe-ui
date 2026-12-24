@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { cn } from "../lib/cn";
 import { useOutsidePress, viewport } from "../combobox/position";
 
@@ -154,6 +155,15 @@ export function MenuItem({
   children: React.ReactNode;
   className?: string;
 }) {
+  // A page of this app opens through the router, without loading everything again. A download, another site and an address with a
+  // query or hash stay plain links (a form already on the page would not read a new query). No prefetch: the path may be a route handler.
+  if (href && !download && /^\/(?!\/)[^?#]*$/.test(href)) {
+    return (
+      <Link role="menuitem" href={href} prefetch={false} onClick={onSelect} className={cn(menuItemClass, className)}>
+        {children}
+      </Link>
+    );
+  }
   if (href) {
     return (
       <a role="menuitem" href={href} download={download} onClick={onSelect} className={cn(menuItemClass, className)}>

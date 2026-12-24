@@ -30,7 +30,20 @@ export function Label({ className, required, children, ...rest }: React.LabelHTM
   );
 }
 
-/** Label, control, then a hint line under it. */
+/**
+ * The control with its error attached: marked invalid (so it is drawn red and `useFocusInvalid` finds it) and read out together with the
+ * error's words. By cloning, not a context, so Field still works in a server component. Anything the control says itself is kept.
+ */
+function withError(control: React.ReactNode, errorId: string): React.ReactNode {
+  if (!React.isValidElement<React.AriaAttributes>(control) || control.type === React.Fragment) return control;
+  const said = control.props["aria-describedby"];
+  return React.cloneElement(control, {
+    "aria-invalid": control.props["aria-invalid"] ?? true,
+    "aria-describedby": said ? `${said} ${errorId}` : errorId,
+  });
+}
+
+/** Label, control, then a hint line under it. With an error, the one control inside is marked invalid too. */
 export function Field({
   label,
   htmlFor,
@@ -49,14 +62,15 @@ export function Field({
   className?: string;
   children: React.ReactNode;
 }) {
+  const errorId = `bf-err-${React.useId().replace(/:/g, "")}`;
   return (
     <div className={cn("space-y-1.5", className)}>
       <Label htmlFor={htmlFor} required={required}>
         {label}
       </Label>
-      {children}
+      {error ? withError(children, errorId) : children}
       {error ? (
-        <p className="text-xs text-bf-danger-ink">{error}</p>
+        <p id={errorId} className="text-xs text-bf-danger-ink">{error}</p>
       ) : hint ? (
         <p className="text-xs text-bf-muted">{hint}</p>
       ) : null}
