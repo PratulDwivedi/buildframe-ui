@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.47.1 (2026-12-24)
+
+- **Fix:** some component files (the section icons among them) wrote tags without importing `React`, so a product's test that drew one failed with "React is not defined". Every component file imports it now, and a test keeps it so.
+- No change in what is drawn.
+
 ## 0.47.0 (2026-12-24)
 
 - **`Board` reorders by menu:** Move up, Move down, Move to top and Move to bottom, so nobody has to drag to reorder (WCAG 2.5.7).

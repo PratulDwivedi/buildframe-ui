@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Button, type ButtonSize, type ButtonVariant } from "../primitives/Button";

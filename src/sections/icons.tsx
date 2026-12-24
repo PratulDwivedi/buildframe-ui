@@ -1,3 +1,4 @@
+import * as React from "react";
 import { CalendarIcon, CarIcon, ClockIcon, LuggageIcon, MapPinIcon, PhoneIcon, RouteIcon, ShieldCheckIcon, StarIcon, ThumbsUpIcon, UsersIcon, WalletIcon } from "lucide-react";
 import { SECTION_ICONS } from "./model";
 
