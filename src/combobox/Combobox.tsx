@@ -320,6 +320,7 @@ export function Combobox({
         {open && phone && (
           <OptionSheet
             title={label ?? ariaLabel ?? placeholder ?? emptyLabel}
+            field={inputRef}
             sheetRef={sheetRef}
             onClose={close}
             search={

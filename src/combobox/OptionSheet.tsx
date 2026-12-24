@@ -23,6 +23,7 @@ export function usePhone() {
  */
 export function OptionSheet({
   title,
+  field,
   search,
   done,
   sheetRef,
@@ -30,6 +31,8 @@ export function OptionSheet({
   children,
 }: {
   title: string;
+  /** The closed field. Its own <label>, wherever a form drew it, names the sheet before `title` does. */
+  field?: React.RefObject<HTMLInputElement | null>;
   /** The search box, drawn under the title. */
   search: React.ReactNode;
   /** A pick-many list says Done instead of showing a cross. */
@@ -38,6 +41,13 @@ export function OptionSheet({
   onClose: () => void;
   children: React.ReactNode;
 }) {
+  const [named, setNamed] = React.useState<string>();
+  React.useLayoutEffect(() => {
+    // Without the required star a form adds to its label.
+    setNamed(field?.current?.labels?.[0]?.textContent?.replace(/\s*\*\s*$/, "").trim() || undefined);
+  }, [field]);
+  const heading = named ?? title;
+
   // The sheet takes the focus, not the search box: the keyboard would cover half the list.
   React.useEffect(() => {
     const box = sheetRef.current;
@@ -50,7 +60,7 @@ export function OptionSheet({
       <div
         ref={sheetRef}
         role="dialog"
-        aria-label={title}
+        aria-label={heading}
         tabIndex={-1}
         data-sheet
         onKeyDown={(e) => {
@@ -63,7 +73,7 @@ export function OptionSheet({
         className="fixed inset-x-0 bottom-0 z-[80] flex max-h-[85dvh] flex-col rounded-t-2xl border border-bf-line bg-bf-surface pb-[max(0.75rem,env(safe-area-inset-bottom))] text-bf-copy shadow-[var(--bf-shadow-pop)] outline-none"
       >
         <div className="flex items-center justify-between px-4 pt-2">
-          <p className="min-w-0 truncate text-sm font-semibold text-bf-ink">{title}</p>
+          <p className="min-w-0 truncate text-sm font-semibold text-bf-ink">{heading}</p>
           {done ? (
             <button type="button" onClick={onClose} className="h-11 rounded-lg px-3 text-sm font-semibold text-bf-brand-strong">
               Done

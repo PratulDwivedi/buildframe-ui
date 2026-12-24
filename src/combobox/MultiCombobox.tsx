@@ -216,6 +216,7 @@ export function MultiCombobox({
         {open && phone && (
           <OptionSheet
             title={label ?? ariaLabel ?? placeholder}
+            field={inputRef}
             done
             sheetRef={sheetRef}
             onClose={close}

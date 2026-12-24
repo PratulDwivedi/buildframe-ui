@@ -80,6 +80,24 @@ describe("on a phone the list is a bottom sheet, like the date picker", () => {
     expect(screen.getAllByRole("option")).toHaveLength(1);
   });
 
+  it("a box labelled from outside (a form field's own label) titles the sheet with that label, without the star", async () => {
+    render(
+      <div>
+        <label htmlFor="f-type">
+          Type<span> *</span>
+        </label>
+        <Combobox id="f-type" options={options} value="in" onChange={() => {}} required />
+        <label htmlFor="f-land">Countries</label>
+        <MultiCombobox id="f-land" options={options} value={[]} onChange={() => {}} />
+      </div>,
+    );
+    await userEvent.click(document.getElementById("f-type")!);
+    expect(screen.getByRole("dialog", { name: "Type" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    await userEvent.click(document.getElementById("f-land")!);
+    expect(screen.getByRole("dialog", { name: "Countries" })).toBeInTheDocument();
+  });
+
   it("picking a row closes the sheet and reports the value", async () => {
     const onChange = vi.fn();
     render(<Combobox label="Country" options={options} value="" onChange={onChange} />);

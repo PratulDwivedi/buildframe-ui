@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.45.1 (not released)
+
+- **Fix:** on a phone, a `Combobox` or `MultiCombobox` labelled by a form's own `<label>` (not the `label` prop) titled its sheet with the empty text, such as "None". The sheet now takes the field's label, without the required star.
+- Test (1) written first.
+
 ## 0.45.0 (2026-12-19)
 
 - **Dropdowns open as a bottom sheet on a phone.** `Combobox` and `MultiCombobox` under 640px draw their list the way the date picker does: a sheet from the bottom with the field's title, a Close button (Done for the pick-many list), its own search box and larger rows, over a dimmed page. The closed field is read only on a phone, so a tap never raises the keyboard; the sheet's search box does, only when tapped. A wide screen is unchanged (popover under the field). New internal `OptionSheet` and `usePhone` in `src/combobox/OptionSheet.tsx`.
