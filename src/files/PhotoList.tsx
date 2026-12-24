@@ -63,14 +63,15 @@ export function PhotoList({
       {items.length === 0 ? <p className="mb-3 text-sm text-bf-muted">{emptyText}</p> : null}
       <ul className="space-y-2">
         {items.map((it, i) => (
-          <li key={it.url} className="flex items-center gap-3 rounded-lg border border-bf-line p-2">
+          <li key={it.url} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-bf-line p-2 sm:flex-nowrap">
             {/* eslint-disable-next-line @next/next/no-img-element -- the tenant's own upload */}
             <img src={it.url} alt={it.caption || `Photo ${i + 1}`} className="size-16 shrink-0 rounded-md object-cover" />
-            <div className="min-w-0 flex-1">
+            {/* On a phone the caption takes its own line, under the picture and its buttons. */}
+            <div className="order-last w-full min-w-0 sm:order-none sm:w-auto sm:flex-1">
               <Input value={it.caption} maxLength={200} placeholder={hasCover && i === 0 ? 'Cover photo caption' : 'Caption'} disabled={!canWrite} onChange={(e) => onChange(items.map((x, k) => (k === i ? { ...x, caption: e.target.value } : x)))} aria-label={`Caption for photo ${i + 1}`} />
             </div>
             {canWrite ? (
-              <div className="flex shrink-0 items-center">
+              <div className="ml-auto flex shrink-0 items-center">
                 <IconButton label="Move up" icon={<ArrowUpIcon />} disabled={i === 0} onClick={() => move(i, -1)} />
                 <IconButton label="Move down" icon={<ArrowDownIcon />} disabled={i === items.length - 1} onClick={() => move(i, 1)} />
                 <IconButton label="Remove photo" icon={<XIcon />} onClick={() => onChange(items.filter((_, k) => k !== i))} />

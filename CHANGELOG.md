@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.56.0 (2026-12-24)
+
+- **Consoles on a phone** (`pointer: coarse` only; a mouse sees no change): menu rows, the buttons that open and close the menu, account menu rows, editor tools, period buttons, filter chip crosses, "Clear search" and the column arrows are 40 to 44px.
+- **`PhotoList`:** under 640px the caption has its own line below the picture and its buttons.
+
 ## 0.55.0 (2026-12-24)
 
 - **Touch sizes:** under a finger (`pointer: coarse`) `Button`, `IconButton`, `Input` and the dropdown and date boxes are 44px high, their small sizes 40px, and menu items 44px. With a mouse nothing changes.

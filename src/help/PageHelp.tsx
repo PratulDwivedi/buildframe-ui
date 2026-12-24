@@ -18,7 +18,7 @@ export function PageHelp({ title, children }: { title: string; children: React.R
         onClick={() => setOpen(true)}
         aria-label={`Help: ${title}`}
         title="Help"
-        className="order-last grid size-9 shrink-0 place-items-center rounded-lg border border-bf-line text-bf-muted transition hover:bg-bf-surface-alt hover:text-bf-ink"
+        className="order-last grid size-9 pointer-coarse:size-10 shrink-0 place-items-center rounded-lg border border-bf-line text-bf-muted transition hover:bg-bf-surface-alt hover:text-bf-ink"
       >
         <CircleHelpIcon className="size-[18px]" />
       </button>

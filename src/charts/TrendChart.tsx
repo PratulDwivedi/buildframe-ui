@@ -69,7 +69,7 @@ export function TrendChart({
               <span aria-hidden className="size-2.5 rounded-sm" style={{ background: colour(i) }} /> {s.label}
             </span>
           ))}
-        <button type="button" aria-pressed={table} onClick={() => setTable((t) => !t)} className="ml-auto rounded text-bf-brand-strong hover:underline">
+        <button type="button" aria-pressed={table} onClick={() => setTable((t) => !t)} className="bf-tap ml-auto rounded text-bf-brand-strong hover:underline">
           {table ? "Show chart" : "Show table"}
         </button>
       </div>

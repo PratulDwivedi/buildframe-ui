@@ -203,7 +203,7 @@ export function DisplayMenu({
                     aria-label={`Move ${c.label} up`}
                     disabled={i <= 0}
                     onClick={() => setPrefs({ ...prefs, order: moveColumn(order, c.key, -1) })}
-                    className="grid size-6 place-items-center rounded text-bf-muted hover:bg-bf-surface hover:text-bf-ink disabled:opacity-30"
+                    className="grid size-6 pointer-coarse:size-10 place-items-center rounded text-bf-muted hover:bg-bf-surface hover:text-bf-ink disabled:opacity-30"
                   >
                     <ChevronUpIcon className="size-3.5" />
                   </button>
@@ -212,7 +212,7 @@ export function DisplayMenu({
                     aria-label={`Move ${c.label} down`}
                     disabled={i >= order.length - 1}
                     onClick={() => setPrefs({ ...prefs, order: moveColumn(order, c.key, 1) })}
-                    className="grid size-6 place-items-center rounded text-bf-muted hover:bg-bf-surface hover:text-bf-ink disabled:opacity-30"
+                    className="grid size-6 pointer-coarse:size-10 place-items-center rounded text-bf-muted hover:bg-bf-surface hover:text-bf-ink disabled:opacity-30"
                   >
                     <ChevronDownIcon className="size-3.5" />
                   </button>

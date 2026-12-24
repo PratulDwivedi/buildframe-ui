@@ -31,7 +31,7 @@ import { DATA_IMAGE } from "./sanitize";
    ------------------------------------------------------------------------------------------------------------ */
 
 export const toolClass =
-  "inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-bf-copy outline-none transition-colors sm:size-8 " +
+  "inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-bf-copy outline-none transition-colors sm:size-8 pointer-coarse:size-11 pointer-coarse:[&_svg]:size-[18px] " +
   "hover:bg-bf-surface-alt hover:text-bf-ink focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bf-brand/40 " +
   "disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-bf-brand-bg aria-pressed:text-bf-brand-strong " +
   "aria-expanded:bg-bf-surface-alt aria-expanded:text-bf-ink [&_svg]:size-4";

@@ -339,14 +339,14 @@ export function DataTable<T>({
                   placeholder={searchPlaceholder}
                   aria-label={searchPlaceholder}
                   title={searchPlaceholder}
-                  className="h-9 bg-bf-canvas pl-9 pr-8 text-[13px] [&::-webkit-search-cancel-button]:hidden"
+                  className="h-9 bg-bf-canvas pl-9 pr-8 text-[13px] pointer-coarse:pr-11 [&::-webkit-search-cancel-button]:hidden"
                 />
                 {search && (
                   <button
                     type="button"
                     onClick={() => setSearch("")}
                     aria-label="Clear search"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-bf-muted hover:text-bf-ink"
+                    className="absolute right-2.5 top-1/2 grid -translate-y-1/2 place-items-center text-bf-muted hover:text-bf-ink pointer-coarse:right-0 pointer-coarse:size-11"
                   >
                     <XIcon className="size-3.5" />
                   </button>
@@ -419,7 +419,7 @@ export function DataTable<T>({
               {activeFilters.map((f) => (
                 <span
                   key={f.param}
-                  className="inline-flex max-w-full items-center gap-1 rounded-full border border-bf-line bg-bf-brand-bg py-0.5 pl-2.5 pr-1 text-xs text-bf-brand-strong"
+                  className="inline-flex max-w-full items-center gap-1 rounded-full border border-bf-line bg-bf-brand-bg py-0.5 pl-2.5 pr-1 text-xs pointer-coarse:pr-0 text-bf-brand-strong"
                 >
                   <span className="truncate">
                     <span className="font-semibold">{filterLabel(f)}:</span> {chipText(f, query)}
@@ -428,13 +428,13 @@ export function DataTable<T>({
                     type="button"
                     onClick={() => clearFilter(f)}
                     aria-label={`Remove filter ${filterLabel(f)}`}
-                    className="grid size-5 shrink-0 place-items-center rounded-full hover:bg-bf-surface"
+                    className="grid size-5 shrink-0 place-items-center rounded-full hover:bg-bf-surface pointer-coarse:-my-2 pointer-coarse:size-10"
                   >
-                    <XIcon className="size-3" />
+                    <XIcon className="size-3 pointer-coarse:size-4" />
                   </button>
                 </span>
               ))}
-              <button type="button" onClick={clearAll} className="px-1.5 text-xs font-semibold text-bf-muted hover:text-bf-ink">
+              <button type="button" onClick={clearAll} className="bf-tap px-1.5 text-xs font-semibold text-bf-muted hover:text-bf-ink">
                 Clear all
               </button>
             </div>

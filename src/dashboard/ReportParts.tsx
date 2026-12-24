@@ -30,7 +30,7 @@ export function PeriodBar({ period, today }: { period: Period; today: string }) 
               type="button"
               aria-pressed={on}
               onClick={() => go(d === 30 ? {} : { days: String(d) })}
-              className={`rounded-md px-3 py-1 text-[13px] font-medium ${on ? "bg-bf-brand text-bf-on-brand" : "text-bf-copy hover:bg-bf-surface-alt"}`}
+              className={`rounded-md px-3 py-1 pointer-coarse:min-h-10 text-[13px] font-medium ${on ? "bg-bf-brand text-bf-on-brand" : "text-bf-copy hover:bg-bf-surface-alt"}`}
             >
               {d} days
             </button>

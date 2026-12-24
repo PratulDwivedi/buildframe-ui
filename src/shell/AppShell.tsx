@@ -203,7 +203,7 @@ function SidebarBody({
   return (
     <>
       <div className={cn("flex h-14 shrink-0 items-center gap-2.5 border-b border-bf-line px-4", narrow && "lg:justify-center lg:px-0")}>
-        <Link href={brand.href} className="flex min-w-0 items-center gap-2.5">
+        <Link href={brand.href} className="flex min-w-0 items-center gap-2.5 pointer-coarse:min-h-11">
           <LinkPending />
           {/* At least a square, and as wide as a wide logo needs: the product caps how wide that is. */}
           <span className="grid h-8 min-w-8 shrink-0 place-items-center">{brand.logo}</span>
@@ -216,7 +216,7 @@ function SidebarBody({
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close navigation"
-          className="ml-auto grid size-8 shrink-0 place-items-center rounded-lg text-bf-muted hover:bg-bf-surface-alt hover:text-bf-ink lg:hidden"
+          className="ml-auto grid size-8 pointer-coarse:-mr-2 pointer-coarse:size-11 shrink-0 place-items-center rounded-lg text-bf-muted hover:bg-bf-surface-alt hover:text-bf-ink lg:hidden"
         >
           <XIcon className="size-[18px]" />
         </button>
@@ -260,7 +260,7 @@ function SidebarBody({
                       title={narrow ? it.label : undefined}
                       aria-current={on ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] transition-colors [&_svg]:size-4 [&_svg]:shrink-0",
+                        "flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] pointer-coarse:min-h-11 pointer-coarse:text-sm transition-colors [&_svg]:size-4 [&_svg]:shrink-0",
                         narrow && "lg:justify-center lg:px-0",
                         on ? "bg-bf-brand-bg font-semibold text-bf-brand-strong" : "text-bf-ink hover:bg-bf-surface-alt [&_svg]:opacity-75",
                       )}
@@ -294,7 +294,7 @@ function Topbar({ fallbackTitle }: { fallbackTitle: string }) {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open navigation"
-          className="-ml-1 grid size-9 shrink-0 place-items-center rounded-lg text-bf-ink hover:bg-bf-surface-alt lg:hidden"
+          className="-ml-1 grid size-9 pointer-coarse:-ml-2.5 pointer-coarse:size-11 shrink-0 place-items-center rounded-lg text-bf-ink hover:bg-bf-surface-alt lg:hidden"
         >
           <MenuIcon className="size-5" />
         </button>
@@ -308,7 +308,7 @@ function Topbar({ fallbackTitle }: { fallbackTitle: string }) {
   );
 }
 
-const ITEM = "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-bf-ink transition-colors hover:bg-bf-surface-alt focus-visible:bg-bf-surface-alt outline-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-bf-muted";
+const ITEM = "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 pointer-coarse:py-3 text-left text-sm text-bf-ink transition-colors hover:bg-bf-surface-alt focus-visible:bg-bf-surface-alt outline-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-bf-muted";
 
 /** The account menu at the sidebar's foot. Opens upward; outside click or Escape closes it. */
 export function ProfileMenu({
@@ -394,7 +394,7 @@ export function ProfileMenu({
               role="menuitem"
               disabled={signingOut}
               onClick={() => startSignOut(async () => void (await onSignOut()))}
-              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm font-semibold text-bf-danger-ink transition-colors hover:bg-bf-danger-bg disabled:opacity-60"
+              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 pointer-coarse:py-3 text-left text-sm font-semibold text-bf-danger-ink transition-colors hover:bg-bf-danger-bg disabled:opacity-60"
             >
               <LogOutIcon className="size-4" />
               {signingOut ? "Signing out…" : "Sign out"}

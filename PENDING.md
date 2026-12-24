@@ -17,5 +17,3 @@ Last updated 2026-12-24. History is in `CHANGELOG.md`.
 Order and detail: `../buildframe-fleetsite/intent/2026-12-24-mobile-seo-audit/plan.md`.
 - [ ] Real Estate and Food move to the shared `tenant-site/share-card` and `json-ld` when each is next re-pinned; delete their own copies.
 - [ ] The other products pass `resize` to their `/files` route and draw public pictures with `SitePicture`.
-- [ ] Touch sizes left: filter chip crosses and column arrows in `DataTable`.
-- [ ] `PhotoList` caption on its own line on a phone.
