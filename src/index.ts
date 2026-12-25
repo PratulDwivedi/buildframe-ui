@@ -19,6 +19,7 @@ export { WhatsAppIcon } from "./people/WhatsAppIcon";
 export { Tabs, TabPanels, type TabItem } from "./nav/Tabs";
 export { ListPager } from "./nav/ListPager";
 export { SiteDrawer, type DrawerRow } from "./nav/SiteDrawer";
+export { Breadcrumbs, type Crumb } from "./nav/Breadcrumbs";
 export { SiteTabBar, type SiteTab } from "./nav/SiteTabBar";
 export { Feed, type FeedItem } from "./feed/Feed";
 
@@ -79,6 +80,7 @@ export { NavProgressProvider, LinkPending, useNavProgress } from "./shell/NavPro
 export { brandCss, readableOn, isHex, type BrandColours } from "./lib/brand";
 export { CATEGORY_COUNT, categoryOf, categoryStyle } from "./lib/category";
 export { useThemeToggle } from "./theme/useThemeToggle";
+export { ThemeOnMount } from "./theme/ThemeOnMount";
 export { themeInitScript } from "./theme/init";
 export { cn } from "./lib/cn";
 export { AppShell, ProfileMenu, useSidebar, activeHref, initials, type NavGroup, type NavItem, type ProfileLink, type ShellUser } from "./shell/AppShell";

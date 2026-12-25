@@ -22,6 +22,12 @@ describe('shareJpeg', () => {
     expect(Math.min(...(await corner(out)))).toBeGreaterThan(250);
   });
 
+  it('shows a tall photo whole over itself, not small on white', async () => {
+    const out = await shareJpeg(await picture(900, 1600));
+    expect(await sharp(out).metadata()).toMatchObject({ width: 1200, height: 630 });
+    expect(Math.max(...(await corner(out)))).toBeLessThan(250);
+  });
+
   it('refuses what is not a picture', async () => {
     await expect(shareJpeg(new TextEncoder().encode('hello').buffer as ArrayBuffer)).rejects.toThrow();
   });

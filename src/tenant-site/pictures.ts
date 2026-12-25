@@ -14,18 +14,23 @@ export async function smallerPicture(picture: ArrayBuffer, width: number): Promi
 }
 
 /**
- * The picture of a link card, for createShareImageRoute. A photo fills the card. Anything narrow (a logo) is set in the middle on white, at most
- * twice its size, so it is neither cut nor blurred.
+ * The picture of a link card, for createShareImageRoute. A wide photo fills the card. A tall or square one is shown whole, over a blurred copy of
+ * itself. Anything small or see-through (a logo) is set in the middle on white, at most twice its size, so it is neither cut nor blurred.
  */
 export async function shareJpeg(picture: ArrayBuffer): Promise<Uint8Array> {
   const { width, height } = SHARE_SIZE;
   const image = open(picture).autoOrient();
-  const { width: w = 0, height: h = 0 } = (await image.metadata()).autoOrient ?? {};
-  const photo = w >= 600 && w > h;
-  const out = photo
-    ? image.resize(width, height, { fit: "cover" })
-    : sharp({ create: { width, height, channels: 3, background: "white" } }).composite([
-        { input: await image.resize(Math.min(width - 160, w * 2), Math.min(height - 120, h * 2), { fit: "inside" }).png().toBuffer() },
-      ]);
+  const meta = await image.metadata();
+  const { width: w = 0, height: h = 0 } = meta.autoOrient ?? {};
+  const photo = w >= 600 && (w > h || !meta.hasAlpha);
+  let out;
+  if (photo && w > h) out = image.resize(width, height, { fit: "cover" });
+  else if (photo) {
+    const whole = await image.clone().resize(width, height, { fit: "inside" }).toBuffer();
+    out = sharp(await image.clone().resize(width, height, { fit: "cover" }).blur(40).modulate({ brightness: 0.8 }).toBuffer()).composite([{ input: whole }]);
+  } else {
+    const input = await image.resize(Math.min(width - 160, w * 2), Math.min(height - 120, h * 2), { fit: "inside" }).png().toBuffer();
+    out = sharp({ create: { width, height, channels: 3, background: "white" } }).composite([{ input }]);
+  }
   return out.flatten({ background: "white" }).jpeg({ quality: 78, mozjpeg: true }).toBuffer();
 }
