@@ -16,6 +16,7 @@ export type { AvatarUser } from "./people/initials";
 // Tabs and feeds
 export { Tabs, TabPanels, type TabItem } from "./nav/Tabs";
 export { ListPager } from "./nav/ListPager";
+export { SiteDrawer, type DrawerRow } from "./nav/SiteDrawer";
 export { Feed, type FeedItem } from "./feed/Feed";
 
 // Dropdowns
