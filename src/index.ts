@@ -19,6 +19,7 @@ export { WhatsAppIcon } from "./people/WhatsAppIcon";
 export { Tabs, TabPanels, type TabItem } from "./nav/Tabs";
 export { ListPager } from "./nav/ListPager";
 export { SiteDrawer, type DrawerRow } from "./nav/SiteDrawer";
+export { SiteTabBar, type SiteTab } from "./nav/SiteTabBar";
 export { Feed, type FeedItem } from "./feed/Feed";
 
 // Dropdowns

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.62.0 (2026-12-25)
+
+- **`SiteTabBar`** (new, with `SiteTab`): a public site's bar at the bottom of a phone, three to five links with an optional raised one in the middle.
+
 ## 0.61.0 (2026-12-25)
 
 - **`ContactButtons`** (new): Call and WhatsApp for a person on a console list or page.
