@@ -1,0 +1,31 @@
+import sharp from "sharp";
+import { SHARE_SIZE } from "./share-card";
+
+// Drawing pictures again on the server, for a product's /files and /share routes. Needs `sharp` in the product (an optional peer of this package).
+
+/** A picture far larger than an upload can be is refused before it is read into memory. */
+const open = (picture: ArrayBuffer) => sharp(Buffer.from(picture), { limitInputPixels: 50_000_000 });
+
+/** One smaller copy, for `resize` of createFilesRoute. A moving picture would lose its movement, so it is refused and goes out as uploaded. */
+export async function smallerPicture(picture: ArrayBuffer, width: number): Promise<{ body: Uint8Array; type: string }> {
+  const image = open(picture);
+  if (((await image.metadata()).pages ?? 1) > 1) throw new Error("moving picture");
+  return { body: await image.autoOrient().resize({ width, withoutEnlargement: true }).webp({ quality: 75 }).toBuffer(), type: "image/webp" };
+}
+
+/**
+ * The picture of a link card, for createShareImageRoute. A photo fills the card. Anything narrow (a logo) is set in the middle on white, at most
+ * twice its size, so it is neither cut nor blurred.
+ */
+export async function shareJpeg(picture: ArrayBuffer): Promise<Uint8Array> {
+  const { width, height } = SHARE_SIZE;
+  const image = open(picture).autoOrient();
+  const { width: w = 0, height: h = 0 } = (await image.metadata()).autoOrient ?? {};
+  const photo = w >= 600 && w > h;
+  const out = photo
+    ? image.resize(width, height, { fit: "cover" })
+    : sharp({ create: { width, height, channels: 3, background: "white" } }).composite([
+        { input: await image.resize(Math.min(width - 160, w * 2), Math.min(height - 120, h * 2), { fit: "inside" }).png().toBuffer() },
+      ]);
+  return out.flatten({ background: "white" }).jpeg({ quality: 78, mozjpeg: true }).toBuffer();
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.60.0 (2026-12-25)
+
+- **`tenant-site/pictures`** (new): `smallerPicture` for the `/files` route and `shareJpeg` for the `/share` route, so a product no longer keeps its own. Only a product that imports it needs `sharp` (an optional peer).
+
 ## 0.59.0 (2026-12-25)
 
 - **`SiteDrawer`** (new, with `DrawerRow`): a public site's phone menu as a drawer, with grouped rows, an optional light or dark switch and an optional button at the bottom.
