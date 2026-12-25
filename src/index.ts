@@ -12,6 +12,8 @@ export { EditableCards } from "./lists/EditableCards";
 // People
 export { Avatar, AvatarStack, type AvatarSize } from "./people/Avatar";
 export type { AvatarUser } from "./people/initials";
+export { ContactButtons } from "./people/ContactButtons";
+export { WhatsAppIcon } from "./people/WhatsAppIcon";
 
 // Tabs and feeds
 export { Tabs, TabPanels, type TabItem } from "./nav/Tabs";

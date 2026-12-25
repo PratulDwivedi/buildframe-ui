@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.61.0 (2026-12-25)
+
+- **`ContactButtons`** (new): Call and WhatsApp for a person on a console list or page.
+- **`WhatsAppIcon`** (new).
+- **`PeriodBar` on a phone:** both dates share one row, with Apply under them.
+
 ## 0.60.0 (2026-12-25)
 
 - **`tenant-site/pictures`** (new): `smallerPicture` for the `/files` route and `shareJpeg` for the `/share` route, so a product no longer keeps its own. Only a product that imports it needs `sharp` (an optional peer).

@@ -38,16 +38,20 @@ export function PeriodBar({ period, today }: { period: Period; today: string }) 
         })}
       </div>
       <form
-        className="flex flex-wrap items-center gap-2"
+        className="flex w-full flex-wrap items-center gap-2 sm:w-auto"
         onSubmit={(e) => {
           e.preventDefault();
           if (from && to) go({ from, to });
         }}
       >
-        <DateField aria-label="From date" className="h-8 text-[13px]" value={from} max={to} today={today} required onChange={setFrom} />
+        <div className="min-w-0 flex-1 sm:flex-none">
+          <DateField aria-label="From date" className="h-8 text-[13px]" value={from} max={to} today={today} required onChange={setFrom} />
+        </div>
         <span className="text-xs text-bf-muted">to</span>
-        <DateField aria-label="To date" className="h-8 text-[13px]" value={to} min={from} max={today} today={today} required onChange={setTo} />
-        <Button type="submit" size="sm" variant={period.custom ? "primary" : "secondary"}>
+        <div className="min-w-0 flex-1 sm:flex-none">
+          <DateField aria-label="To date" className="h-8 text-[13px]" value={to} min={from} max={today} today={today} required onChange={setTo} />
+        </div>
+        <Button type="submit" size="sm" className="w-full sm:w-auto" variant={period.custom ? "primary" : "secondary"}>
           Apply
         </Button>
       </form>
