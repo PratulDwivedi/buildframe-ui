@@ -15,6 +15,7 @@ export type { AvatarUser } from "./people/initials";
 
 // Tabs and feeds
 export { Tabs, TabPanels, type TabItem } from "./nav/Tabs";
+export { ListPager } from "./nav/ListPager";
 export { Feed, type FeedItem } from "./feed/Feed";
 
 // Dropdowns
@@ -62,6 +63,7 @@ export { HelpSection, HelpSteps } from "./help/sections";
 // Shell
 export { PageHeaderProvider, PageHeader, PageActions, usePageHeader, usePageActionsSlot, useHasPageHeader, type PageHeaderValue } from "./shell/page-header";
 
+export { SearchFields, SEARCH_LIMITS, type SearchWords } from "./site/SearchFields";
 export { PageSaveAction } from "./shell/PageSaveAction";
 /** The few-seconds "Saved" that `PageSaveAction` shows (`saved`). */
 export { useFlash } from "./lib/useFlash";

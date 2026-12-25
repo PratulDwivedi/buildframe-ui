@@ -16,4 +16,5 @@ Last updated 2026-12-24. History is in `CHANGELOG.md`.
 ## Phone-first and SEO audit (2026-12-24)
 Order and detail: `../buildframe-fleetsite/intent/2026-12-24-mobile-seo-audit/plan.md`.
 - [ ] Real Estate and Food move to the shared `tenant-site/share-card` and `json-ld` when each is next re-pinned; delete their own copies.
+- [ ] Real Estate moves to the shared `ListPager` and `SearchFields` when next re-pinned; delete its own `ListPager`.
 - [ ] The other products pass `resize` to their `/files` route and draw public pictures with `SitePicture`.

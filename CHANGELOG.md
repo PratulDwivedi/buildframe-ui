@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.57.0 (2026-12-25)
+
+- **`ListPager`** (new): previous and next links under a public list, one address per page. Works in server components.
+- **`SearchFields`** (new, with `SEARCH_LIMITS`): the optional search title (70) and description (170) of anything with a public page.
+
 ## 0.56.0 (2026-12-24)
 
 - **Consoles on a phone** (`pointer: coarse` only; a mouse sees no change): menu rows, the buttons that open and close the menu, account menu rows, editor tools, period buttons, filter chip crosses, "Clear search" and the column arrows are 40 to 44px.
