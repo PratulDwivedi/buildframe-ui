@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.64.1 (2026-12-25)
+
+- **`ContactButtons`:** a server page that used it failed (it calls `buttonClass`, a client function). It is a client component now; nothing changes for those who use it.
+
 ## 0.64.0 (2026-12-25)
 
 - **`Breadcrumbs`** (new, with `Crumb`): the trail above a public page and its structured data, from one list. Works in server components.

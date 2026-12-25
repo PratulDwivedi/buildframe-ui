@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { PhoneIcon } from "lucide-react";
 import { whatsappUrl } from "../lib/whatsapp";
@@ -6,7 +8,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 
 /**
  * Call or WhatsApp the person on a console row or page: icons in a list (`DataTable`'s `actions`), words with `words`. `phone` is a 10 digit Indian mobile
- * number, as the lead forms store it; anything else (a deleted person, a number from elsewhere) draws nothing. Works in server components.
+ * number, as the lead forms store it; anything else (a deleted person, a number from elsewhere) draws nothing. A server page may use it too.
  */
 export function ContactButtons({ name, phone, words = false }: { name: string; phone: string | null | undefined; words?: boolean }) {
   const whatsapp = phone ? whatsappUrl(phone, "") : null;
