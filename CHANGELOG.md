@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.63.0 (2026-12-25)
+
+- **`SiteTabBar`:** an item without `href` is a button (`onClick` opens a panel); `active` marks an item whatever the address; `name` for screen readers; the raised item can carry a count. Nothing changes for a bar that uses none of these.
+
 ## 0.62.0 (2026-12-25)
 
 - **`SiteTabBar`** (new, with `SiteTab`): a public site's bar at the bottom of a phone, three to five links with an optional raised one in the middle.

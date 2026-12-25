@@ -22,4 +22,11 @@ describe("SiteTabBar", () => {
     expect(w.getAttribute("rel")).toContain("nofollow");
     expect(w.textContent).toBe("WhatsApp");
   });
+  it("is a button without an address, and is marked when told, not by the address", async () => {
+    const open = vi.fn();
+    render(<SiteTabBar items={[{ label: "Rent", href: "/rent", icon: null, active: false }, { label: "Cart", name: "Cart, 2 items", icon: null, raised: true, count: 2, onClick: open }]} />);
+    expect(screen.getByRole("link", { name: "Rent" }).getAttribute("aria-current")).toBeNull();
+    screen.getByRole("button", { name: "Cart, 2 items" }).click();
+    expect(open).toHaveBeenCalledOnce();
+  });
 });

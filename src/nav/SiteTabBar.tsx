@@ -6,7 +6,10 @@ import { usePathname } from "next/navigation";
 
 export type SiteTab = {
   label: string;
-  href: string;
+  /** What a screen reader says when the label alone is not enough: "Cart, 2 items". It must contain the label. */
+  name?: string;
+  /** Where it goes. Without one it is a button and `onClick` does the work, for example to open a panel. */
+  href?: string;
   icon: React.ReactNode;
   /** The one thing a visitor comes to do, as a raised round button in the middle. One to a bar. */
   raised?: boolean;
@@ -14,10 +17,12 @@ export type SiteTab = {
   count?: number;
   /** Other addresses that also mark this item, with everything under them: ["/buy", "/rent"]. */
   match?: string[];
+  /** Marks the item, or not, whatever the address says: a panel that is open, a part of the page in view. */
+  active?: boolean;
   /** A tel: link, an outside address or a route that redirects: a plain link, never fetched ahead. */
   plain?: boolean;
   newTab?: boolean;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent) => void;
 };
 
 const item = "flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold [&_svg]:size-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bf-brand-strong";
@@ -33,23 +38,26 @@ export function SiteTabBar({ items, label = "Quick links" }: { items: SiteTab[];
     <nav aria-label={label} className="fixed inset-x-0 bottom-0 z-40 border-t border-bf-line bg-bf-surface pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgb(0_0_0/0.08)] sm:hidden print:hidden">
       <ul className="mx-auto flex max-w-md items-stretch">
         {items.map((t) => {
-          const on = [t.href, ...(t.match ?? [])].some((h) => under(path, h));
-          const props = { className: `${item} ${on || t.raised ? "text-bf-brand-strong" : "text-bf-muted"}`, "aria-current": on ? ("page" as const) : undefined, onClick: t.onClick };
+          const on = t.active ?? [...(t.href ? [t.href] : []), ...(t.match ?? [])].some((h) => under(path, h));
+          const props = { className: `${item} ${on || t.raised ? "text-bf-brand-strong" : "text-bf-muted"}`, "aria-label": t.name, onClick: t.onClick };
+          const current = on ? ("page" as const) : undefined;
           const inside = (
             <>
-              <span className={t.raised ? "-mt-5 grid size-12 place-items-center rounded-full bg-bf-brand text-bf-on-brand shadow-lg ring-4 ring-bf-surface [&_svg]:size-6" : "relative"}>
+              <span className={t.raised ? "relative -mt-5 grid size-12 place-items-center rounded-full bg-bf-brand text-bf-on-brand shadow-lg ring-4 ring-bf-surface [&_svg]:size-6" : "relative"}>
                 {t.icon}
-                {t.count ? <span className="absolute -right-2.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-bf-brand px-1 text-[10px] leading-none text-bf-on-brand">{t.count > 99 ? "99+" : t.count}</span> : null}
+                {t.count ? <span aria-hidden={t.name ? true : undefined} className={`absolute grid place-items-center rounded-full px-1 leading-none ${t.raised ? "-right-1 -top-1 h-5 min-w-5 bg-bf-ink text-[11px] text-bf-surface" : "-right-2.5 -top-1.5 h-4 min-w-4 bg-bf-brand text-[10px] text-bf-on-brand"}`}>{t.count > 99 ? "99+" : t.count}</span> : null}
               </span>
               {t.label}
             </>
           );
           return (
             <li key={t.label} className="flex flex-1">
-              {t.plain ? (
-                <a href={t.href} rel="nofollow noopener noreferrer" target={t.newTab ? "_blank" : undefined} {...props}>{inside}</a>
+              {t.href === undefined ? (
+                <button type="button" aria-haspopup="dialog" {...props}>{inside}</button>
+              ) : t.plain ? (
+                <a aria-current={current} href={t.href} rel="nofollow noopener noreferrer" target={t.newTab ? "_blank" : undefined} {...props}>{inside}</a>
               ) : (
-                <Link href={t.href} {...props}>{inside}</Link>
+                <Link aria-current={current} href={t.href} {...props}>{inside}</Link>
               )}
             </li>
           );
