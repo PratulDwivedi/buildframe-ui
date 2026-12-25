@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.58.0 (2026-12-25)
+
+- **`/files` pictures stay 30 days in the browser** (was 1). Their names never repeat. A deleted picture may stay that long on a phone that saw it. PDFs and other files stay at 1 day, and the CDN is unchanged.
+
 ## 0.57.0 (2026-12-25)
 
 - **`ListPager`** (new): previous and next links under a public list, one address per page. Works in server components.

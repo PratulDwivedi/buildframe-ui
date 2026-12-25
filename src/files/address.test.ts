@@ -43,7 +43,7 @@ describe('answerHeaders', () => {
     expect(h.get('x-content-type-options')).toBe('nosniff');
     expect(h.get('content-security-policy')).toContain('sandbox');
     expect(h.get('cross-origin-resource-policy')).toBe('cross-origin');
-    expect(h.get('cache-control')).toContain('s-maxage=86400');
+    expect(h.get('cache-control')).toBe('public, max-age=2592000, s-maxage=86400, stale-while-revalidate=604800');
     expect(h.get('content-length')).toBe('10');
   });
   it('refuses an image whose content type is not an image of that extension', () => {
@@ -53,6 +53,7 @@ describe('answerHeaders', () => {
   it('serves a PDF inline without the sandbox policy, which would stop the viewer', () => {
     const h = answerHeaders(a('pdf'), up('application/pdf'))!;
     expect(h.get('content-disposition')).toBe('inline');
+    expect(h.get('cache-control')).toContain('max-age=86400,');
     expect(h.get('content-security-policy')).not.toContain('sandbox');
     expect(h.get('content-security-policy')).toContain("default-src 'none'");
     expect(h.get('cross-origin-resource-policy')).toBeNull();

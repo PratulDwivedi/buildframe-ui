@@ -64,8 +64,10 @@ export function answerHeaders(a: FileAddress, upstream: Headers): Headers | null
   // A sandbox policy stops the browser's own PDF viewer, so a PDF gets the same lock without it (a PDF's script runs in the viewer, not on this origin).
   h.set("Content-Security-Policy", a.ext === "pdf" ? "default-src 'none'; style-src 'unsafe-inline'" : "default-src 'none'; sandbox");
   if (inline && a.ext !== "pdf") h.set("Cross-Origin-Resource-Policy", "cross-origin");
-  // File names carry a random part, so a file never changes in place: a day in the browser and the CDN, a week of stale answer while it refreshes.
-  h.set("Cache-Control", "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800");
+  // File names carry a random part, so a file never changes in place: a day in the CDN, a week of stale answer while it refreshes. A browser keeps a
+  // picture 30 days (one deleted here may stay that long on a phone that saw it) and any other file, such as a PDF, one day.
+  const picture = inline && a.ext !== "pdf";
+  h.set("Cache-Control", `public, max-age=${picture ? 2592000 : 86400}, s-maxage=86400, stale-while-revalidate=604800`);
   for (const name of ["content-length", "content-range", "accept-ranges", "etag", "last-modified"]) {
     const v = upstream.get(name);
     if (v) h.set(name, v);

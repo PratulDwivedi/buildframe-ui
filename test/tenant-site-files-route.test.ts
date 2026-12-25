@@ -38,7 +38,7 @@ describe("createFilesRoute GET", () => {
     expect(await r.text()).toBe("IMG");
     expect(r.headers.get("x-content-type-options")).toBe("nosniff");
     expect(r.headers.get("content-security-policy")).toContain("sandbox");
-    expect(r.headers.get("cache-control")).toContain("max-age=86400");
+    expect(r.headers.get("cache-control")).toContain("max-age=2592000");
     expect(upstream.mock.calls[0][0]).toBe("https://x.example.test/storage/v1/object/public/bf-public/9/acme/a.webp");
     expect(m.asked[0]).toEqual(["acme", "a.example", 9]);
   });
@@ -137,7 +137,7 @@ describe("createFilesRoute with resize", () => {
   it("answers a smaller copy with the same safe headers, and never the whole file's length", async () => {
     const r = await ask("a.webp", "?w=480", { range: "bytes=0-1" });
     expect([r.status, await r.text(), r.headers.get("content-length"), rangeSent().Range]).toEqual([200, "S", null, undefined]);
-    expect([r.headers.get("x-content-type-options"), r.headers.get("cache-control")]).toEqual(["nosniff", expect.stringContaining("max-age=86400")]);
+    expect([r.headers.get("x-content-type-options"), r.headers.get("cache-control")]).toEqual(["nosniff", expect.stringContaining("max-age=2592000")]);
   });
   it("serves the file as uploaded for a width it does not make, a GIF, a copy that is larger, and a picture it cannot draw", async () => {
     expect(await (await ask("a.webp", "?w=481")).text()).toBe("IMG");
