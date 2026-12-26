@@ -56,7 +56,7 @@ export function AuthShell({
 /** A link styled for the auth footers. */
 export function AuthLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="font-semibold text-bf-brand-strong underline underline-offset-4">
+    <Link href={href} className="bf-tap font-semibold text-bf-brand-strong underline underline-offset-4">
       {children}
     </Link>
   );

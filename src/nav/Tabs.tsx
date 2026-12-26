@@ -17,14 +17,52 @@ import { cn } from "../lib/cn";
  *      handler, so a server component can render it.
  *
  * `label` names the row for screen readers and is required. Ids come from useId, so two rows can share a page.
- * Arrow keys, Home and End move between tabs; the row scrolls sideways when it does not fit.
+ * Arrow keys, Home and End move between tabs; the row scrolls sideways when it does not fit:
+ * it then brings the open tab into view and fades at the side that has more.
  */
 export type TabItem = { key: string; label: React.ReactNode; count?: number; href?: string };
 
-const ROW = "flex gap-1 overflow-x-auto border-b border-bf-line [scrollbar-width:none]";
+const ROW = cn(
+  "flex gap-1 overflow-x-auto border-b border-bf-line [scrollbar-width:none]",
+  "data-[more=right]:[mask-image:linear-gradient(to_left,transparent,black_3rem)]",
+  "data-[more=left]:[mask-image:linear-gradient(to_right,transparent,black_3rem)]",
+  "data-[more=both]:[mask-image:linear-gradient(to_right,transparent,black_3rem,black_calc(100%-3rem),transparent)]",
+);
+
+/** For a row that does not fit: scrolls the open tab into view (the row only, never the page) and keeps `data-more` telling which side has more. */
+function useTabRow<T extends HTMLElement>(value: string | undefined, count: number) {
+  const ref = React.useRef<T>(null);
+  React.useEffect(() => {
+    const row = ref.current;
+    if (!row) return;
+    const mark = () => {
+      const left = row.scrollLeft > 1;
+      const right = row.scrollLeft + row.clientWidth < row.scrollWidth - 1;
+      if (left || right) row.dataset.more = left && right ? "both" : left ? "left" : "right";
+      else delete row.dataset.more;
+    };
+    mark();
+    row.addEventListener("scroll", mark, { passive: true });
+    window.addEventListener("resize", mark);
+    return () => {
+      row.removeEventListener("scroll", mark);
+      window.removeEventListener("resize", mark);
+    };
+  }, [count]);
+  React.useEffect(() => {
+    const row = ref.current;
+    const tab = row?.querySelector<HTMLElement>('[aria-selected="true"], [aria-current="page"]');
+    if (!row || !tab || row.scrollWidth <= row.clientWidth) return;
+    const r = row.getBoundingClientRect();
+    const t = tab.getBoundingClientRect();
+    if (t.left >= r.left && t.right <= r.right) return;
+    row.scrollLeft += t.left - r.left - (r.width - t.width) / 2;
+  }, [value, count]);
+  return ref;
+}
 const tabClass = (on: boolean) =>
   cn(
-    "-mb-px inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-2.5 py-2 text-[13px] font-medium outline-none transition-colors",
+    "-mb-px inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-2.5 py-2 text-[13px] font-medium outline-none pointer-coarse:py-3 transition-colors",
     "focus-visible:rounded-t-md focus-visible:bg-bf-surface-alt focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bf-brand/50",
     on ? "border-bf-brand text-bf-brand-strong" : "border-transparent text-bf-muted hover:text-bf-ink",
   );
@@ -47,8 +85,9 @@ export function Tabs(props: RowProps & { value?: string; onChange?: (key: string
 }
 
 function LinkTabs({ label, items, value, className }: RowProps & { value?: string }) {
+  const row = useTabRow<HTMLElement>(value, items.length);
   return (
-    <nav aria-label={label} className={cn(ROW, className)}>
+    <nav ref={row} aria-label={label} className={cn(ROW, className)}>
       {items.map((it) => {
         const on = it.key === value;
         return (
@@ -83,6 +122,7 @@ function TabRow({ label, items, value, onChange, className, id, panels = false }
   const auto = React.useId();
   const base = id ?? auto;
   const refs = React.useRef<Record<string, HTMLButtonElement | null>>({});
+  const row = useTabRow<HTMLDivElement>(value, items.length);
 
   const go = (key: string) => {
     onChange(key);
@@ -102,7 +142,7 @@ function TabRow({ label, items, value, onChange, className, id, panels = false }
   };
 
   return (
-    <div role="tablist" aria-label={label} className={cn(ROW, className)}>
+    <div ref={row} role="tablist" aria-label={label} className={cn(ROW, className)}>
       {items.map((it, index) => {
         const on = it.key === value;
         return (

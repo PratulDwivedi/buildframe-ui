@@ -179,7 +179,7 @@ export function SignInForm({
                 Password
               </label>
               {forgotHref && (
-                <Link href={forgotHref} className="text-xs text-bf-muted underline underline-offset-4 hover:text-bf-ink">
+                <Link href={forgotHref} className="bf-tap text-xs text-bf-muted underline underline-offset-4 hover:text-bf-ink">
                   Forgot password?
                 </Link>
               )}

@@ -305,7 +305,7 @@ export function DataTable<T>({
             {cardFields.map((c) => (
               <div key={c.key} className={cn("min-w-0", c.wide && "col-span-2")}>
                 <dt className="text-xs text-bf-muted">{c.label}</dt>
-                <dd className="min-w-0 text-bf-copy">{c.render(r)}</dd>
+                <dd className="min-w-0 text-bf-copy [overflow-wrap:anywhere]">{c.render(r)}</dd>
               </div>
             ))}
           </dl>

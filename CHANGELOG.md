@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.66.0 (2026-12-26)
+
+- **`Tabs`, when the row does not fit:** the open tab is brought into view and the row fades at the side that has more. Tabs are 44px high under a finger.
+- **`DataTable` on a phone:** a long value without spaces (a web address) breaks inside its half of the card; it ran over the next one.
+- **Sign-in screens:** "Forgot password?" and the links under the form are a full finger high on a touch screen.
+
 ## 0.65.0 (2026-12-26)
 
 - **`ContactButtons`:** also takes a number typed with spaces or its country code, from any country ("+44 ..."). A 10 digit Indian number works as before.
