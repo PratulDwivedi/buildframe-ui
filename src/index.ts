@@ -1,6 +1,7 @@
 // Primitives
 export { Button, ButtonLink, IconButton, buttonClass, type ButtonSize, type ButtonVariant } from "./primitives/Button";
 export { Input, Textarea, Label, Field, FormError, FormNotice, Checkbox, inputClass } from "./primitives/Field";
+export { FormRefusal } from "./primitives/FormRefusal";
 export { StatusPill, Skeleton, EmptyState, Card, type Tone } from "./primitives/Status";
 export { ProgressBar, type ProgressTone } from "./primitives/Progress";
 export { RowsEditor, type RowColumn } from "./primitives/RowsEditor";

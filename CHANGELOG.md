@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.72.0 (2026-12-26)
+
+- **`FormRefusal`** (new): why a save was refused, brought into view on a phone when Save is far below it. Takes several action states and shows the newest answer.
+
 ## 0.71.0 (2026-12-26)
 
 - **`useKeepTyped`** (new): a form keeps what was typed, ticks included, when its save is refused; React emptied it. A good save empties it as before.
