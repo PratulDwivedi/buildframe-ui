@@ -64,3 +64,25 @@ test("without it React empties the form on a refusal", async () => {
   await fillAndSave();
   expect([box("Name").value, box("Notes").value]).toEqual(["Saved name", ""]);
 });
+
+test("a second button with its own action runs that action, not the save", async () => {
+  const save = vi.fn();
+  const remove = vi.fn();
+  function TwoButtons() {
+    const kept = useKeepTyped(save, null, false);
+    return (
+      <form {...kept}>
+        <input name="code" defaultValue="abc" />
+        <button formAction={remove}>Delete</button>
+        <button>Save</button>
+      </form>
+    );
+  }
+  render(<TwoButtons />);
+  await act(async () => { fireEvent.click(screen.getByText("Delete")); });
+  expect(remove).toHaveBeenCalledTimes(1);
+  expect(save).not.toHaveBeenCalled();
+  await act(async () => { fireEvent.click(screen.getByText("Save")); });
+  expect(save).toHaveBeenCalledTimes(1);
+  expect(remove).toHaveBeenCalledTimes(1);
+});

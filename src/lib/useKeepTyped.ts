@@ -12,6 +12,8 @@ import * as React from "react";
  *   const kept = useKeepTyped(formAction, state, Boolean(state.error));
  *   <form id="customer-form" {...kept}>
  *
+ * A button with its own `formAction` (a Delete in the same form) runs that action, not this one.
+ *
  * `action` stays on the form for a submit before the page is ready; after that `onSubmit` takes over. Leave password forms on a plain
  * `action`: they should empty.
  */
@@ -27,9 +29,11 @@ export function useKeepTyped(formAction: (data: FormData) => void, state: unknow
   }, [state]);
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const submitter = (e.nativeEvent as SubmitEvent).submitter;
+    if (submitter?.hasAttribute("formaction")) return;
     e.preventDefault();
     const form = e.currentTarget;
-    const data = new FormData(form, (e.nativeEvent as SubmitEvent).submitter);
+    const data = new FormData(form, submitter);
     sent.current = form;
     React.startTransition(() => formAction(data));
   };
