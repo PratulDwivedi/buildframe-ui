@@ -68,6 +68,9 @@ export type BoardProps<T extends BoardItem> = {
   onDragChange?: (dragging: boolean) => void;
 };
 
+/** Under a finger the small handle and Move buttons take a 44px touch, over the card's padding: they look the same. */
+const reach = "relative z-10 pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5";
+
 const colDrop = (id: string) => `column:${id}`;
 
 export function Board<T extends BoardItem>({
@@ -86,6 +89,8 @@ export function Board<T extends BoardItem>({
   onDragChange,
 }: BoardProps<T>) {
   const stack = layout === "stack";
+  // Without its own id dnd-kit counts boards, and the server's count is not the browser's.
+  const dndId = React.useId();
   const [phoneColumn, setPhoneColumn] = React.useState(columns[0]?.id);
   const sensors = useSensors(
     // A small distance first, so a click on the card or a scroll with a finger is not a drag.
@@ -184,6 +189,7 @@ export function Board<T extends BoardItem>({
         />
       )}
       <DndContext
+        id={dndId}
         sensors={sensors}
         collisionDetection={closestCorners}
         onDragStart={() => {
@@ -334,14 +340,14 @@ function Card<T extends BoardItem>({
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={cn("group relative rounded-xl border border-bf-line bg-bf-surface p-2.5 shadow-sm", isDragging && "z-10 opacity-60 shadow-md")}
+      className={cn("group relative isolate rounded-xl border border-bf-line bg-bf-surface p-2.5 shadow-sm", isDragging && "z-10 opacity-60 shadow-md")}
     >
       <div className="flex items-start gap-1.5">
         {!readOnly && (
           <button
             type="button"
             aria-label={`Drag ${name}`}
-            className="-ml-1 mt-0.5 grid size-6 shrink-0 cursor-grab touch-none place-items-center rounded-md text-bf-muted outline-none hover:bg-bf-surface-alt hover:text-bf-ink focus-visible:ring-2 focus-visible:ring-bf-brand/50 active:cursor-grabbing"
+            className={cn(reach, "-ml-1 mt-0.5 grid size-6 shrink-0 cursor-grab touch-none place-items-center rounded-md text-bf-muted outline-none hover:bg-bf-surface-alt hover:text-bf-ink focus-visible:ring-2 focus-visible:ring-bf-brand/50 active:cursor-grabbing")}
             {...attributes}
             {...listeners}
           >
@@ -358,7 +364,7 @@ function Card<T extends BoardItem>({
                 type="button"
                 aria-label={`Move ${name}`}
                 data-bf-move={card.id}
-                className="-mr-1 grid size-6 shrink-0 place-items-center rounded-md text-bf-muted outline-none hover:bg-bf-surface-alt hover:text-bf-ink focus-visible:ring-2 focus-visible:ring-bf-brand/50"
+                className={cn(reach, "-mr-1 grid size-6 shrink-0 place-items-center rounded-md text-bf-muted outline-none hover:bg-bf-surface-alt hover:text-bf-ink focus-visible:ring-2 focus-visible:ring-bf-brand/50")}
                 {...p}
               >
                 <EllipsisIcon className="size-4" aria-hidden />

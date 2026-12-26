@@ -22,6 +22,10 @@
   font-size: 0.975rem;
   overflow-wrap: break-word;
 }
+/* While writing with a finger: under 16px an iPhone zooms the page in. */
+@media (pointer: coarse) {
+  .bf-editor-content { font-size: max(16px, 1rem); }
+}
 .bf-rich-text > * + * { margin-top: 1em; }
 .bf-rich-text h1 { font-size: 1.875rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; margin-top: 1.6em; }
 .bf-rich-text h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; margin-top: 1.6em; }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.70.0 (2026-12-26)
+
+- **`Board` under a finger:** the drag handle and the Move menu take a 44px touch; they look the same. They stay on top when a card's link covers the whole card.
+- **`Board`:** no more "hydrated but some attributes didn't match" on a hard load.
+- **`HtmlEditor` under a finger:** the text is 16px, so an iPhone no longer zooms in.
+
 ## 0.69.0 (2026-12-26)
 
 - **`DataTable` on a phone:** search, Filters and the "⋯" menu share one row, so a list starts higher. Saved views and Display come with the opened filters.
