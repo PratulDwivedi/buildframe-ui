@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.71.0 (2026-12-26)
+
+- **`useKeepTyped`** (new): a form keeps what was typed, ticks included, when its save is refused; React emptied it. A good save empties it as before.
+
 ## 0.70.0 (2026-12-26)
 
 - **`Board` under a finger:** the drag handle and the Move menu take a 44px touch; they look the same. They stay on top when a card's link covers the whole card.

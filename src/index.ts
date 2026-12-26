@@ -74,6 +74,8 @@ export { PageSaveAction } from "./shell/PageSaveAction";
 export { useFlash } from "./lib/useFlash";
 /** After a refused submit: scrolls to and focuses the first field marked invalid. */
 export { focusFirstInvalid, useFocusInvalid } from "./lib/useFocusInvalid";
+/** A refused save keeps what was typed; React empties the form otherwise. */
+export { useKeepTyped } from "./lib/useKeepTyped";
 export { NavProgressProvider, LinkPending, useNavProgress } from "./shell/NavProgress";
 
 // Theming
