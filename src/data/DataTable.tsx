@@ -252,6 +252,8 @@ export function DataTable<T>({
   const from = total === 0 ? 0 : (page - 1) * query.size + 1;
   const to = Math.min(page * query.size, total);
   const sortable = columns.filter((c) => c.sort);
+  // A phone folds the filters and the sort choice behind one button.
+  const hasFold = filters.length > 0 || sortable.length > 0;
 
   const sortBy = (c: DataColumn<T>) => {
     if (!c.sort) return;
@@ -330,7 +332,7 @@ export function DataTable<T>({
         <div className="space-y-2 border-b border-bf-line p-3">
           <div className="flex flex-wrap items-center gap-2">
             {searchPlaceholder !== null && (
-              <div className="relative min-w-[180px] flex-1 sm:w-48 sm:min-w-0 sm:flex-none">
+              <div className="relative min-w-[120px] flex-1 sm:w-48 sm:min-w-0 sm:flex-none">
                 <SearchIcon className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-bf-muted" />
                 <Input
                   type="search"
@@ -354,7 +356,7 @@ export function DataTable<T>({
               </div>
             )}
 
-            {(filters.length > 0 || sortable.length > 0) && (
+            {hasFold && (
               <Button
                 size="sm"
                 className="h-9 sm:hidden"
@@ -367,6 +369,8 @@ export function DataTable<T>({
             )}
 
             <div className="ml-auto flex items-center gap-1 sm:order-last">
+              {/* On a phone these two come with the opened filters, so search, Filters and "⋯" share one row. */}
+              <div className={cn("flex items-center gap-1", hasFold && !foldOpen && "max-sm:hidden")}>
               {savedViews && <ViewsMenu prefs={prefs} setPrefs={setPrefs} sp={sp} replaceAll={replaceAll} />}
               <DisplayMenu
                 columns={ordered.filter(canHide).map((c) => ({ key: c.key, label: c.label }))}
@@ -375,6 +379,7 @@ export function DataTable<T>({
                 setPrefs={setPrefs}
                 defaultHidden={defaultHidden}
               />
+              </div>
               {(exportPath || menuActions.length > 0) && <MoreMenu exportPath={exportPath} cols={exportCols} items={menuActions} />}
             </div>
 

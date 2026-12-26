@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.69.0 (2026-12-26)
+
+- **`DataTable` on a phone:** search, Filters and the "⋯" menu share one row, so a list starts higher. Saved views and Display come with the opened filters.
+
 ## 0.68.0 (2026-12-26)
 
 - **`AppShell` takes `phoneTabs`:** a bar at the bottom of a phone with up to four places and "Menu". A form's `BottomActions` takes its place.
