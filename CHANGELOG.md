@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.64.2 (2026-12-26)
+
+- **`shareJpeg`:** a wide see-through logo is shown whole on white in a link card; it was cut at both sides.
+
 ## 0.64.1 (2026-12-25)
 
 - **`ContactButtons`:** a server page that used it failed (it calls `buttonClass`, a client function). It is a client component now; nothing changes for those who use it.

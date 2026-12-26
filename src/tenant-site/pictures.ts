@@ -22,7 +22,8 @@ export async function shareJpeg(picture: ArrayBuffer): Promise<Uint8Array> {
   const image = open(picture).autoOrient();
   const meta = await image.metadata();
   const { width: w = 0, height: h = 0 } = meta.autoOrient ?? {};
-  const photo = w >= 600 && (w > h || !meta.hasAlpha);
+  // Some photos carry an unused alpha channel, so a see-through picture is one with a see-through pixel. A wide logo must not be cut either.
+  const photo = w >= 600 && (!meta.hasAlpha || (await image.clone().stats()).isOpaque);
   let out;
   if (photo && w > h) out = image.resize(width, height, { fit: "cover" });
   else if (photo) {
