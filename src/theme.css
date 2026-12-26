@@ -253,6 +253,11 @@
   .bf-nav-progress.is-pending { animation: none; }
 }
 
+/* A phone's bottom bar (`BottomActions`): a field the keyboard's Next jumps to stops above it, not behind it. */
+@media (max-width: 639px) {
+  html:has([data-bf-bottom-bar]) { scroll-padding-bottom: 5.5rem; }
+}
+
 /* A plain text link that stands on its own (a footer link, "See all"): a full finger high on a touch screen, unchanged with a mouse. */
 @utility bf-tap {
   display: inline-flex;

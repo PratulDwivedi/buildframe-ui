@@ -7,7 +7,7 @@ import { ChevronsLeftIcon, ChevronUpIcon, LogOutIcon, MenuIcon, MoonIcon, XIcon 
 import { cn } from "../lib/cn";
 import { useOutsidePress } from "../combobox/position";
 import { LinkPending, NavProgressProvider } from "./NavProgress";
-import { PageHeaderProvider, usePageActionsSlot, usePageHeader } from "./page-header";
+import { PageHeaderProvider, useBottomBarSlot, usePageActionsSlot, usePageHeader } from "./page-header";
 import { Avatar } from "../people/Avatar";
 
 export { initials } from "../people/initials";
@@ -177,12 +177,18 @@ export function AppShell({
             <Topbar fallbackTitle={brand.name} />
             {banner}
             <main className="flex-1 p-4 lg:p-6">{children}</main>
+            <BottomBar />
           </div>
         </div>
       </PageHeaderProvider>
       </NavProgressProvider>
     </SidebarCtx.Provider>
   );
+}
+
+/** Where `BottomActions` puts its phone bar: after the page and sticky, so it takes its own room and never covers the last field. */
+function BottomBar() {
+  return <div ref={useBottomBarSlot()} className="sticky bottom-0 z-20 empty:hidden" />;
 }
 
 function SidebarBody({

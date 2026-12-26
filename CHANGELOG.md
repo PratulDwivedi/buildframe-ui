@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.67.0 (2026-12-26)
+
+- **`BottomActions`** (new): a form's Cancel and Save. They stay in the page header on a computer; on a phone they sit in a bar at the bottom of the screen. Needs `AppShell`.
+
 ## 0.66.0 (2026-12-26)
 
 - **`Tabs`, when the row does not fit:** the open tab is brought into view and the row fades at the side that has more. Tabs are 44px high under a finger.

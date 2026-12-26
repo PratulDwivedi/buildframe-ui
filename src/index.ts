@@ -66,7 +66,7 @@ export { PageHelp } from "./help/PageHelp";
 export { HelpSection, HelpSteps } from "./help/sections";
 
 // Shell
-export { PageHeaderProvider, PageHeader, PageActions, usePageHeader, usePageActionsSlot, useHasPageHeader, type PageHeaderValue } from "./shell/page-header";
+export { PageHeaderProvider, PageHeader, PageActions, BottomActions, usePageHeader, usePageActionsSlot, useHasPageHeader, type PageHeaderValue } from "./shell/page-header";
 
 export { SearchFields, SEARCH_LIMITS, type SearchWords } from "./site/SearchFields";
 export { PageSaveAction } from "./shell/PageSaveAction";
