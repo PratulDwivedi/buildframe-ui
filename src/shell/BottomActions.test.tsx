@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ push: vi.fn() }), useSearchParams: () => new URLSearchParams() }));
@@ -31,6 +31,18 @@ describe("BottomActions", () => {
     expect(saves.filter((b) => b.closest("header") && b.closest(".max-sm\\:hidden"))).toHaveLength(1);
     expect(saves.every((b) => (b as HTMLButtonElement).form?.id === "f")).toBe(true);
     expect(container.querySelector("main")!.contains(bar)).toBe(false);
+  });
+
+  it("the shell's phone tabs end with Menu, which opens the sidebar", () => {
+    render(
+      <AppShell brand={{ logo: null, name: "Acme", href: "/" }} nav={[]} user={{ name: "Asha", email: null }} onSignOut={() => {}} phoneTabs={[{ label: "Bookings", href: "/b", icon: null }]}>
+        <p />
+      </AppShell>,
+    );
+    const bar = screen.getByRole("navigation", { name: "Main" });
+    expect([...bar.querySelectorAll("li")].map((l) => l.textContent)).toEqual(["Bookings", "Menu"]);
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+    expect(screen.getByRole("complementary", { name: "Navigation" }).className).toContain(" translate-x-0");
   });
 
   it("still gives a phone its buttons outside a shell", () => {

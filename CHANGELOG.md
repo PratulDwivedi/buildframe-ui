@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.68.0 (2026-12-26)
+
+- **`AppShell` takes `phoneTabs`:** a bar at the bottom of a phone with up to four places and "Menu". A form's `BottomActions` takes its place.
+- **`ContactButtons`:** an Indian landline with its area code gets a Call button (no WhatsApp).
+- **`DataTable`:** `renderCard` is also told which columns the person shows.
+
 ## 0.67.0 (2026-12-26)
 
 - **`BottomActions`** (new): a form's Cancel and Save. They stay in the page header on a computer; on a phone they sit in a bar at the bottom of the screen. Needs `AppShell`.

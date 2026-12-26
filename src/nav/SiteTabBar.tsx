@@ -31,11 +31,12 @@ const under = (path: string, href: string) => path === href || (href !== "/" && 
 /**
  * A public site's bar at the bottom of a phone, under 640px: three to five things within reach of a thumb. Give the page's end room for it (4.5rem and
  * the safe area), and leave it out where the page has a bar of its own.
+ * A console passes the same items to `AppShell` as `phoneTabs`, which places the bar and makes the room itself (`fixed={false}`).
  */
-export function SiteTabBar({ items, label = "Quick links" }: { items: SiteTab[]; label?: string }) {
+export function SiteTabBar({ items, label = "Quick links", fixed = true }: { items: SiteTab[]; label?: string; fixed?: boolean }) {
   const path = usePathname() ?? "";
   return (
-    <nav aria-label={label} className="fixed inset-x-0 bottom-0 z-40 border-t border-bf-line bg-bf-surface pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgb(0_0_0/0.08)] sm:hidden print:hidden">
+    <nav aria-label={label} className={`${fixed ? "fixed inset-x-0 bottom-0 z-40 " : ""}border-t border-bf-line bg-bf-surface pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgb(0_0_0/0.08)] sm:hidden print:hidden`}>
       <ul className="mx-auto flex max-w-md items-stretch">
         {items.map((t) => {
           const on = t.active ?? [...(t.href ? [t.href] : []), ...(t.match ?? [])].some((h) => under(path, h));

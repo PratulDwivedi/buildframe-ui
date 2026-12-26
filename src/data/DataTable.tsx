@@ -109,8 +109,8 @@ export type DataTableProps<T> = {
   menuActions?: MoreItem[];
   /** Extra page action buttons, drawn before Refresh (for example "New product"). */
   headerActions?: React.ReactNode;
-  /** A custom card for the card layout. The default lays out the visible columns. */
-  renderCard?: (row: T) => React.ReactNode;
+  /** A custom card, on a phone and in the card layout. `visible` is the columns the person shows (Display), to leave the others out. The default lays out the visible columns. */
+  renderCard?: (row: T, visible: string[]) => React.ReactNode;
   /** Where the person's column, density, layout and saved views are kept. Defaults to the page path. */
   viewKey?: string;
   /** Turn off the Views menu (saved views). */
@@ -286,7 +286,7 @@ export function DataTable<T>({
 
   const card = (r: T) =>
     renderCard ? (
-      renderCard(r)
+      renderCard(r, visible.map((c) => c.key))
     ) : (
       <>
         <div className="flex items-start justify-between gap-2">

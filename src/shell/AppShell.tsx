@@ -9,6 +9,7 @@ import { useOutsidePress } from "../combobox/position";
 import { LinkPending, NavProgressProvider } from "./NavProgress";
 import { PageHeaderProvider, useBottomBarSlot, usePageActionsSlot, usePageHeader } from "./page-header";
 import { Avatar } from "../people/Avatar";
+import { SiteTabBar, type SiteTab } from "../nav/SiteTabBar";
 
 export { initials } from "../people/initials";
 
@@ -80,6 +81,7 @@ export function AppShell({
   menuExtra,
   collapsible = true,
   banner,
+  phoneTabs,
   children,
 }: {
   /**
@@ -102,6 +104,11 @@ export function AppShell({
   collapsible?: boolean;
   /** A strip under the topbar (a plan or trial notice). */
   banner?: React.ReactNode;
+  /**
+   * Up to four places a phone (under 640px) keeps in a bar at the bottom of the screen; "Menu", which opens the sidebar, is added as the last.
+   * One of them may be `raised`. A form's own bar (`BottomActions`) takes its place while it is there.
+   */
+  phoneTabs?: SiteTab[];
   children: React.ReactNode;
 }) {
   const [open, setOpen] = React.useState(false);
@@ -177,7 +184,7 @@ export function AppShell({
             <Topbar fallbackTitle={brand.name} />
             {banner}
             <main className="flex-1 p-4 lg:p-6">{children}</main>
-            <BottomBar />
+            <BottomBar tabs={phoneTabs} />
           </div>
         </div>
       </PageHeaderProvider>
@@ -186,9 +193,19 @@ export function AppShell({
   );
 }
 
-/** Where `BottomActions` puts its phone bar: after the page and sticky, so it takes its own room and never covers the last field. */
-function BottomBar() {
-  return <div ref={useBottomBarSlot()} className="sticky bottom-0 z-20 empty:hidden" />;
+/** The phone's bottom bar: a form's buttons (`BottomActions`) or else the tabs. After the page and sticky, so it takes its own room and never covers the last field. */
+function BottomBar({ tabs }: { tabs?: SiteTab[] }) {
+  const { open, setOpen } = useSidebar();
+  return (
+    <div className="sticky bottom-0 z-20">
+      <div ref={useBottomBarSlot()} className="peer empty:hidden" />
+      {tabs && tabs.length > 0 && (
+        <div className="peer-[:not(:empty)]:hidden">
+          <SiteTabBar fixed={false} label="Main" items={[...tabs, { label: "Menu", icon: <MenuIcon aria-hidden />, active: open, onClick: () => setOpen(true) }]} />
+        </div>
+      )}
+    </div>
+  );
 }
 
 function SidebarBody({

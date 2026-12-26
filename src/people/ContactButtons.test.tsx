@@ -21,6 +21,10 @@ describe("ContactButtons", () => {
     expect(html("+44 7700 900123")).toContain('href="https://wa.me/447700900123"');
     expect(html("7700 900 1234 5")).toBe("");
   });
+  it("offers only a call for a landline", () => {
+    expect(html("0512-2551074")).toContain('href="tel:05122551074"');
+    expect(html("0512-2551074")).not.toContain("wa.me");
+  });
   it("draws nothing without a mobile number", () => {
     expect(html(null)).toBe("");
     expect(html("")).toBe("");
