@@ -11,6 +11,17 @@ export function whatsappUrl(number: string, message: string): string | null {
   return `https://wa.me/91${number}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }
 
+/**
+ * A phone number as people type it, as the digits with the country code ("+91 98765 43210" and "9876543210" are both 919876543210), or null when it
+ * cannot be dialled as it is. Without a "+" only a 10 digit Indian mobile number is taken, also with 0 or 91 in front: any other country is a guess.
+ */
+export function dialDigits(phone: string | null | undefined): string | null {
+  const typed = (phone ?? "").replace(/[\s().-]/g, "");
+  if (/^\+[1-9]\d{7,14}$/.test(typed)) return typed.slice(1);
+  const indian = /^(?:0|91)?([6-9]\d{9})$/.exec(typed);
+  return indian ? `91${indian[1]}` : null;
+}
+
 /** Why a greeting is not acceptable, or null (the database should repeat the check). */
 export function greetingError(message: string): string | null {
   if (message.length > GREETING_MAX) return `The greeting can be at most ${GREETING_MAX} characters`;

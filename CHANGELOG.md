@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.65.0 (2026-12-26)
+
+- **`ContactButtons`:** also takes a number typed with spaces or its country code, from any country ("+44 ..."). A 10 digit Indian number works as before.
+- **`dialDigits`** (new, in `/core`): a typed phone number as digits with the country code, or null.
+- **`PeriodSwitch`:** easier to tap on a phone.
+
 ## 0.64.2 (2026-12-26)
 
 - **`shareJpeg`:** a wide see-through logo is shown whole on white in a link card; it was cut at both sides.

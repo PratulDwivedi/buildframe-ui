@@ -15,6 +15,12 @@ describe("ContactButtons", () => {
   it("says the words on the person's own page", () => {
     expect(html("9800000000", true)).toMatch(/Call<\/a>.*WhatsApp<\/a>/);
   });
+  it("takes a number as a customer types it, from any country with its code", () => {
+    expect(html("+91 98000 00000")).toContain('href="tel:+919800000000"');
+    expect(html("098000-00000")).toContain('href="https://wa.me/919800000000"');
+    expect(html("+44 7700 900123")).toContain('href="https://wa.me/447700900123"');
+    expect(html("7700 900 1234 5")).toBe("");
+  });
   it("draws nothing without a mobile number", () => {
     expect(html(null)).toBe("");
     expect(html("")).toBe("");

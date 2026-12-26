@@ -399,7 +399,7 @@ export function PeriodSwitch({ value, options = [7, 30, 90], defaultDays = 30 }:
           onClick={() => set(d)}
           aria-pressed={value === d}
           className={cn(
-            "rounded-md px-3 py-1 text-[13px] font-medium transition-colors",
+            "rounded-md px-3 py-1 pointer-coarse:min-h-10 text-[13px] font-medium transition-colors",
             value === d ? "bg-bf-brand text-bf-on-brand" : "text-bf-copy hover:bg-bf-surface-alt",
           )}
         >
